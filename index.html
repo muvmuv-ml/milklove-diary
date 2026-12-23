@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MilkLove日记 · 和Milklove长长久久</title>
 <meta name="description" content="MilkLove日记：Milk、Love、Muv 动态、行程、作品与杂志墙，和Milklove一起长长久久。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff7fb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MilkLove日记">
+<link rel="apple-touch-icon" href="https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/apple-touch-icon.png">
+<link rel="icon" href="https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/icon-192.png" type="image/png">
 <style>
 :root{
   --pink:#ff7eb6;--pink-d:#e7548f;--pink-soft:#ffe3ef;
@@ -298,6 +306,28 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,126,182,.75);
 @media (prefers-reduced-transparency:reduce){
   .topbar,.notice,.card,.acct,.merch,.magcard,.stat,.bottomnav,.filters button,.segs{background:rgba(255,255,255,.96)}
 }
+
+/* ---------- PWA install ---------- */
+.installpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));z-index:65;
+  display:flex;align-items:center;gap:8px;max-width:min(calc(100% - 24px),520px);
+  padding:8px 8px 8px 16px;border-radius:999px;color:var(--ink);
+  background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(231,84,143,.28),inset 0 1px 0 rgba(255,255,255,.9)}
+.installpill[hidden]{display:none}
+.installpill b{font-size:14px;white-space:nowrap}
+.installpill .go{border:0;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;color:#fff;white-space:nowrap;
+  background:linear-gradient(90deg,var(--pink),var(--green));box-shadow:0 3px 10px rgba(231,84,143,.35)}
+.installpill .x{border:0;background:rgba(255,255,255,.7);width:28px;height:28px;border-radius:50%;color:var(--muted);font-size:15px;flex:none}
+.installmodal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(36,59,51,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.installmodal[hidden]{display:none}
+.installsheet{width:min(100%,560px);margin:0 10px calc(10px + env(safe-area-inset-bottom));border-radius:28px;padding:22px 20px 18px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(36,59,51,.3)}
+.installsheet h3{margin:0 0 6px;font-size:18px}
+.installsheet p{margin:6px 0;font-size:14px;line-height:1.65;color:#3d554b}
+.installsheet ol{margin:8px 0;padding-left:22px;font-size:14.5px;line-height:1.9;color:var(--ink)}
+.installsheet .btn{width:100%;margin-top:12px;padding:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -316,6 +346,11 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,126,182,.75);
   <footer id="foot"></footer>
 </div>
 <nav class="bottomnav" id="bottomNav"></nav>
+<div class="installpill" id="installPill" hidden><b id="installTxt"></b><button class="go" id="installGo" type="button"></button><button class="x" id="installX" type="button" aria-label="关闭">×</button></div>
+<div class="installmodal" id="installModal" hidden role="dialog" aria-modal="true">
+  <div class="installsheet"><h3 id="installTitle"></h3><p id="installDesc"></p><ol><li id="installIOS"></li><li id="installAndroid"></li></ol>
+  <button class="btn" id="installOk" type="button"></button></div>
+</div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="merchLightbox" hidden role="dialog" aria-modal="true" aria-label="周边大图">
   <button class="lightbox-close" id="merchLightboxClose" type="button" aria-label="关闭大图">×</button>
@@ -357,7 +392,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  favTitle:"⭐ 我的收藏",favEmpty:"还没有收藏，点动态或杂志上的 ☆ 就能收藏到这里。",
  favKind:{feed:"动态",events:"行程",archive:"往期",works:"作品",mag:"杂志",book:"书展",solo:"个见"},
  birthday:"生日",none:"暂无",source:"来源",
- foot1:"和Milklove长长久久",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
+ installBtn:"安装到主屏幕",installGo:"安装",installTitle:"📲 把 MilkLove日记 装到手机",installDesc:"装好后桌面有图标，点开就是全屏 App，不用每次找链接。",installIOS:"iPhone：用 Safari 打开本页 → 点下方「分享」按钮 → 选「添加到主屏幕」→ 点「添加」。",installAndroid:"安卓：用 Chrome 打开本页 → 点右上角「⋮」菜单 → 选「安装应用」或「添加到主屏幕」。",installOk:"知道了",foot1:"和Milklove长长久久",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With MilkLove, forever and always",
  nav:{home:"Feed",sched:"Schedule",merch:"Merch",mag:"Magazines",me:"Me",works:"Works",favs:"Saved"},
  upd:"Updated ",loading:"Loading…",loadFail:"Failed to load data. Please refresh later.",
@@ -390,7 +425,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  favTitle:"⭐ My Saved Items",favEmpty:"Nothing saved yet. Tap ☆ on updates or magazines to save them here.",
  favKind:{feed:"Update",events:"Schedule",archive:"Past",works:"Work",mag:"Magazine",book:"Book fair",solo:"Solo meet"},
  birthday:"Birthday",none:"None",source:"Source",
- foot1:"With MilkLove, forever and always",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
+ installBtn:"Add to Home Screen",installGo:"Install",installTitle:"📲 Install MilkLove Diary",installDesc:"Get an icon on your home screen and open it full-screen like an app.",installIOS:"iPhone: open this page in Safari → tap Share → Add to Home Screen → Add.",installAndroid:"Android: open this page in Chrome → tap the ⋮ menu → Install app / Add to Home screen.",installOk:"Got it",foot1:"With MilkLove, forever and always",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไป",banner:"อยู่กับ MilkLove ตลอดไป",
  nav:{home:"อัปเดต",sched:"ตารางงาน",merch:"ของสะสม",mag:"นิตยสาร",me:"ของฉัน",works:"ผลงาน",favs:"บันทึก"},
  upd:"อัปเดตเมื่อ ",loading:"กำลังโหลด…",loadFail:"โหลดข้อมูลไม่สำเร็จ โปรดรีเฟรชอีกครั้ง",
@@ -423,7 +458,7 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  favTitle:"⭐ รายการที่บันทึก",favEmpty:"ยังไม่มีรายการที่บันทึก แตะ ☆ ที่อัปเดตหรือนิตยสารเพื่อบันทึกไว้ที่นี่",
  favKind:{feed:"อัปเดต",events:"ตารางงาน",archive:"งานที่ผ่านมา",works:"ผลงาน",mag:"นิตยสาร",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว"},
  birthday:"วันเกิด",none:"ไม่มี",source:"แหล่งที่มา",
- foot1:"อยู่กับ MilkLove ตลอดไป",foot2:"由@huuuyiiii03和@peekaboo_977共创"}
+ installBtn:"เพิ่มไปยังหน้าจอหลัก",installGo:"ติดตั้ง",installTitle:"📲 ติดตั้ง MilkLove Diary",installDesc:"มีไอคอนบนหน้าจอหลัก เปิดเต็มจอเหมือนแอป ไม่ต้องหา ลิงก์ทุกครั้ง",installIOS:"iPhone: เปิดหน้านี้ใน Safari → แตะปุ่มแชร์ → เพิ่มไปยังหน้าจอหลัก → เพิ่ม",installAndroid:"Android: เปิดหน้านี้ใน Chrome → แตะเมนู ⋮ → ติดตั้งแอป / เพิ่มไปยังหน้าจอหลัก",installOk:"เข้าใจแล้ว",foot1:"อยู่กับ MilkLove ตลอดไป",foot2:"由@huuuyiiii03和@peekaboo_977共创"}
 };
 /* ================= state ================= */
 const $=s=>document.querySelector(s);
@@ -1072,6 +1107,36 @@ fetch("data.json?t="+Date.now())
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   .then(d=>{D={feed:[],events:[],archive:[],works:[],mag:[],book:[],solo:[],...d};render()})
   .catch(()=>{$("#main").innerHTML=`<div class="empty">${esc(t().loadFail)}</div>`});
+
+/* ================= PWA install ================= */
+(function(){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  }
+  const pill=$("#installPill"),modal=$("#installModal");
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  let deferred=null;
+  function paint(){const L=t();
+    $("#installTxt").textContent="📲 "+L.installBtn;$("#installGo").textContent=L.installGo;
+    $("#installTitle").textContent=L.installTitle;$("#installDesc").textContent=L.installDesc;
+    $("#installIOS").textContent=L.installIOS;$("#installAndroid").textContent=L.installAndroid;
+    $("#installOk").textContent=L.installOk;}
+  function maybeShow(){
+    if(standalone)return;
+    const until=+store.get("installHideUntil",0);
+    if(Date.now()<until)return;
+    paint();pill.hidden=false;}
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;maybeShow()});
+  window.addEventListener("appinstalled",()=>{pill.hidden=true;modal.hidden=true;deferred=null});
+  $("#installGo").addEventListener("click",async()=>{
+    if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){} deferred=null;pill.hidden=true;return}
+    paint();modal.hidden=false;});
+  $("#installX").addEventListener("click",()=>{pill.hidden=true;store.set("installHideUntil",Date.now()+3*864e5)});
+  $("#installOk").addEventListener("click",()=>{modal.hidden=true});
+  modal.addEventListener("click",e=>{if(e.target===modal)modal.hidden=true});
+  $("#langs").addEventListener("click",()=>setTimeout(paint,0));
+  setTimeout(maybeShow,1200);
+})();
 </script>
 </body>
 </html>

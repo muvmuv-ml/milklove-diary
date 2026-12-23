@@ -1,0 +1,41 @@
+{
+ "name": "MilkLove日记",
+ "short_name": "MilkLove日记",
+ "lang": "zh-CN",
+ "description": "MilkLove日记：Milk、Love、Muv 动态、行程、作品与杂志墙，和Milklove一起长长久久。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fff7fb",
+ "theme_color": "#fff7fb",
+ "categories": [
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
