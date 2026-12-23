@@ -3,7 +3,7 @@
 - X official API if X_BEARER_TOKEN secret set
 - Apify actors if APIFY_TOKEN secret set (IG posts/reels + stories + tagged/mention posts, TikTok, X)
 No secrets -> exits 0 without changes (assistant still updates manually).
-Dedup by URL, prepend new, cap feed 60, updatedAt Asia/Shanghai.
+Dedup by URL, prepend new, cap feed 60, updatedAt Beijing time.
 """
 import json, os, sys, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -135,7 +135,7 @@ def from_apify(token):
                 who=ig[h]
                 it=item(who,"IG 快拍",h,text,url,ts)
                 it["title"]=f"{who} 快拍"+(f"：{text[:40]}" if text else "")
-                bits=[f"{who} 于 {when}（上海时间）发布快拍" if when else f"{who} 发布了新快拍"]
+                bits=[f"{who} 于 {when}（北京时间）发布快拍" if when else f"{who} 发布了新快拍"]
                 if text: bits.append(text[:300])
                 if mentions: bits.append("提及 "+"、".join("@"+m for m in mentions))
                 music=r.get("musicInfo") or r.get("music") or {}
@@ -233,7 +233,7 @@ def main():
         print("no new items")
         return
     data["feed"] = (uniq + feed)[:60]
-    data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M Asia/Shanghai")
+    data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(f"added {len(uniq)} items")
