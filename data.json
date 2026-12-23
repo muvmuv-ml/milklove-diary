@@ -97,7 +97,8 @@
       "summary": "คนละฮ้าสองฮ้าให้อภัยกันด้วยนะค้า\n#MUVMUV @PERMPOON @ANY @LUNAR",
       "url": "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985",
       "source": "TikTok @muvmuv.gmmtv",
-      "who": "Muv"
+      "who": "Muv",
+      "img": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/oMZfIgEVAi5jAgKRWfgBP3L9IxDUoJemCFIIGr~tplv-tiktokx-origin.image?dr=10395&x-expires=1798203600&x-signature=hENRfVO6aFY74cWfekBbqpBwn60%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a"
     },
     {
       "date": "2026-12-23",
@@ -1636,9 +1637,10 @@
   ],
   "autoState": {
     "ig_posts": 1798034157,
-    "lastCheck": "2026-12-23 21:57:06 北京时间",
-    "lastSource": "IG mentions",
+    "lastCheck": "2026-12-23 21:57:36 北京时间",
+    "lastSource": "TikTok",
     "ig_stories": 1798034209,
-    "ig_mentions": 1798034226
+    "ig_mentions": 1798034226,
+    "tiktok": 1798034256
   }
 }
