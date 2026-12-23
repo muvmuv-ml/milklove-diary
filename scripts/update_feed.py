@@ -63,36 +63,40 @@ def apify(actor, payload, token):
            f"/run-sync-get-dataset-items?token={token}&timeout=110")
     return http_json(url, data=payload)
 
+def recent(ts, hours=36):
+    if not ts: return False
+    try: t=datetime.fromtimestamp(float(ts), timezone.utc)
+    except Exception:
+        try: t=datetime.fromisoformat(str(ts).replace("Z","+00:00"))
+        except Exception: return False
+    if t.tzinfo is None: t=t.replace(tzinfo=timezone.utc)
+    return datetime.now(timezone.utc)-t <= timedelta(hours=hours)
+
 def from_apify(token):
-    out = []
-    ig_actor = os.environ.get("APIFY_IG_ACTOR", "apify/instagram-scraper")
-    tt_actor = os.environ.get("APIFY_TIKTOK_ACTOR", "clockworks/tiktok-scraper")
-    for who, a in ACCOUNTS:
-        try:
-            rows = apify(ig_actor, {"directUrls": [f"https://www.instagram.com/{a['ig']}/"],
-                                    "resultsType": "posts", "resultsLimit": 5}, token)
-            for r in rows if isinstance(rows, list) else []:
-                url = r.get("url") or r.get("permalink")
-                if url:
-                    out.append(item(who, "IG 帖子", a["ig"], r.get("caption"), url, r.get("timestamp")))
-        except Exception as e:
-            print(f"Apify IG {a['ig']}: {e}", file=sys.stderr)
-        if a.get("tt"):
-            try:
-                rows = apify(tt_actor, {"profiles": [a["tt"]], "resultsPerPage": 5}, token)
-                for r in rows if isinstance(rows, list) else []:
-                    url = r.get("webVideoUrl") or r.get("url")
-                    if url:
-                        out.append(item(who, "TikTok", a["tt"], r.get("text") or r.get("desc"), url, r.get("createTime")))
-            except Exception as e:
-                print(f"Apify TikTok {a['tt']}: {e}", file=sys.stderr)
+    out=[]; ig={a["ig"].lower():who for who,a in ACCOUNTS}; tt={a["tt"].lower():who for who,a in ACCOUNTS if a.get("tt")}
+    try:
+        rows=apify(os.environ.get("APIFY_IG_ACTOR","apify/instagram-scraper"),
+          {"directUrls":[f"https://www.instagram.com/{h}/" for h in ig],"resultsType":"posts","resultsLimit":3},token)
+        for r in rows if isinstance(rows,list) else []:
+            h=str(r.get("ownerUsername") or "").lower(); url=r.get("url") or r.get("permalink")
+            if url and h in ig and recent(r.get("timestamp")):
+                out.append(item(ig[h],"IG 帖子",h,r.get("caption"),url,r.get("timestamp")))
+    except Exception as e: print(f"Apify IG: {e}",file=sys.stderr)
+    try:
+        rows=apify(os.environ.get("APIFY_TIKTOK_ACTOR","clockworks/tiktok-scraper"),
+          {"profiles":list(tt),"resultsPerPage":3},token)
+        for r in rows if isinstance(rows,list) else []:
+            h=str((r.get("authorMeta") or {}).get("name") or "").lower(); url=r.get("webVideoUrl") or r.get("url")
+            if url and h in tt and recent(r.get("createTimeISO") or r.get("createTime")):
+                out.append(item(tt[h],"TikTok",h,r.get("text") or r.get("desc"),url,r.get("createTimeISO") or r.get("createTime")))
+    except Exception as e: print(f"Apify TikTok: {e}",file=sys.stderr)
     return out
 
 def main():
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
     feed = data.get("feed", [])
-    seen = {i.get("url") for i in feed}
+    seen = {(i.get("url") or "").split("?")[0].rstrip("/") for i in feed}
     fresh = []
     if os.environ.get("X_BEARER_TOKEN"):
         fresh += from_x_api(os.environ["X_BEARER_TOKEN"])
@@ -101,7 +105,7 @@ def main():
     if not fresh:
         print("no source configured or no items; nothing to do")
         return
-    new = [i for i in fresh if i["url"] not in seen]
+    new = [i for i in fresh if i["url"].split("?")[0].rstrip("/") not in seen]
     # dedup within batch, newest first by date
     uniq, urls = [], set()
     for i in sorted(new, key=lambda x: x["date"], reverse=True):
