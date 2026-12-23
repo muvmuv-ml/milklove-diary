@@ -25,8 +25,20 @@ Bugs fixed 2026-12-23 (why auto-fetch kept missing new posts):
 7. Apify token sent as Authorization header, not in the URL (log leakage);
    HTTP error bodies included in log messages.
 Dedup by URL, newest first, cap feed 60, updatedAt Beijing time.
+
+2026-12-23 (Kim: 同步时直接中文翻译 + 图片下载下来放上去方便保存):
+8. Captions are machine-translated to Chinese at fetch time (Google gtx,
+   no key; glossary fixes ปิดกล้อง=杀青 etc.), original kept in
+   item["original"] so fans can verify. Translation failure never blocks
+   the item: raw text is stored and a later run backfills the translation.
+9. ALL images of a post (carousel childPosts, X media, TikTok cover) are
+   downloaded into feed-media/ in the repo and committed with data.json;
+   item["imgs"]=[{s:display,f:full}] so fans can save originals from the
+   site instead of hotlinked CDN URLs that expire. Outside GitHub Actions
+   remote URLs are kept (local binary files cannot be pushed by hand).
+   Media folders of items that fall out of the 60-item feed are pruned.
 """
-import json, os, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
+import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -93,18 +105,136 @@ def apify(actor, payload, token):
     rows = http_json(url, {"Authorization": f"Bearer {token}"}, payload)
     return rows if isinstance(rows, list) else []
 
-def item(who, platform, handle, text, url, ts=None, img=None):
+_TRANS_CACHE = {}
+_GLOSSARY = [("关掉相机", "杀青"), ("关闭相机", "杀青"), ("关相机", "杀青"),
+             ("打开相机", "开机"), ("开启相机", "开机")]
+
+def has_foreign(text):
+    """True when text has Thai or mostly non-Chinese letters worth translating."""
+    if not text:
+        return False
+    if re.search(r"[\u0e00-\u0e7f]", text):
+        return True
+    letters = re.findall(r"[A-Za-z]", text)
+    cjk = re.findall(r"[\u4e00-\u9fff]", text)
+    return len(letters) >= 8 and len(letters) > len(cjk) * 2
+
+def translate_zh(text):
+    """Machine-translate to Simplified Chinese; None on any failure."""
+    text = (text or "").strip()
+    if not text or not has_foreign(text):
+        return None
+    if text in _TRANS_CACHE:
+        return _TRANS_CACHE[text]
+    out = None
+    try:
+        q = urllib.parse.quote(text[:1500])
+        url = ("https://translate.googleapis.com/translate_a/single"
+               f"?client=gtx&sl=auto&tl=zh-CN&dt=t&q={q}")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        out = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+        for wrong, right in _GLOSSARY:
+            out = out.replace(wrong, right)
+        if not out or out == text:
+            out = None
+    except Exception as e:
+        print(f"translate failed: {e}", file=sys.stderr)
+        out = None
+    _TRANS_CACHE[text] = out
+    return out
+
+def all_imgs(r):
+    """All image URLs of a post, ordered, deduped; avatars excluded."""
+    out = []
+    def add(u):
+        if isinstance(u, str) and u.startswith("http") and u not in out \
+                and "profile" not in u.lower() and "avatar" not in u.lower():
+            out.append(u)
+    if not isinstance(r, dict):
+        return out
+    for child in r.get("childPosts") or []:
+        if isinstance(child, dict):
+            add(child.get("displayUrl") or child.get("imageUrl"))
+    for u in r.get("images") or []:
+        add(u if isinstance(u, str) else
+            (u.get("displayUrl") or u.get("url")) if isinstance(u, dict) else None)
+    for k in ("media", "media_urls", "photos", "attachments"):
+        for x in r.get(k) or []:
+            if isinstance(x, str):
+                add(x)
+            elif isinstance(x, dict):
+                add(x.get("media_url_https") or x.get("media_url") or
+                    x.get("url") or x.get("displayUrl") or
+                    x.get("preview_image_url"))
+    ext = r.get("extendedEntities") or r.get("extended_entities") or {}
+    if isinstance(ext, dict):
+        for x in ext.get("media") or []:
+            if isinstance(x, dict):
+                add(x.get("media_url_https") or x.get("media_url"))
+    for k in ("covers",):
+        for x in r.get(k) or []:
+            add(x if isinstance(x, str) else None)
+    for k in ("displayUrl", "imageUrl", "dynamicCover", "coverUrl",
+              "thumbnailUrl", "media_url_https", "preview_image_url"):
+        add(r.get(k))
+    return out[:10]
+
+def download_media(url, img_urls):
+    """Download images into feed-media/ (Actions only, where git can commit
+    binaries); returns imgs list [{s,f}]. Failures keep the remote URL."""
+    if not img_urls:
+        return []
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return [{"s": u, "f": u} for u in img_urls]
+    slug = hashlib.md5(url.split("?")[0].encode()).hexdigest()[:10]
+    folder = os.path.join(ROOT, "feed-media", slug)
+    imgs = []
+    for i, u in enumerate(img_urls, 1):
+        rel = f"feed-media/{slug}/{i}.jpg"
+        dest = os.path.join(ROOT, rel)
+        if os.path.exists(dest) and os.path.getsize(dest) > 0:
+            imgs.append({"s": rel, "f": rel})
+            continue
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                ctype = resp.headers.get_content_type()
+                data = resp.read(12 * 1024 * 1024)
+            if not ctype.startswith("image/") or len(data) < 1000:
+                raise ValueError(f"not an image: {ctype} {len(data)}B")
+            os.makedirs(folder, exist_ok=True)
+            with open(dest, "wb") as f:
+                f.write(data)
+            imgs.append({"s": rel, "f": rel})
+            print(f"downloaded {rel} ({len(data)}B)")
+        except Exception as e:
+            print(f"image download failed {u[:80]}: {e}", file=sys.stderr)
+            imgs.append({"s": u, "f": u})
+    return imgs
+
+def item(who, platform, handle, text, url, ts=None, img=None, imgs=None):
     text = (text or "").strip()
     epoch = parse_ts(ts)
     date = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d") if epoch \
         else datetime.now(SH).strftime("%Y-%m-%d")
-    title = f"{who} {platform} 新动态" + (f"：{text[:40]}" if text else "")
+    zh = translate_zh(text)
+    shown = zh or text
+    snippet = re.sub(r"[#@]\S+", "", shown).strip(" \n")[:40]
+    title = f"{who} {platform} 新动态" + (f"：{snippet}" if snippet else "")
     it = {"date": date, "title": title,
-          "summary": text[:500] or f"{who} 在 {platform} 发布了新动态。",
+          "summary": shown[:500] or f"{who} 在 {platform} 发布了新动态。",
           "url": url, "source": f"{platform} @{handle}", "who": who}
+    if zh:
+        it["original"] = text[:500]
     if epoch:
         it["ts"] = int(epoch)
-    if img:
+    media = download_media(url, imgs or ([img] if img else []))
+    if media:
+        it["imgs"] = media
+        it["img"] = media[0]["s"]
+    elif img:
         it["img"] = img
     return it
 
@@ -185,7 +315,7 @@ def src_ig_posts(token):
         url = r.get("url") or r.get("permalink")
         if url and h in IG and recent(r.get("timestamp")):
             out.append(item(IG[h], "IG 帖子", h, r.get("caption"), url,
-                            r.get("timestamp"), first_img(r)))
+                            r.get("timestamp"), first_img(r), all_imgs(r)))
     return out, len(rows)
 
 def src_ig_stories(token):
@@ -226,12 +356,15 @@ def src_ig_stories(token):
         when = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d %H:%M") \
             if epoch else ""
         who = IG[h]
-        it = item(who, "IG 快拍", h, text, url, ts, first_img(r))
+        it = item(who, "IG 快拍", h, text, url, ts, first_img(r), all_imgs(r))
         it["title"] = f"{who} 快拍" + (f"：{text[:40]}" if text else "")
         bits = [f"{who} 于 {when}（北京时间）发布快拍" if when
                 else f"{who} 发布了新快拍"]
         if text:
-            bits.append(text[:300])
+            zh = translate_zh(text)
+            bits.append(f"中文翻译：{zh[:300]}" if zh else text[:300])
+            if zh:
+                it["original"] = text[:500]
         if mentions:
             bits.append("提及 " + "、".join("@" + m for m in mentions))
         music = r.get("musicInfo") or r.get("music") or {}
@@ -272,7 +405,7 @@ def src_ig_mentions(token):
         who = "MilkLove" if {"panly.v", "loverrukk"} <= set(hit) \
             else targets[hit[0]]
         it = item(who, "IG 帖子", owner, (r.get("caption") or "").strip(),
-                  url, r.get("timestamp"), first_img(r))
+                  url, r.get("timestamp"), first_img(r), all_imgs(r))
         text = (r.get("caption") or "").strip()
         it["title"] = f"@{owner} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"IG 帖子 @{owner}（艾特 {'、'.join('@' + h for h in hit)}）"
@@ -313,7 +446,8 @@ def src_x(token):
         text = str(r.get("text") or r.get("full_text") or
                    r.get("content") or "").strip()
         if h in XMAP:
-            out.append(item(XMAP[h], "X", h, text, url, ts, first_img(r)))
+            out.append(item(XMAP[h], "X", h, text, url, ts, first_img(r),
+                            all_imgs(r)))
             continue
         if not worthy_tag(r, h):
             continue
@@ -322,7 +456,7 @@ def src_x(token):
             continue
         who = "MilkLove" if {"panlyyy", "loverrukk"} <= set(hit) \
             else XMAP[hit[0]]
-        it = item(who, "X", h, text, url, ts, first_img(r))
+        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r))
         it["title"] = f"@{h} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"X @{h}（艾特 {'、'.join('@' + x for x in hit)}）"
         out.append(it)
@@ -342,7 +476,7 @@ def src_tiktok(token):
         if url and h in TT and recent(ts):
             out.append(item(TT[h], "TikTok", h,
                             r.get("text") or r.get("desc"), url, ts,
-                            first_img(r)))
+                            first_img(r), all_imgs(r)))
     return out, len(rows)
 
 # ---------------------------------------------------------------- git sync
@@ -359,9 +493,10 @@ def commit_push(message):
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com")
-    if git("diff", "--quiet", "--", "data.json").returncode == 0:
+    if not git("status", "--porcelain", "--", "data.json",
+               "feed-media").stdout.strip():
         return
-    git("add", "data.json")
+    git("add", "-A", "--", "data.json", "feed-media")
     if git("commit", "-m", message).returncode != 0:
         print("git commit failed", file=sys.stderr)
         return
@@ -386,8 +521,23 @@ def merge(data, fresh):
     backfilled = 0
     for i in fresh:
         old = by_url.get(i["url"].split("?")[0].rstrip("/"))
-        if old is not None and i.get("img") and not old.get("img"):
+        if old is None:
+            continue
+        if i.get("imgs") and not old.get("imgs"):
+            old["imgs"] = i["imgs"]
+            old["img"] = i["imgs"][0]["s"]
+            backfilled += 1
+        elif i.get("img") and not old.get("img"):
             old["img"] = i["img"]
+            backfilled += 1
+        # Earlier run stored raw foreign text (translation failed then):
+        # now that translation succeeded, swap in Chinese + original.
+        if i.get("original") and not old.get("original") and \
+                has_foreign(old.get("summary") or ""):
+            old["summary"] = i["summary"]
+            old["original"] = i["original"]
+            if has_foreign(old.get("title") or ""):
+                old["title"] = i["title"]
             backfilled += 1
     new, seen = [], set(by_url)
     for i in sorted(fresh, key=lambda x: x.get("ts") or 0, reverse=True):
@@ -398,7 +548,24 @@ def merge(data, fresh):
     if new or backfilled:
         data["feed"] = (new + feed)[:60]
         data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
+        prune_media(data)
     return new, backfilled
+
+def prune_media(data):
+    """Delete feed-media folders no longer referenced by the feed."""
+    base = os.path.join(ROOT, "feed-media")
+    if not os.path.isdir(base):
+        return
+    keep = set()
+    for it in data.get("feed", []):
+        for im in it.get("imgs") or []:
+            f = im.get("f") if isinstance(im, dict) else im
+            if isinstance(f, str) and f.startswith("feed-media/"):
+                keep.add(f.split("/")[1])
+    for name in os.listdir(base):
+        if name not in keep:
+            shutil.rmtree(os.path.join(base, name), ignore_errors=True)
+            print(f"pruned feed-media/{name}")
 
 def save(data):
     with open(DATA, "w", encoding="utf-8") as f:
