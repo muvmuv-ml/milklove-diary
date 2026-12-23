@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auto-update feed in data.json. Sources (all optional, tolerant):
 - X official API if X_BEARER_TOKEN secret set
-- Apify actors if APIFY_TOKEN secret set (IG posts/reels, TikTok, X)
+- Apify actors if APIFY_TOKEN secret set (IG posts/reels + tagged/mention posts, TikTok, X)
 No secrets -> exits 0 without changes (assistant still updates manually).
 Dedup by URL, prepend new, cap feed 60, updatedAt Asia/Shanghai.
 """
@@ -72,6 +72,24 @@ def recent(ts, hours=36):
     if t.tzinfo is None: t=t.replace(tzinfo=timezone.utc)
     return datetime.now(timezone.utc)-t <= timedelta(hours=hours)
 
+TAG_WHITELIST = {"gmmtv","gmm25","one31","oned","milkfamily__","loveofficialth","loveofficialth2","dittoseries.th"}
+def usernames(v):
+    out=set()
+    if isinstance(v,str): out.add(v.lower().lstrip("@"))
+    elif isinstance(v,dict):
+        for k in ("username","userName","handle","name"):
+            if isinstance(v.get(k),str): out.add(v[k].lower().lstrip("@"))
+        for x in v.values(): out |= usernames(x)
+    elif isinstance(v,list):
+        for x in v: out |= usernames(x)
+    return out
+def worthy_tag(r, owner):
+    if owner in TAG_WHITELIST: return True
+    if r.get("verified") or r.get("ownerVerified") or r.get("isVerified"): return True
+    likes=r.get("likesCount") or 0; comments=r.get("commentsCount") or 0
+    views=r.get("videoViewCount") or r.get("videoPlayCount") or 0
+    return likes>=1000 or comments>=50 or views>=10000
+
 def from_apify(token):
     out=[]; ig={a["ig"].lower():who for who,a in ACCOUNTS}; tt={a["tt"].lower():who for who,a in ACCOUNTS if a.get("tt")}
     try:
@@ -82,6 +100,29 @@ def from_apify(token):
             if url and h in ig and recent(r.get("timestamp")):
                 out.append(item(ig[h],"IG 帖子",h,r.get("caption"),url,r.get("timestamp")))
     except Exception as e: print(f"Apify IG: {e}",file=sys.stderr)
+    # Tagged/mention posts (others tagging Milk/Love/Muv), every 30 min to save Apify quota.
+    if datetime.now(timezone.utc).minute % 30 < 5 or os.environ.get("FORCE_TAGGED"):
+        targets={a["ig"].lower():who for who,a in ACCOUNTS if who!="Ditto"}
+        try:
+            rows=apify(os.environ.get("APIFY_IG_ACTOR","apify/instagram-scraper"),
+              {"directUrls":[f"https://www.instagram.com/{h}/" for h in targets],
+               "resultsType":"mentions","resultsLimit":10,"addParentData":True},token)
+            for r in rows if isinstance(rows,list) else []:
+                owner=str(r.get("ownerUsername") or "").lower(); url=r.get("url") or r.get("permalink")
+                if not url or not owner or owner in ig or not recent(r.get("timestamp")): continue
+                tagged=usernames(r.get("taggedUsers"))|usernames(r.get("mentions"))|usernames(r.get("coauthors"))
+                hit=[h for h in targets if h in tagged]
+                if not hit:
+                    src=str(r.get("inputUrl") or "").lower()
+                    hit=[h for h in targets if f"/{h}/" in src]
+                if not hit or not worthy_tag(r,owner): continue
+                who="MilkLove" if {"panly.v","loverrukk"} <= set(hit) else targets[hit[0]]
+                text=(r.get("caption") or "").strip()
+                it=item(who,"IG 帖子",owner,text,url,r.get("timestamp"))
+                it["title"]=f"@{owner} 艾特 {who}"+(f"：{text[:40]}" if text else "")
+                it["source"]=f"IG 帖子 @{owner}（艾特 {'、'.join('@'+h for h in hit)}）"
+                out.append(it)
+        except Exception as e: print(f"Apify IG mentions: {e}",file=sys.stderr)
     try:
         rows=apify(os.environ.get("APIFY_TIKTOK_ACTOR","clockworks/tiktok-scraper"),
           {"profiles":list(tt),"resultsPerPage":3},token)
