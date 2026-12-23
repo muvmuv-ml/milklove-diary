@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auto-update feed in data.json. Sources (all optional, tolerant):
 - X official API if X_BEARER_TOKEN secret set
-- Apify actors if APIFY_TOKEN secret set (IG posts/reels + tagged/mention posts, TikTok, X)
+- Apify actors if APIFY_TOKEN secret set (IG posts/reels + stories + tagged/mention posts, TikTok, X)
 No secrets -> exits 0 without changes (assistant still updates manually).
 Dedup by URL, prepend new, cap feed 60, updatedAt Asia/Shanghai.
 """
@@ -100,6 +100,52 @@ def from_apify(token):
             if url and h in ig and recent(r.get("timestamp")):
                 out.append(item(ig[h],"IG 帖子",h,r.get("caption"),url,r.get("timestamp")))
     except Exception as e: print(f"Apify IG: {e}",file=sys.stderr)
+    # Stories (live 24h only), every 10 min to save Apify quota. Same actor, resultsType=stories.
+    if datetime.now(timezone.utc).minute % 10 < 5 or os.environ.get("FORCE_STORIES"):
+        try:
+            rows=apify(os.environ.get("APIFY_IG_ACTOR","apify/instagram-scraper"),
+              {"directUrls":[f"https://www.instagram.com/{h}/" for h in ig],
+               "resultsType":"stories","resultsLimit":20},token)
+            for r in rows if isinstance(rows,list) else []:
+                if not isinstance(r,dict): continue
+                h=str(r.get("ownerUsername") or r.get("username") or
+                      (r.get("owner") or {}).get("username") or
+                      (r.get("user") or {}).get("username") or "").lower().lstrip("@")
+                if h not in ig:
+                    src=str(r.get("inputUrl") or r.get("url") or "").lower()
+                    hit=[x for x in ig if f"/{x}/" in src or f"stories/{x}/" in src]
+                    h=hit[0] if hit else ""
+                if h not in ig: continue
+                ts=(r.get("timestamp") or r.get("takenAt") or r.get("taken_at") or
+                    r.get("takenAtTimestamp") or r.get("taken_at_date") or r.get("createdAt"))
+                if ts and not recent(ts,hours=25): continue
+                sid=str(r.get("id") or r.get("pk") or r.get("story_pk") or r.get("storyId") or "").split("_")[0]
+                url=(r.get("story_permalink") or r.get("storyPermalink") or r.get("permalink") or "")
+                if "/stories/" not in str(url):
+                    url=f"https://www.instagram.com/stories/{h}/{sid}" if sid.isdigit() else ""
+                if not url: continue
+                text=str(r.get("caption") or r.get("text") or "").strip()
+                mentions=sorted(usernames(r.get("mentions"))|usernames(r.get("taggedUsers")))
+                when=""
+                if ts:
+                    try: when=datetime.fromtimestamp(float(ts),SH).strftime("%Y-%m-%d %H:%M")
+                    except Exception:
+                        try: when=datetime.fromisoformat(str(ts).replace("Z","+00:00")).astimezone(SH).strftime("%Y-%m-%d %H:%M")
+                        except Exception: pass
+                who=ig[h]
+                it=item(who,"IG 快拍",h,text,url,ts)
+                it["title"]=f"{who} 快拍"+(f"：{text[:40]}" if text else "")
+                bits=[f"{who} 于 {when}（上海时间）发布快拍" if when else f"{who} 发布了新快拍"]
+                if text: bits.append(text[:300])
+                if mentions: bits.append("提及 "+"、".join("@"+m for m in mentions))
+                music=r.get("musicInfo") or r.get("music") or {}
+                song=(music.get("songName") or music.get("title") or "") if isinstance(music,dict) else ""
+                if song: bits.append(f"配乐《{song}》")
+                if r.get("videoUrl") or r.get("video_url") or str(r.get("mediaType") or r.get("media_type")) in ("2","Video","video"):
+                    bits.append("视频快拍")
+                it["summary"]="；".join(bits)+"。"
+                out.append(it)
+        except Exception as e: print(f"Apify IG stories: {e}",file=sys.stderr)
     # Tagged/mention posts (others tagging Milk/Love/Muv), every 30 min to save Apify quota.
     if datetime.now(timezone.utc).minute % 30 < 5 or os.environ.get("FORCE_TAGGED"):
         targets={a["ig"].lower():who for who,a in ACCOUNTS if who!="Ditto"}
