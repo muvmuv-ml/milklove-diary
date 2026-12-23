@@ -169,6 +169,37 @@ def from_apify(token):
                 it["source"]=f"IG 帖子 @{owner}（艾特 {'、'.join('@'+h for h in hit)}）"
                 out.append(it)
         except Exception as e: print(f"Apify IG mentions: {e}",file=sys.stderr)
+    # X posts + worthy mentions, every 15 min to save Apify quota.
+    if datetime.now(timezone.utc).minute % 15 < 5 or os.environ.get("FORCE_X"):
+        xmap={a["x"].lower():who for who,a in ACCOUNTS}
+        q=" OR ".join([f"from:{h}" for h in xmap]+[f"@{h}" for h in list(xmap)[:3]])
+        try:
+            rows=apify(os.environ.get("APIFY_X_ACTOR","danek/twitter-scraper"),
+              {"searchTerms":[f"({q}) -filter:replies"],"sort":"Latest","maxItems":20},token)
+            for r in rows if isinstance(rows,list) else []:
+                if not isinstance(r,dict): continue
+                author=r.get("author") or r.get("user") or {}
+                h=str((author.get("userName") or author.get("username") or author.get("screen_name") or
+                       r.get("authorUsername") or r.get("username") or "")).lower().lstrip("@")
+                ts=r.get("createdAt") or r.get("created_at") or r.get("timestamp") or r.get("date")
+                if not h or not recent(ts): continue
+                tid=str(r.get("id") or r.get("id_str") or r.get("tweetId") or "")
+                url=r.get("url") or r.get("twitterUrl") or (f"https://x.com/{h}/status/{tid}" if tid else "")
+                if not url or "/status/" not in str(url): continue
+                text=str(r.get("text") or r.get("full_text") or r.get("content") or "").strip()
+                if h in xmap:
+                    out.append(item(xmap[h],"X",h,text,url,ts)); continue
+                likes=r.get("likeCount") or r.get("favorite_count") or r.get("likes") or 0
+                verified=author.get("isVerified") or author.get("verified") or r.get("verified")
+                if h not in TAG_WHITELIST and not verified and (likes or 0)<1000: continue
+                hit=[x for x in list(xmap)[:3] if f"@{x}" in text.lower()]
+                if not hit: continue
+                who="MilkLove" if {"panlyyy","loverrukk"}<=set(hit) else xmap[hit[0]]
+                it=item(who,"X",h,text,url,ts)
+                it["title"]=f"@{h} 艾特 {who}"+(f"：{text[:40]}" if text else "")
+                it["source"]=f"X @{h}（艾特 {'、'.join('@'+x for x in hit)}）"
+                out.append(it)
+        except Exception as e: print(f"Apify X: {e}",file=sys.stderr)
     try:
         rows=apify(os.environ.get("APIFY_TIKTOK_ACTOR","clockworks/tiktok-scraper"),
           {"profiles":list(tt),"resultsPerPage":3},token)
