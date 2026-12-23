@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
-"""Auto-update feed in data.json. Sources (all optional, tolerant):
-- X official API if X_BEARER_TOKEN secret set
-- Apify actors if APIFY_TOKEN secret set (IG posts/reels + stories + tagged/mention posts, TikTok, X)
+"""Auto-update feed in data.json (Milk/Love/Muv/Ditto: IG posts+stories+
+mentions, X, TikTok) via Apify actors.
 
-Speed design (Kim: no delay):
-- All sources fetch IN PARALLEL (threads); previously sequential, so a new IG
-  post waited for stories/mentions/X/TikTok to finish before committing.
-- FEED_FAST=1: IG posts only (Milk/Love/Muv). The workflow runs one full
-  check, then fast checks ~1 min apart, committing after each, so IG posts
-  land in about 1-2 min instead of waiting for the next 5-min cron tick.
-- Every source logs row/new counts; an IG-posts failure exits non-zero so
-  the Actions run turns red instead of failing silently green.
-Dedup by URL, prepend new, cap feed 60, updatedAt Beijing time.
+Bugs fixed 2026-12-23 (why auto-fetch kept missing new posts):
+1. X used the apidojo/tweet-scraper payload ({searchTerms,sort,maxItems})
+   against danek/twitter-scraper, whose real input is
+   {query, search_type, max_posts} / {username, max_posts} and whose rows
+   carry tweet_id/screen_name/created_at/favorites. X never returned a row.
+2. Sources fetched in PARALLEL: Apify free plan allows 1 concurrent actor
+   run, so parallel runs failed/timed out. Now sequential, IG first.
+3. Script exited non-zero on IG failure AFTER writing data.json; the old
+   workflow's separate commit step is skipped on failure, so fetched items
+   were thrown away. Now the script commits+pushes itself after EACH source
+   (when running in GitHub Actions), then reports failure at the end.
+4. Minute-of-hour gates (stories %10, X %15, mentions %30) assumed runs
+   start on schedule; GitHub delays/drops scheduled runs, so gates randomly
+   skipped sources. Now due-checks use persisted timestamps in
+   data.json:autoState, and every run writes a heartbeat there as evidence.
+5. Twitter-format dates ("Wed Dec 23 12:00:00 +0000 2026") failed ISO
+   parsing, so recent() dropped X rows. Now parsed.
+6. onlyPostsNewerThan / since: filters so quiet runs return ~0 billed rows
+   instead of re-billing the latest posts every 5 minutes (Apify free
+   quota ~$5/mo would otherwise burn in about a day of real 5-min runs).
+7. Apify token sent as Authorization header, not in the URL (log leakage);
+   HTTP error bodies included in log messages.
+Dedup by URL, newest first, cap feed 60, updatedAt Beijing time.
 """
-import json, os, sys, urllib.request, urllib.parse
-from concurrent.futures import ThreadPoolExecutor
+import json, os, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,126 +38,164 @@ ACCOUNTS = [
     ("Muv", {"ig": "muvmuv.gmmtv", "x": "muvmuv_GMMTV", "tt": "muvmuv.gmmtv"}),
     ("Ditto", {"ig": "dittoseries.th", "x": "dittoseries", "tt": None}),
 ]
+IG = {a["ig"].lower(): who for who, a in ACCOUNTS}
+TT = {a["tt"].lower(): who for who, a in ACCOUNTS if a.get("tt")}
+XMAP = {a["x"].lower(): who for who, a in ACCOUNTS}
+TAG_WHITELIST = {"gmmtv", "gmm25", "one31", "oned", "milkfamily__",
+                 "loveofficialth", "loveofficialth2", "dittoseries.th"}
 
-def http_json(url, headers=None, data=None, timeout=100):
+# ---------------------------------------------------------------- utilities
+def parse_ts(ts):
+    """Epoch seconds from epoch / ISO / Twitter date formats, else None."""
+    if ts is None or ts == "":
+        return None
+    try:
+        return float(ts)
+    except (TypeError, ValueError):
+        pass
+    s = str(ts).strip()
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        pass
+    for fmt in ("%a %b %d %H:%M:%S %z %Y", "%Y-%m-%d %H:%M:%S",
+                "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(s, fmt)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.timestamp()
+        except ValueError:
+            continue
+    return None
+
+def recent(ts, hours=36):
+    epoch = parse_ts(ts)
+    if epoch is None:
+        return False
+    return time.time() - epoch <= hours * 3600
+
+def http_json(url, headers=None, data=None, timeout=200):
     req = urllib.request.Request(url, headers=headers or {},
         data=json.dumps(data).encode() if data is not None else None)
     if data is not None:
         req.add_header("Content-Type", "application/json")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
-
-def item(who, platform, handle, text, url, ts=None, img=None):
-    text = (text or "").strip()
-    date = datetime.now(SH).strftime("%Y-%m-%d")
-    if ts:
-        try:
-            date = datetime.fromtimestamp(float(ts), SH).strftime("%Y-%m-%d")
-        except Exception:
-            try:
-                date = datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(SH).strftime("%Y-%m-%d")
-            except Exception:
-                pass
-    title = f"{who} {platform} 新动态" + (f"：{text[:40]}" if text else "")
-    it = {"date": date, "title": title,
-            "summary": text[:500] or f"{who} 在 {platform} 发布了新动态。",
-            "url": url, "source": f"{platform} @{handle}", "who": who}
-    if img: it["img"] = img
-    return it
-
-def first_img(r):
-    """Best-effort cover image from Apify rows (IG/TikTok/X field variants)."""
-    if not isinstance(r, dict): return None
-    for k in ("displayUrl","imageUrl","thumbnailUrl","thumbnail","coverUrl","dynamicCover","media_url_https","preview_image_url"):
-        if isinstance(r.get(k), str) and r[k].startswith("http"): return r[k]
-    for k in ("images","childPosts","covers","media","extendedEntities","attachments"):
-        v = r.get(k)
-        if isinstance(v, list):
-            for x in v:
-                if isinstance(x, str) and x.startswith("http"): return x
-                got = first_img(x)
-                if got: return got
-        elif isinstance(v, dict):
-            got = first_img(v)
-            if got: return got
-    for k in ("videoMeta","image_versions2","video_versions"):
-        got = first_img(r.get(k)) if isinstance(r.get(k),(dict,list)) else None
-        if got: return got
-    cands = ((r.get("image_versions2") or {}).get("candidates") or []) if isinstance(r.get("image_versions2"),dict) else []
-    for c in cands:
-        if isinstance(c,dict) and str(c.get("url","")).startswith("http"): return c["url"]
-    return None
-
-def from_x_api(token):
-    out = []
-    for who, a in ACCOUNTS:
-        try:
-            u = http_json(f"https://api.x.com/2/users/by/username/{a['x']}",
-                          {"Authorization": f"Bearer {token}"})
-            uid = u["data"]["id"]
-            t = http_json(f"https://api.x.com/2/users/{uid}/tweets?max_results=5&tweet.fields=created_at",
-                          {"Authorization": f"Bearer {token}"})
-            for tw in t.get("data", []):
-                out.append(item(who, "X", a["x"], tw.get("text"),
-                                f"https://x.com/{a['x']}/status/{tw['id']}", tw.get("created_at")))
-        except Exception as e:
-            print(f"X {a['x']}: {e}", file=sys.stderr)
-    return out
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:300]
+        raise RuntimeError(f"HTTP {e.code}: {body}") from None
 
 def apify(actor, payload, token):
     url = (f"https://api.apify.com/v2/acts/{urllib.parse.quote(actor, safe='')}"
-           f"/run-sync-get-dataset-items?token={token}&timeout=90")
-    return http_json(url, data=payload)
+           f"/run-sync-get-dataset-items?timeout=170")
+    rows = http_json(url, {"Authorization": f"Bearer {token}"}, payload)
+    return rows if isinstance(rows, list) else []
 
-def recent(ts, hours=36):
-    if not ts: return False
-    try: t=datetime.fromtimestamp(float(ts), timezone.utc)
-    except Exception:
-        try: t=datetime.fromisoformat(str(ts).replace("Z","+00:00"))
-        except Exception: return False
-    if t.tzinfo is None: t=t.replace(tzinfo=timezone.utc)
-    return datetime.now(timezone.utc)-t <= timedelta(hours=hours)
+def item(who, platform, handle, text, url, ts=None, img=None):
+    text = (text or "").strip()
+    epoch = parse_ts(ts)
+    date = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d") if epoch \
+        else datetime.now(SH).strftime("%Y-%m-%d")
+    title = f"{who} {platform} 新动态" + (f"：{text[:40]}" if text else "")
+    it = {"date": date, "title": title,
+          "summary": text[:500] or f"{who} 在 {platform} 发布了新动态。",
+          "url": url, "source": f"{platform} @{handle}", "who": who}
+    if epoch:
+        it["ts"] = int(epoch)
+    if img:
+        it["img"] = img
+    return it
 
-TAG_WHITELIST = {"gmmtv","gmm25","one31","oned","milkfamily__","loveofficialth","loveofficialth2","dittoseries.th"}
+def first_img(r):
+    if not isinstance(r, dict):
+        return None
+    for k in ("displayUrl", "imageUrl", "thumbnailUrl", "thumbnail",
+              "coverUrl", "dynamicCover", "media_url_https",
+              "preview_image_url", "media_url"):
+        if isinstance(r.get(k), str) and r[k].startswith("http"):
+            return r[k]
+    for k in ("images", "childPosts", "covers", "media", "media_urls",
+              "extendedEntities", "attachments", "photos"):
+        v = r.get(k)
+        if isinstance(v, list):
+            for x in v:
+                if isinstance(x, str) and x.startswith("http"):
+                    return x
+                got = first_img(x)
+                if got:
+                    return got
+        elif isinstance(v, dict):
+            got = first_img(v)
+            if got:
+                return got
+    for k in ("videoMeta", "image_versions2", "video_versions"):
+        if isinstance(r.get(k), (dict, list)):
+            got = first_img(r[k])
+            if got:
+                return got
+    cands = ((r.get("image_versions2") or {}).get("candidates") or []) \
+        if isinstance(r.get("image_versions2"), dict) else []
+    for c in cands:
+        if isinstance(c, dict) and str(c.get("url", "")).startswith("http"):
+            return c["url"]
+    return None
+
 def usernames(v):
-    out=set()
-    if isinstance(v,str): out.add(v.lower().lstrip("@"))
-    elif isinstance(v,dict):
-        for k in ("username","userName","handle","name"):
-            if isinstance(v.get(k),str): out.add(v[k].lower().lstrip("@"))
-        for x in v.values(): out |= usernames(x)
-    elif isinstance(v,list):
-        for x in v: out |= usernames(x)
+    out = set()
+    if isinstance(v, str):
+        out.add(v.lower().lstrip("@"))
+    elif isinstance(v, dict):
+        for k in ("username", "userName", "handle", "name", "screen_name"):
+            if isinstance(v.get(k), str):
+                out.add(v[k].lower().lstrip("@"))
+        for x in v.values():
+            out |= usernames(x)
+    elif isinstance(v, list):
+        for x in v:
+            out |= usernames(x)
     return out
+
 def worthy_tag(r, owner):
-    if owner in TAG_WHITELIST: return True
-    if r.get("verified") or r.get("ownerVerified") or r.get("isVerified"): return True
-    likes=r.get("likesCount") or 0; comments=r.get("commentsCount") or 0
-    views=r.get("videoViewCount") or r.get("videoPlayCount") or 0
-    return likes>=1000 or comments>=50 or views>=10000
+    if owner in TAG_WHITELIST:
+        return True
+    if r.get("verified") or r.get("ownerVerified") or r.get("isVerified"):
+        return True
+    likes = r.get("likesCount") or r.get("favorites") or 0
+    comments = r.get("commentsCount") or r.get("replies") or 0
+    views = r.get("videoViewCount") or r.get("videoPlayCount") or r.get("views") or 0
+    return likes >= 1000 or comments >= 50 or views >= 10000
 
-IG = {a["ig"].lower(): who for who, a in ACCOUNTS}
-TT = {a["tt"].lower(): who for who, a in ACCOUNTS if a.get("tt")}
+def newer_than_iso(hours=6):
+    return (datetime.now(timezone.utc) - timedelta(hours=hours)) \
+        .strftime("%Y-%m-%dT%H:%M:%SZ")
 
-def src_ig_posts(token, fast=False):
-    handles = [h for h, w in IG.items() if not fast or w != "Ditto"]
+# ---------------------------------------------------------------- sources
+def src_ig_posts(token):
     rows = apify(os.environ.get("APIFY_IG_ACTOR", "apify/instagram-scraper"),
-        {"directUrls": [f"https://www.instagram.com/{h}/" for h in handles],
-         "resultsType": "posts", "resultsLimit": 2}, token)
+        {"directUrls": [f"https://www.instagram.com/{h}/" for h in IG],
+         "resultsType": "posts", "resultsLimit": 3,
+         "onlyPostsNewerThan": newer_than_iso(12)}, token)
     out = []
-    for r in rows if isinstance(rows, list) else []:
-        h = str(r.get("ownerUsername") or "").lower(); url = r.get("url") or r.get("permalink")
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        h = str(r.get("ownerUsername") or "").lower()
+        url = r.get("url") or r.get("permalink")
         if url and h in IG and recent(r.get("timestamp")):
-            out.append(item(IG[h], "IG 帖子", h, r.get("caption"), url, r.get("timestamp"), first_img(r)))
-    return out, len(rows) if isinstance(rows, list) else 0
+            out.append(item(IG[h], "IG 帖子", h, r.get("caption"), url,
+                            r.get("timestamp"), first_img(r)))
+    return out, len(rows)
 
 def src_ig_stories(token):
     rows = apify(os.environ.get("APIFY_IG_ACTOR", "apify/instagram-scraper"),
         {"directUrls": [f"https://www.instagram.com/{h}/" for h in IG],
-         "resultsType": "stories", "resultsLimit": 20}, token)
+         "resultsType": "stories", "resultsLimit": 10}, token)
     out = []
-    for r in rows if isinstance(rows, list) else []:
-        if not isinstance(r, dict): continue
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
         h = str(r.get("ownerUsername") or r.get("username") or
                 (r.get("owner") or {}).get("username") or
                 (r.get("user") or {}).get("username") or "").lower().lstrip("@")
@@ -153,168 +203,269 @@ def src_ig_stories(token):
             src = str(r.get("inputUrl") or r.get("url") or "").lower()
             hit = [x for x in IG if f"/{x}/" in src or f"stories/{x}/" in src]
             h = hit[0] if hit else ""
-        if h not in IG: continue
+        if h not in IG:
+            continue
         ts = (r.get("timestamp") or r.get("takenAt") or r.get("taken_at") or
-              r.get("takenAtTimestamp") or r.get("taken_at_date") or r.get("createdAt"))
-        if ts and not recent(ts, hours=25): continue
-        sid = str(r.get("id") or r.get("pk") or r.get("story_pk") or r.get("storyId") or "").split("_")[0]
-        url = (r.get("story_permalink") or r.get("storyPermalink") or r.get("permalink") or "")
+              r.get("takenAtTimestamp") or r.get("taken_at_date") or
+              r.get("createdAt"))
+        if ts and not recent(ts, hours=25):
+            continue
+        sid = str(r.get("id") or r.get("pk") or r.get("story_pk") or
+                  r.get("storyId") or "").split("_")[0]
+        url = (r.get("story_permalink") or r.get("storyPermalink") or
+               r.get("permalink") or "")
         if "/stories/" not in str(url):
-            url = f"https://www.instagram.com/stories/{h}/{sid}" if sid.isdigit() else ""
-        if not url: continue
+            url = f"https://www.instagram.com/stories/{h}/{sid}" \
+                if sid.isdigit() else ""
+        if not url:
+            continue
         text = str(r.get("caption") or r.get("text") or "").strip()
-        mentions = sorted(usernames(r.get("mentions")) | usernames(r.get("taggedUsers")))
-        when = ""
-        if ts:
-            try: when = datetime.fromtimestamp(float(ts), SH).strftime("%Y-%m-%d %H:%M")
-            except Exception:
-                try: when = datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(SH).strftime("%Y-%m-%d %H:%M")
-                except Exception: pass
+        mentions = sorted(usernames(r.get("mentions")) |
+                          usernames(r.get("taggedUsers")))
+        epoch = parse_ts(ts)
+        when = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d %H:%M") \
+            if epoch else ""
         who = IG[h]
         it = item(who, "IG 快拍", h, text, url, ts, first_img(r))
         it["title"] = f"{who} 快拍" + (f"：{text[:40]}" if text else "")
-        bits = [f"{who} 于 {when}（北京时间）发布快拍" if when else f"{who} 发布了新快拍"]
-        if text: bits.append(text[:300])
-        if mentions: bits.append("提及 " + "、".join("@" + m for m in mentions))
+        bits = [f"{who} 于 {when}（北京时间）发布快拍" if when
+                else f"{who} 发布了新快拍"]
+        if text:
+            bits.append(text[:300])
+        if mentions:
+            bits.append("提及 " + "、".join("@" + m for m in mentions))
         music = r.get("musicInfo") or r.get("music") or {}
-        song = (music.get("songName") or music.get("title") or "") if isinstance(music, dict) else ""
-        if song: bits.append(f"配乐《{song}》")
-        if r.get("videoUrl") or r.get("video_url") or str(r.get("mediaType") or r.get("media_type")) in ("2", "Video", "video"):
+        song = (music.get("songName") or music.get("title") or "") \
+            if isinstance(music, dict) else ""
+        if song:
+            bits.append(f"配乐《{song}》")
+        if r.get("videoUrl") or r.get("video_url") or \
+                str(r.get("mediaType") or r.get("media_type")) in ("2", "Video", "video"):
             bits.append("视频快拍")
         it["summary"] = "；".join(bits) + "。"
         out.append(it)
-    return out, len(rows) if isinstance(rows, list) else 0
+    return out, len(rows)
 
 def src_ig_mentions(token):
     targets = {a["ig"].lower(): who for who, a in ACCOUNTS if who != "Ditto"}
     rows = apify(os.environ.get("APIFY_IG_ACTOR", "apify/instagram-scraper"),
         {"directUrls": [f"https://www.instagram.com/{h}/" for h in targets],
-         "resultsType": "mentions", "resultsLimit": 10, "addParentData": True}, token)
+         "resultsType": "mentions", "resultsLimit": 5,
+         "onlyPostsNewerThan": newer_than_iso(12),
+         "addParentData": True}, token)
     out = []
-    for r in rows if isinstance(rows, list) else []:
-        owner = str(r.get("ownerUsername") or "").lower(); url = r.get("url") or r.get("permalink")
-        if not url or not owner or owner in IG or not recent(r.get("timestamp")): continue
-        tagged = usernames(r.get("taggedUsers")) | usernames(r.get("mentions")) | usernames(r.get("coauthors"))
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        owner = str(r.get("ownerUsername") or "").lower()
+        url = r.get("url") or r.get("permalink")
+        if not url or not owner or owner in IG or not recent(r.get("timestamp")):
+            continue
+        tagged = usernames(r.get("taggedUsers")) | usernames(r.get("mentions")) \
+            | usernames(r.get("coauthors"))
         hit = [h for h in targets if h in tagged]
         if not hit:
             src = str(r.get("inputUrl") or "").lower()
             hit = [h for h in targets if f"/{h}/" in src]
-        if not hit or not worthy_tag(r, owner): continue
-        who = "MilkLove" if {"panly.v", "loverrukk"} <= set(hit) else targets[hit[0]]
+        if not hit or not worthy_tag(r, owner):
+            continue
+        who = "MilkLove" if {"panly.v", "loverrukk"} <= set(hit) \
+            else targets[hit[0]]
+        it = item(who, "IG 帖子", owner, (r.get("caption") or "").strip(),
+                  url, r.get("timestamp"), first_img(r))
         text = (r.get("caption") or "").strip()
-        it = item(who, "IG 帖子", owner, text, url, r.get("timestamp"), first_img(r))
         it["title"] = f"@{owner} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"IG 帖子 @{owner}（艾特 {'、'.join('@' + h for h in hit)}）"
         out.append(it)
-    return out, len(rows) if isinstance(rows, list) else 0
+    return out, len(rows)
 
 def src_x(token):
-    xmap = {a["x"].lower(): who for who, a in ACCOUNTS}
-    q = " OR ".join([f"from:{h}" for h in xmap] + [f"@{h}" for h in list(xmap)[:3]])
+    """danek/twitter-scraper: {query, search_type, max_posts}; rows carry
+    tweet_id / screen_name / text / created_at / favorites / user_info."""
+    since = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    q = " OR ".join([f"from:{h}" for h in XMAP] +
+                    [f"@{h}" for h in list(XMAP)[:3]])
     rows = apify(os.environ.get("APIFY_X_ACTOR", "danek/twitter-scraper"),
-        {"searchTerms": [f"({q}) -filter:replies"], "sort": "Latest", "maxItems": 20}, token)
+        {"query": f"({q}) -filter:replies since:{since}",
+         "search_type": "Latest", "max_posts": 20}, token)
     out = []
-    for r in rows if isinstance(rows, list) else []:
-        if not isinstance(r, dict): continue
-        author = r.get("author") or r.get("user") or {}
-        h = str((author.get("userName") or author.get("username") or author.get("screen_name") or
-                 r.get("authorUsername") or r.get("username") or "")).lower().lstrip("@")
-        ts = r.get("createdAt") or r.get("created_at") or r.get("timestamp") or r.get("date")
-        if not h or not recent(ts): continue
-        tid = str(r.get("id") or r.get("id_str") or r.get("tweetId") or "")
-        url = r.get("url") or r.get("twitterUrl") or (f"https://x.com/{h}/status/{tid}" if tid else "")
-        if not url or "/status/" not in str(url): continue
-        text = str(r.get("text") or r.get("full_text") or r.get("content") or "").strip()
-        if h in xmap:
-            out.append(item(xmap[h], "X", h, text, url, ts, first_img(r))); continue
-        likes = r.get("likeCount") or r.get("favorite_count") or r.get("likes") or 0
-        verified = author.get("isVerified") or author.get("verified") or r.get("verified")
-        if h not in TAG_WHITELIST and not verified and (likes or 0) < 1000: continue
-        hit = [x for x in list(xmap)[:3] if f"@{x}" in text.lower()]
-        if not hit: continue
-        who = "MilkLove" if {"panlyyy", "loverrukk"} <= set(hit) else xmap[hit[0]]
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        author = r.get("author") or r.get("user") or r.get("user_info") or {}
+        h = str(r.get("screen_name") or author.get("screen_name") or
+                author.get("userName") or author.get("username") or
+                r.get("authorUsername") or r.get("username") or "") \
+            .lower().lstrip("@")
+        ts = r.get("created_at") or r.get("createdAt") or r.get("timestamp") \
+            or r.get("date")
+        if not h or not recent(ts):
+            continue
+        if r.get("is_reply") or r.get("in_reply_to_status_id") or \
+                r.get("in_reply_to"):
+            continue
+        tid = str(r.get("tweet_id") or r.get("id") or r.get("id_str") or
+                  r.get("tweetId") or "")
+        url = r.get("url") or r.get("twitterUrl") or \
+            (f"https://x.com/{h}/status/{tid}" if tid else "")
+        if not url or "/status/" not in str(url):
+            continue
+        text = str(r.get("text") or r.get("full_text") or
+                   r.get("content") or "").strip()
+        if h in XMAP:
+            out.append(item(XMAP[h], "X", h, text, url, ts, first_img(r)))
+            continue
+        if not worthy_tag(r, h):
+            continue
+        hit = [x for x in list(XMAP)[:3] if f"@{x}" in text.lower()]
+        if not hit:
+            continue
+        who = "MilkLove" if {"panlyyy", "loverrukk"} <= set(hit) \
+            else XMAP[hit[0]]
         it = item(who, "X", h, text, url, ts, first_img(r))
         it["title"] = f"@{h} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"X @{h}（艾特 {'、'.join('@' + x for x in hit)}）"
         out.append(it)
-    return out, len(rows) if isinstance(rows, list) else 0
+    return out, len(rows)
 
 def src_tiktok(token):
     rows = apify(os.environ.get("APIFY_TIKTOK_ACTOR", "clockworks/tiktok-scraper"),
-        {"profiles": list(TT), "resultsPerPage": 2}, token)
+        {"profiles": list(TT), "resultsPerPage": 2,
+         "profileSorting": "latest", "excludePinnedPosts": True}, token)
     out = []
-    for r in rows if isinstance(rows, list) else []:
-        h = str((r.get("authorMeta") or {}).get("name") or "").lower(); url = r.get("webVideoUrl") or r.get("url")
-        if url and h in TT and recent(r.get("createTimeISO") or r.get("createTime")):
-            out.append(item(TT[h], "TikTok", h, r.get("text") or r.get("desc"), url,
-                            r.get("createTimeISO") or r.get("createTime"), first_img(r)))
-    return out, len(rows) if isinstance(rows, list) else 0
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        h = str((r.get("authorMeta") or {}).get("name") or "").lower()
+        url = r.get("webVideoUrl") or r.get("url")
+        ts = r.get("createTimeISO") or r.get("createTime")
+        if url and h in TT and recent(ts):
+            out.append(item(TT[h], "TikTok", h,
+                            r.get("text") or r.get("desc"), url, ts,
+                            first_img(r)))
+    return out, len(rows)
 
-def from_apify(token, fast=False):
-    """Fetch sources in parallel. Returns (items, ig_posts_failed)."""
-    minute = datetime.now(timezone.utc).minute
-    tasks = {"IG posts": lambda: src_ig_posts(token, fast)}
-    if not fast:
-        # Gates align with the workflow cron (minute 1,6,11,...):
-        # stories every 10m, mentions every 30m, X/TikTok every 15m.
-        if minute % 10 < 5 or os.environ.get("FORCE_STORIES"):
-            tasks["IG stories"] = lambda: src_ig_stories(token)
-        if minute % 30 < 5 or os.environ.get("FORCE_TAGGED"):
-            tasks["IG mentions"] = lambda: src_ig_mentions(token)
-        if minute % 15 < 5 or os.environ.get("FORCE_X"):
-            tasks["X"] = lambda: src_x(token)
-            tasks["TikTok"] = lambda: src_tiktok(token)
-    out, ig_failed = [], False
-    with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
-        futures = {pool.submit(fn): name for name, fn in tasks.items()}
-        for fut, name in futures.items():
-            try:
-                items, rows = fut.result()
-                print(f"{name}: {rows} rows, {len(items)} recent items")
-                out += items
-            except Exception as e:
-                print(f"{name} FAILED: {e}", file=sys.stderr)
-                if name == "IG posts":
-                    ig_failed = True
-    return out, ig_failed
+# ---------------------------------------------------------------- git sync
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT, *args],
+                          capture_output=True, text=True)
 
-def main():
-    fast = bool(os.environ.get("FEED_FAST"))
-    with open(DATA, encoding="utf-8") as f:
-        data = json.load(f)
+def commit_push(message):
+    """Commit data.json and push. Only inside GitHub Actions; the checkout
+    token persists, so this works even with the old workflow whose commit
+    step is skipped when the script step fails."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git("config", "user.name", "github-actions[bot]")
+    git("config", "user.email",
+        "41898282+github-actions[bot]@users.noreply.github.com")
+    if git("diff", "--quiet", "--", "data.json").returncode == 0:
+        return
+    git("add", "data.json")
+    if git("commit", "-m", message).returncode != 0:
+        print("git commit failed", file=sys.stderr)
+        return
+    if git("push").returncode == 0:
+        print("pushed:", message)
+        return
+    # Someone (manual sync) pushed meanwhile: rebase and retry once.
+    if git("pull", "--rebase", "origin", "main").returncode != 0:
+        git("rebase", "--abort")
+        print("git rebase conflict; leaving commit for workflow step",
+              file=sys.stderr)
+        return
+    if git("push").returncode == 0:
+        print("pushed after rebase:", message)
+    else:
+        print("git push failed", file=sys.stderr)
+
+# ---------------------------------------------------------------- main
+def merge(data, fresh):
     feed = data.get("feed", [])
-    seen = {(i.get("url") or "").split("?")[0].rstrip("/") for i in feed}
-    fresh, ig_failed = [], False
-    if os.environ.get("X_BEARER_TOKEN") and not fast:
-        fresh += from_x_api(os.environ["X_BEARER_TOKEN"])
-    if os.environ.get("APIFY_TOKEN"):
-        items, ig_failed = from_apify(os.environ["APIFY_TOKEN"], fast)
-        fresh += items
-    if not fresh:
-        print("no items fetched; nothing to do")
-        sys.exit(1 if ig_failed else 0)
     by_url = {(i.get("url") or "").split("?")[0].rstrip("/"): i for i in feed}
     backfilled = 0
     for i in fresh:
         old = by_url.get(i["url"].split("?")[0].rstrip("/"))
         if old is not None and i.get("img") and not old.get("img"):
-            old["img"] = i["img"]; backfilled += 1
-    new = [i for i in fresh if i["url"].split("?")[0].rstrip("/") not in seen]
-    uniq, urls = [], set()
-    for i in sorted(new, key=lambda x: x["date"], reverse=True):
-        if i["url"] not in urls:
-            urls.add(i["url"]); uniq.append(i)
-    if not uniq and not backfilled:
-        print("no new items")
-        sys.exit(1 if ig_failed else 0)
-    data["feed"] = (uniq + feed)[:60]
-    data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
+            old["img"] = i["img"]
+            backfilled += 1
+    new, seen = [], set(by_url)
+    for i in sorted(fresh, key=lambda x: x.get("ts") or 0, reverse=True):
+        key = i["url"].split("?")[0].rstrip("/")
+        if key not in seen:
+            seen.add(key)
+            new.append(i)
+    if new or backfilled:
+        data["feed"] = (new + feed)[:60]
+        data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
+    return new, backfilled
+
+def save(data):
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f"added {len(uniq)} items, backfilled {backfilled} images")
-    for i in uniq:
-        print("NEW:", i["source"], i["url"])
-    sys.exit(1 if ig_failed else 0)
+
+def main():
+    token = os.environ.get("APIFY_TOKEN")
+    if not token:
+        print("APIFY_TOKEN not set; nothing to do", file=sys.stderr)
+        sys.exit(1)
+    with open(DATA, encoding="utf-8") as f:
+        data = json.load(f)
+    state = data.setdefault("autoState", {})
+    now = int(time.time())
+    # (name, fn, due interval seconds or None=every run, critical)
+    plan = [
+        ("IG posts", src_ig_posts, None, True),
+        ("IG stories", src_ig_stories, None, False),
+        ("X", src_x, None, False),
+        ("IG mentions", src_ig_mentions, 25 * 60, False),
+        ("TikTok", src_tiktok, 12 * 60, False),
+    ]
+    if os.environ.get("FEED_FAST"):
+        plan = plan[:2]
+    failures = []
+    for name, fn, interval, critical in plan:
+        key = name.lower().replace(" ", "_")
+        if interval and now - int(state.get(key) or 0) < interval \
+                and not os.environ.get("FORCE_ALL"):
+            print(f"{name}: not due yet, skip")
+            continue
+        try:
+            items, rows = fn(token)
+        except Exception as e:
+            print(f"{name} FAILED: {e}", file=sys.stderr)
+            failures.append(name)
+            if critical:  # one retry for the core source
+                try:
+                    items, rows = fn(token)
+                    failures.remove(name)
+                    print(f"{name}: retry ok")
+                except Exception as e2:
+                    print(f"{name} retry FAILED: {e2}", file=sys.stderr)
+                    continue
+            else:
+                continue
+        state[key] = int(time.time())
+        state["lastCheck"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M:%S 北京时间")
+        state["lastSource"] = name
+        new, backfilled = merge(data, items)
+        print(f"{name}: {rows} rows, {len(items)} recent, "
+              f"{len(new)} new, {backfilled} images backfilled")
+        for i in new:
+            print("NEW:", i["source"], i["url"])
+        save(data)
+        commit_push(f"auto: update feed ({name})" if new
+                    else "auto: heartbeat")
+    # Final heartbeat so a run with every source skipped/failed still leaves
+    # evidence; failure exit code AFTER pushes so the run turns red as alarm
+    # without discarding fetched items.
+    state["lastCheck"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M:%S 北京时间")
+    state["lastFailures"] = failures
+    save(data)
+    commit_push("auto: heartbeat")
+    if failures:
+        print("failed sources:", ", ".join(failures), file=sys.stderr)
+    sys.exit(1 if "IG posts" in failures else 0)
 
 if __name__ == "__main__":
     main()
