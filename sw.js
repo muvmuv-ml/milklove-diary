@@ -1,5 +1,5 @@
 /* MilkLove日记 PWA service worker: network-first, cache only as offline fallback */
-const CACHE="milklove-v3";
+const CACHE="milklove-v4";
 const SHELL=["./","index.html","manifest.webmanifest","icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));

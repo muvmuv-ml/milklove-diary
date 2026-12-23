@@ -109,8 +109,8 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 .card:focus-within{position:relative;z-index:5}
 .city-picker{position:relative}
 .city-picker::after{content:"⌕";position:absolute;right:13px;top:7px;font-size:19px;color:var(--pink-d);pointer-events:none}
-.city-picker input{padding-right:40px}
-.city-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:70;max-height:264px;overflow:auto;
+.city-picker input{padding-right:40px;font-size:16px}
+.city-list{position:static;margin-top:6px;max-height:264px;overflow:auto;-webkit-overflow-scrolling:touch;
   border-radius:16px;padding:6px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px) saturate(180%);
   backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.78);
   box-shadow:0 16px 36px rgba(190,90,140,.24)}
@@ -182,6 +182,10 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 .magcard .cov{aspect-ratio:3/4;background:linear-gradient(160deg,var(--pink-soft),var(--green-soft));
   display:flex;align-items:center;justify-content:center;color:var(--muted);padding:14px;text-align:center;font-size:14px;line-height:1.5}
 .magcard .cov img{width:100%;height:100%;object-fit:cover;display:block}
+a.cov{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.magcard[data-open]{cursor:pointer}
+.magcard .info b a{color:inherit;text-decoration:none}
+.magcard .star{z-index:2}
 .magcard .cov.has{padding:0}
 .magcard .info{padding:10px 12px}
 .magcard b{font-size:14px;line-height:1.4;display:block}
@@ -810,11 +814,11 @@ function magHTML(){
     ${filterBar("magWhoFilter",[["all",L.all],["Milk","Milk"],["Love","Love"],["MilkLove","MilkLove"]],magWho)}
     ${filterBar("magYearFilter",[["all",L.allYear],...years.map(y=>[y,y])],magYear)}
     ${items.length?`<div class="grid2">${items.map(it=>`
-      <div class="magcard">${starBtn("mag",it)}
-        <div class="cov ${it.img?"has":""}">${it.img
-          ?`<img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`
-          :esc(pick(it,"title"))}</div>
-        <div class="info"><b>${esc(pick(it,"title"))}</b>
+      <div class="magcard"${it.url?` data-open="${esc(it.url)}"`:""}>${starBtn("mag",it)}
+        ${it.url
+          ?`<a class="cov ${it.img?"has":""}" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${it.img?`<img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`:esc(pick(it,"title"))}</a>`
+          :`<div class="cov ${it.img?"has":""}">${it.img?`<img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`:esc(pick(it,"title"))}</div>`}
+        <div class="info"><b>${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
           <div class="meta"><span>${esc(it.date||"")}</span>${whoBadge(it.who)}</div>
           ${it.url?`<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source||L.source)} ↗</a>`:""}
         </div>
@@ -828,22 +832,27 @@ const CITIES={};for(const g of Object.values(CITY_GROUPS))for(const e of g.split
 function cityList(){const gi=lang==="en"?1:lang==="th"?2:0,out=[];
  for(const [g,list] of Object.entries(CITY_GROUPS))for(const e of list.split(";"))out.push({city:e.split(":")[0],group:g.split("|")[gi]});
  return out}
-function cityPickerHTML(id,sel,ph){return `<div class="city-picker"><input type="search" id="${id}" value="${esc(sel||"")}" data-value="${esc(sel||"")}" placeholder="${esc(ph)} · ${esc(t().citySearch)}" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="${id}List"><div class="city-list" id="${id}List" role="listbox" hidden></div></div>`}
+function cityPickerHTML(id,sel,ph){return `<div class="city-picker"><input type="text" id="${id}" value="${esc(sel||"")}" data-value="${esc(sel||"")}" placeholder="🔍 ${esc(t().citySearch)}" autocomplete="off" autocapitalize="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="${id}List"><div class="city-list" id="${id}List" role="listbox" hidden></div></div>`}
 function bindCityPicker(id,onPick){const input=document.getElementById(id);if(!input)return;
- const box=input.parentElement.querySelector(".city-list");let items=[];
- const close=()=>{box.hidden=true;input.setAttribute("aria-expanded","false")};
- const choose=c=>{input.value=c;input.dataset.value=c;close();if(onPick)onPick(c)};
+ const box=input.parentElement.querySelector(".city-list");let items=[],dirty=false;
+ const close=()=>{box.hidden=true;box.innerHTML="";input.setAttribute("aria-expanded","false")};
+ const choose=c=>{input.value=c;input.dataset.value=c;dirty=false;close();input.blur();if(onPick)onPick(c)};
  const show=()=>{const q=input.value.trim().toLowerCase();
-  items=cityList().filter(x=>!q||x.city.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)).slice(0,80);
+  if(!q){items=[];box.innerHTML=`<div class="city-none">${esc(t().citySearch)}：三明 / 温州 / 曼谷</div>`;
+   box.hidden=false;input.setAttribute("aria-expanded","true");return}
+  items=cityList().filter(x=>x.city.toLowerCase().includes(q)).slice(0,30);
   box.innerHTML=items.length?items.map(x=>`<button type="button" role="option" data-city="${esc(x.city)}"><span>${esc(x.city)}</span><small>${esc(x.group)}</small></button>`).join(""):`<div class="city-none">${esc(t().cityNone)}</div>`;
   box.hidden=false;input.setAttribute("aria-expanded","true");
-  box.querySelectorAll("[data-city]").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();choose(b.dataset.city)}))};
- input.addEventListener("focus",()=>{input.select();show()});
- input.addEventListener("input",()=>{if(input.value.trim()!==input.dataset.value)input.dataset.value="";show()});
+  box.querySelectorAll("[data-city]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.city)))};
+ input.addEventListener("focus",()=>{if(input.dataset.value&&input.value===input.dataset.value)input.value="";show()});
+ input.addEventListener("input",()=>{dirty=true;show()});
+ input.addEventListener("compositionend",show);
  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&items.length){e.preventDefault();choose(items[0].city)}else if(e.key==="Escape")close()});
  input.addEventListener("blur",()=>setTimeout(()=>{close();
-  if(input.dataset.value)input.value=input.dataset.value;
-  else if(id==="homeCity"&&!input.value.trim()&&onPick)onPick("")},120))}
+  if(input.dataset.value&&!dirty)input.value=input.dataset.value;
+  else if(id==="homeCity"&&dirty&&!input.value.trim()&&onPick)onPick("");
+  else if(input.dataset.value)input.value=input.dataset.value;
+  dirty=false},250))}
 const CITY_ALIAS=[["澳门","澳门"],["Macau","澳门"],["香港","香港"],["Hong Kong","香港"],["台北","台北"],["Taipei","台北"],["高雄","高雄"],["Kaohsiung","高雄"],["曼谷","曼谷"],["Bangkok","曼谷"],["Samyan","曼谷"],["QSNCC","曼谷"],["MBK","曼谷"],["Nonthaburi","暖武里"],["暖武里","暖武里"],["马尼拉","马尼拉"],["Manila","马尼拉"],["菲律宾","马尼拉"],["新加坡","新加坡"],["Singapore","新加坡"],["吉隆坡","吉隆坡"],["Kuala Lumpur","吉隆坡"],["Sunway","吉隆坡"],["胡志明","胡志明市"],["Ho Chi Minh","胡志明市"],["东京","东京"],["Tokyo","东京"],["大阪","大阪"],["Osaka","大阪"],["首尔","首尔"],["Seoul","首尔"],["马德里","马德里"],["Madrid","马德里"],["巴黎","巴黎"],["Paris","巴黎"],["达拉斯","达拉斯"],["得克萨斯","达拉斯"],["墨西哥城","墨西哥城"],["圣保罗","圣保罗"],["南宁","南宁"],["Nanning","南宁"],["重庆","重庆"],["Chongqing","重庆"],["上海","上海"],["Shanghai","上海"]];
 function cityOf(it){const txt=(it.place||"")+" "+(it.title||"");for(const [k,v] of CITY_ALIAS)if(txt.includes(k))return v;return null}
 function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -1153,7 +1162,7 @@ fetch("data.json?t="+Date.now())
 /* ================= PWA install ================= */
 (function(){
   if("serviceWorker" in navigator){
-    window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+    window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=4").catch(()=>{}));
   }
   const pill=$("#installPill"),modal=$("#installModal");
   const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
