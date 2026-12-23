@@ -151,6 +151,10 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 .stat b{font-size:24px;display:block;color:var(--pink-d)}
 .stat:nth-child(2) b{color:var(--green-d)}
 .stat span{font-size:12px;color:var(--muted)}
+.trip-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.trip-map{background:linear-gradient(160deg,#eafaf2,#fff0f7);border-radius:18px;box-shadow:var(--shadow);padding:8px;margin:10px 0}
+.trip-map svg{width:100%;height:auto;display:block}
+.trip-add{width:100%;padding:13px;font-size:16px;margin:10px 0}
 /* timeline */
 .tl{position:relative;margin:6px 0 0 8px;padding-left:22px;border-left:3px solid transparent;
   border-image:linear-gradient(180deg,var(--pink),var(--green)) 1}
@@ -225,7 +229,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  likeNone:"设置你开始喜欢 MilkLove 的日期，记录专属纪念日。",likeDay:"第 {n} 天",
  statLike:"喜欢天数",statCheck:"签到天数",statFav:"我的收藏",
  myTrip:"🧳 我的奔赴",myTripEmpty:"还没有确认奔赴的行程，去行程页标记一场吧！",
- myPast:"参加过的活动 {n} 场",clear:"清除本机记录",cleared:"本机记录已清除",
+ myPast:"参加过的活动 {n} 场",homeCity:"常驻地",homePick:"选择常驻地",tripCount:"奔赴次数",litCities:"点亮城市",km:"追梦公里",addTrip:"记一次奔赴",dest:"目的地",tripDate:"日期",tripName:"活动名称（选填）",saveTrip:"保存奔赴",nextMeet:"距离下一次见面还有 {n} 天",pickMeet:"选一场你要去的活动",pastMark:"往期活动在行程页点「我参加过」，会自动标上地图。",clear:"清除本机记录",cleared:"本机记录已清除",
  worksTitle:"🎬 作品",cpTitle:"💗 CP 时间轴",cpDesc:"Milk 与 Love 一起走过的作品之路。",
  favTitle:"⭐ 我的收藏",favEmpty:"还没有收藏，点动态或杂志上的 ☆ 就能收藏到这里。",
  favKind:{feed:"动态",events:"行程",archive:"往期",works:"作品",mag:"杂志",book:"书展",solo:"个见"},
@@ -258,7 +262,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  likeNone:"Set the date you started loving MilkLove.",likeDay:"Day {n}",
  statLike:"Days of love",statCheck:"Check-ins",statFav:"Saved",
  myTrip:"🧳 My Trips",myTripEmpty:"No trips confirmed yet — mark one on the Schedule page!",
- myPast:"Attended {n} events",clear:"Clear local records",cleared:"Local records cleared",
+ myPast:"Attended {n} events",homeCity:"Home city",homePick:"Choose home city",tripCount:"Trips",litCities:"Cities lit",km:"Dream km",addTrip:"Log a trip",dest:"Destination",tripDate:"Date",tripName:"Event (optional)",saveTrip:"Save trip",nextMeet:"{n} days to next meeting",pickMeet:"Pick an event you will attend",pastMark:"Mark past events as attended on Schedule; they appear on the map.",clear:"Clear local records",cleared:"Local records cleared",
  worksTitle:"🎬 Works",cpTitle:"💗 CP Timeline",cpDesc:"The works Milk and Love have shared together.",
  favTitle:"⭐ My Saved Items",favEmpty:"Nothing saved yet. Tap ☆ on updates or magazines to save them here.",
  favKind:{feed:"Update",events:"Schedule",archive:"Past",works:"Work",mag:"Magazine",book:"Book fair",solo:"Solo meet"},
@@ -291,7 +295,7 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  likeNone:"ตั้งวันที่คุณเริ่มรัก MilkLove",likeDay:"วันที่ {n}",
  statLike:"วันที่รัก",statCheck:"วันเช็กอิน",statFav:"ที่บันทึก",
  myTrip:"🧳 ทริปของฉัน",myTripEmpty:"ยังไม่มีทริปที่ยืนยัน ไปทำเครื่องหมายที่หน้าตารางงานเลย!",
- myPast:"เคยร่วมงาน {n} งาน",clear:"ล้างบันทึกในเครื่อง",cleared:"ล้างบันทึกแล้ว",
+ myPast:"เคยร่วมงาน {n} งาน",homeCity:"เมืองประจำ",homePick:"เลือกเมืองประจำ",tripCount:"จำนวนทริป",litCities:"เมืองที่จุดสว่าง",km:"กิโลเมตรแห่งฝัน",addTrip:"บันทึกทริป",dest:"ปลายทาง",tripDate:"วันที่",tripName:"ชื่องาน (ไม่บังคับ)",saveTrip:"บันทึกทริป",nextMeet:"อีก {n} วันถึงวันเจอกัน",pickMeet:"เลือกงานที่คุณจะไป",pastMark:"ทำเครื่องหมายงานที่ผ่านมาในตารางงาน จะปรากฏบนแผนที่",clear:"ล้างบันทึกในเครื่อง",cleared:"ล้างบันทึกแล้ว",
  worksTitle:"🎬 ผลงาน",cpTitle:"💗 ไทม์ไลน์ CP",cpDesc:"ผลงานที่ Milk และ Love เดินทางมาด้วยกัน",
  favTitle:"⭐ รายการที่บันทึก",favEmpty:"ยังไม่มีรายการที่บันทึก แตะ ☆ ที่อัปเดตหรือนิตยสารเพื่อบันทึกไว้ที่นี่",
  favKind:{feed:"อัปเดต",events:"ตารางงาน",archive:"งานที่ผ่านมา",works:"ผลงาน",mag:"นิตยสาร",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว"},
@@ -586,15 +590,46 @@ function magHTML(){
     :`<div class="empty">${esc(L.noResult)}</div>`}
   </section>`;
 }
+
+const CITIES={"三明":[26.26,117.64],"上海":[31.23,121.47],"北京":[39.90,116.40],"广州":[23.13,113.26],"深圳":[22.54,114.06],"成都":[30.57,104.07],"重庆":[29.56,106.55],"南宁":[22.82,108.37],"武汉":[30.59,114.31],"西安":[34.34,108.94],"杭州":[30.27,120.15],"南京":[32.06,118.80],"长沙":[28.23,112.94],"厦门":[24.48,118.09],"福州":[26.08,119.30],"昆明":[25.04,102.71],"哈尔滨":[45.80,126.53],"沈阳":[41.81,123.43],"天津":[39.13,117.20],"青岛":[36.07,120.38],"郑州":[34.75,113.63],"苏州":[31.30,120.58],"澳门":[22.20,113.55],"香港":[22.32,114.17],"台北":[25.03,121.57],"高雄":[22.62,120.31],"曼谷":[13.76,100.50],"暖武里":[13.86,100.51],"马尼拉":[14.60,120.98],"新加坡":[1.35,103.82],"吉隆坡":[3.14,101.69],"胡志明市":[10.82,106.63],"东京":[35.68,139.69],"大阪":[34.69,135.50],"首尔":[37.57,126.98],"马德里":[40.42,-3.70],"巴黎":[48.86,2.35],"达拉斯":[32.78,-96.80],"墨西哥城":[19.43,-99.13],"圣保罗":[-23.55,-46.63]};
+const CITY_ALIAS=[["澳门","澳门"],["Macau","澳门"],["香港","香港"],["Hong Kong","香港"],["台北","台北"],["Taipei","台北"],["高雄","高雄"],["Kaohsiung","高雄"],["曼谷","曼谷"],["Bangkok","曼谷"],["Samyan","曼谷"],["QSNCC","曼谷"],["MBK","曼谷"],["Nonthaburi","暖武里"],["暖武里","暖武里"],["马尼拉","马尼拉"],["Manila","马尼拉"],["菲律宾","马尼拉"],["新加坡","新加坡"],["Singapore","新加坡"],["吉隆坡","吉隆坡"],["Kuala Lumpur","吉隆坡"],["Sunway","吉隆坡"],["胡志明","胡志明市"],["Ho Chi Minh","胡志明市"],["东京","东京"],["Tokyo","东京"],["大阪","大阪"],["Osaka","大阪"],["首尔","首尔"],["Seoul","首尔"],["马德里","马德里"],["Madrid","马德里"],["巴黎","巴黎"],["Paris","巴黎"],["达拉斯","达拉斯"],["得克萨斯","达拉斯"],["墨西哥城","墨西哥城"],["圣保罗","圣保罗"],["南宁","南宁"],["Nanning","南宁"],["重庆","重庆"],["Chongqing","重庆"],["上海","上海"],["Shanghai","上海"]];
+function cityOf(it){const txt=(it.place||"")+" "+(it.title||"");for(const [k,v] of CITY_ALIAS)if(txt.includes(k))return v;return null}
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function allTrips(){
+ const joined=getJoined(),out=[];
+ for(const kind of ["events","archive","book","solo"])for(const it of (D[kind]||[]))
+  if(joined.includes(itemKey(kind,it))){const c=cityOf(it);if(c)out.push({city:c,date:it.date||"",title:pick(it,"title"),kind,it})}
+ for(const m of store.get("manualTrips",[]))if(CITIES[m.city])out.push({...m,manual:true});
+ return out.sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+}
+function tripMapHTML(home,trips){
+ const pts={};trips.forEach(x=>pts[x.city]=(pts[x.city]||0)+1);
+ const proj=c=>{const [la,lo]=CITIES[c];return [(lo+180)/360*560,(90-la)/180*300]};
+ let arcs="",dots="";
+ if(home&&CITIES[home]){const [hx,hy]=proj(home);
+  for(const c of Object.keys(pts)){if(c===home)continue;const [x,y]=proj(c),mx=(hx+x)/2,my=Math.min(hy,y)-Math.max(18,Math.abs(x-hx)*.22);
+   arcs+=`<path d="M${hx} ${hy} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#e7548f" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>`}}
+ for(const [c,n] of Object.entries(pts)){const [x,y]=proj(c);
+  dots+=`<circle cx="${x}" cy="${y}" r="${6+Math.min(n,5)}" fill="#ff7eb6" opacity=".35"/><circle cx="${x}" cy="${y}" r="4" fill="#e7548f" stroke="#fff" stroke-width="1.5"/><text x="${x+7}" y="${y-6}" font-size="11" fill="#243b33" font-weight="700">${esc(c)}</text>`}
+ if(home&&CITIES[home]){const [x,y]=proj(home);dots+=`<circle cx="${x}" cy="${y}" r="6" fill="#1fae6e" stroke="#fff" stroke-width="2"/><text x="${x+8}" y="${y+4}" font-size="11" fill="#1fae6e" font-weight="800">⌂ ${esc(home)}</text>`}
+ return `<div class="trip-map"><svg viewBox="0 0 560 300" role="img" aria-label="奔赴地图">
+ <rect width="560" height="300" rx="14" fill="#eafaf2"/>
+ ${[0,1,2,3,4,5].map(i=>`<line x1="${i*112}" y1="0" x2="${i*112}" y2="300" stroke="#cfe9dc"/>`).join("")}
+ ${[0,1,2,3].map(i=>`<line x1="0" y1="${i*100}" x2="560" y2="${i*100}" stroke="#cfe9dc"/>`).join("")}
+ <text x="280" y="150" text-anchor="middle" font-size="42" opacity=".12">♡</text>${arcs}${dots}</svg></div>`;
+}
 function meHTML(){
   const L=t();
   const since=store.get("likeSince","");
   const likeN=since?Math.max(0,-(daysUntil(since)??0))+1:0;
   const checks=getCheckins();
-  const joined=getJoined();
-  const trips=(D.events||[]).filter(it=>joined.includes(itemKey("events",it)))
-    .sort((a,b)=>(a.date||"").localeCompare(b.date||""));
-  const pastCount=joined.filter(k=>!k.startsWith("events|")).length;
+  const trips=allTrips();
+  const home=store.get("homeCity","");
+  const lit=new Set(trips.map(x=>x.city));
+  const km=home&&CITIES[home]?Math.round(trips.reduce((sum,x)=>sum+hav(CITIES[home],CITIES[x.city]),0)):0;
+  const futureTrips=trips.filter(x=>{const d=daysUntil(x.date);return d!==null&&d>=0});
+  const next=futureTrips[0];
+  const cityOpts=sel=>`<option value="">${esc(L.homePick)}</option>`+Object.keys(CITIES).map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("");
   return `
   <section class="sec" style="margin-top:2px"><h2><span class="bar"></span>${esc(L.meTitle)}</h2>
     <div class="hero" style="padding:20px 16px">
@@ -614,9 +649,29 @@ function meHTML(){
     </div>
   </section>
   <section class="sec"><h2><span class="bar"></span>${esc(L.myTrip)}</h2>
-    ${trips.length?trips.map(it=>cardHTML("events",it,{join:true,future:true,countdown:true})).join("")
+    <div class="trip-stats">
+      <div class="stat"><b>${trips.length}</b><span>${esc(L.tripCount)}</span></div>
+      <div class="stat"><b>${lit.size}</b><span>${esc(L.litCities)}</span></div>
+      <div class="stat"><b>${km.toLocaleString()}</b><span>${esc(L.km)}</span></div>
+    </div>
+    <div class="card">
+      <label class="f" style="margin-top:0">⌂ ${esc(L.homeCity)}</label>
+      <select id="homeCity">${cityOpts(home)}</select>
+      <p style="text-align:center;font-weight:700;color:var(--pink-d)">${next?esc(L.nextMeet.replace("{n}",daysUntil(next.date))):esc(L.pickMeet)}</p>
+    </div>
+    ${tripMapHTML(home,trips)}
+    <p style="color:var(--muted);font-size:13px;text-align:center">${esc(L.pastMark)}</p>
+    <div class="card pink">
+      <b class="t">✈️ ${esc(L.addTrip)}</b>
+      <label class="f">${esc(L.dest)}</label><select id="manualCity">${cityOpts("")}</select>
+      <label class="f">${esc(L.tripDate)}</label><input type="date" id="manualDate" value="${todayStr()}">
+      <label class="f">${esc(L.tripName)}</label><input type="text" id="manualTitle" maxlength="80">
+      <button class="btn trip-add" id="manualAdd">＋ ${esc(L.saveTrip)}</button>
+    </div>
+    ${trips.length?[...trips].reverse().map((x,i)=>x.manual
+      ?`<article class="card pink"><b class="t">${esc(x.title||x.city)}</b><div class="meta"><span>${esc(x.date)}</span><span class="badge pink">📍 ${esc(x.city)}</span></div><button class="del" data-manual-del="${store.get("manualTrips",[]).indexOf(store.get("manualTrips",[]).find(m=>m.city===x.city&&m.date===x.date&&(m.title||"")===(x.title||"")))}">🗑 ${esc(L.merchDel)}</button></article>`
+      :cardHTML(x.kind,x.it,{join:true,future:x.kind==="events",countdown:x.kind==="events"})).join("")
       :`<div class="empty">${esc(L.myTripEmpty)}</div>`}
-    ${pastCount?`<p style="text-align:center;color:var(--muted)">${esc(L.myPast.replace("{n}",pastCount))}</p>`:""}
     <div style="text-align:center;margin-top:18px">
       <button class="btn ghost small" id="clearBtn">${esc(L.clear)}</button>
     </div>
@@ -741,9 +796,19 @@ function bindPage(){
   const ls=$("#likeSave");
   if(ls)ls.addEventListener("click",()=>{
     const v=$("#likeDate").value;if(v){store.set("likeSince",v);render()}});
+
+  const hc=$("#homeCity");
+  if(hc)hc.addEventListener("change",()=>{store.set("homeCity",hc.value);render()});
+  const ma2=$("#manualAdd");
+  if(ma2)ma2.addEventListener("click",()=>{
+    const city=$("#manualCity").value,date=$("#manualDate").value;
+    if(!city||!date){toast(t().dest);return}
+    const arr=store.get("manualTrips",[]);
+    arr.push({city,date,title:$("#manualTitle").value.trim()});
+    store.set("manualTrips",arr);render();toast(t().addTrip+" ✓")});
   const cb=$("#clearBtn");
   if(cb)cb.addEventListener("click",()=>{
-    ["favs","joined","checkins","likeSince","tripPlan","merch"].forEach(k=>store.del(k));
+    ["favs","joined","checkins","likeSince","tripPlan","merch","manualTrips","homeCity"].forEach(k=>store.del(k));
     render();toast(t().cleared)});
 }
 /* global clicks: nav, fav, join, merch delete */
@@ -756,6 +821,8 @@ document.addEventListener("click",e=>{
   const join=e.target.closest("[data-join]");
   if(join&&D){const it=findItem(join.dataset.join,join.dataset.key);
     if(it)toggleJoined(join.dataset.join,it);return}
+  const mdel=e.target.closest("[data-manual-del]");
+  if(mdel){const arr=store.get("manualTrips",[]);arr.splice(+mdel.dataset.manualDel,1);store.set("manualTrips",arr);render();return}
   const del=e.target.closest("[data-merch-del]");
   if(del){const items=store.get("merch",[]);items.splice(+del.dataset.merchDel,1);
     store.set("merch",items);render()}
