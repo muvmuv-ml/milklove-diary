@@ -108,13 +108,21 @@
       "who": "Ditto",
       "ts": 1798007883,
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ditto-story-20261223/1-thumb.jpg",
-      "imgs": [
+      "original": "ปิดกล้องแล้วต่อไปคงต้องเปิดใจ เอ้ย เปิดคลัง 😎🥺🌷✨ #DittoSeries #GMMTV",
+      "media": [
         {
-          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ditto-story-20261223/1-thumb.jpg",
-          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ditto-story-20261223/1.jpg"
+          "type": "video",
+          "src": "feed-media/dc88c18476/1.mp4",
+          "poster": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958473815_18093872600534948_6363552770161309327_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA1ODMwNjUwMzE1MTgzMTMxMzE4MDkzODcyNTk0NTM0OTQ4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMDYuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=0oli6dm3T1oQ7kNvwGSOyno&_nc_oc=AdoLXIE9Z6wN2tNpOVRVktTFZUtAfqQReKV9f6Le9GsM9EjiS5nPvNlZY0RVdU3-PD4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=9gRqdH18TY1HN7l586z1mg&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQURfGel9mveCZINiM7HswV4L1EDwEbUnaVBHSPWqedi0w&oe=6B31C1C2"
         }
       ],
-      "original": "ปิดกล้องแล้วต่อไปคงต้องเปิดใจ เอ้ย เปิดคลัง 😎🥺🌷✨ #DittoSeries #GMMTV"
+      "videos": [
+        {
+          "src": "feed-media/dc88c18476/1.mp4",
+          "poster": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958473815_18093872600534948_6363552770161309327_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA1ODMwNjUwMzE1MTgzMTMxMzE4MDkzODcyNTk0NTM0OTQ4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMDYuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=0oli6dm3T1oQ7kNvwGSOyno&_nc_oc=AdoLXIE9Z6wN2tNpOVRVktTFZUtAfqQReKV9f6Le9GsM9EjiS5nPvNlZY0RVdU3-PD4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=9gRqdH18TY1HN7l586z1mg&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQURfGel9mveCZINiM7HswV4L1EDwEbUnaVBHSPWqedi0w&oe=6B31C1C2"
+        }
+      ],
+      "isVideo": true
     },
     {
       "date": "2026-12-23",
@@ -1932,9 +1940,9 @@
   ],
   "autoState": {
     "ig_posts": 1798035368,
-    "lastCheck": "2026-12-23 22:16:08 北京时间",
-    "lastSource": "IG posts",
-    "ig_stories": 1798034481,
+    "lastCheck": "2026-12-23 22:16:20 北京时间",
+    "lastSource": "IG stories",
+    "ig_stories": 1798035380,
     "ig_mentions": 1798034226,
     "tiktok": 1798034256,
     "lastFailures": [],
