@@ -83,6 +83,9 @@ img,svg,video{max-width:100%}
 .badge.orange{background:#fff0dd;color:#d97c16}
 .badge.gray{background:#eef3f1;color:var(--muted)}
 .src{font-size:13px;word-break:break-all}
+.feed-img{display:block;margin:10px 0 4px;border-radius:14px;overflow:hidden}
+.feed-img img{width:100%;max-height:420px;object-fit:cover;display:block}
+.card b.t a{color:inherit;text-decoration:none}
 .star{border:0;background:transparent;font-size:20px;line-height:1;color:#d8c9d2;padding:2px 4px;float:right}
 .star.on{color:#ffb400}
 .empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px;line-height:1.7}
@@ -578,7 +581,8 @@ function cardHTML(kind,it,opts={}){
   const joinBtn=opts.join?`<div class="join"><button class="btn small ${isJoined(kind,it)?"":"ghost"}" data-join="${esc(kind)}" data-key="${esc(itemKey(kind,it))}">${isJoined(kind,it)?(opts.future?t().joined:t().joinedPast):(opts.future?t().joinGo:t().joinPast)}</button></div>`:"";
   return `<article class="card ${it.who&&it.who.includes("Love")&&!it.who.includes("Milk")?"pink":""}">
     ${starBtn(kind,it)}
-    <b class="t">${esc(pick(it,"title"))}</b>
+    <b class="t">${kind==="feed"&&it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
+    ${kind==="feed"&&it.img?`<a class="feed-img" href="${esc(it.url||it.img)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.remove()"></a>`:""}
     <div class="meta"><span>${esc(it.date||"")}</span>${whoBadge(it.who)}${it.badge?`<span class="badge pink">${esc(it.badge)}</span>`:""}${when}</div>
     ${pick(it,"place")?`<p>📍 ${esc(pick(it,"place"))}</p>`:""}
     ${pick(it,"summary")?`<p>${esc(pick(it,"summary"))}</p>`:""}
