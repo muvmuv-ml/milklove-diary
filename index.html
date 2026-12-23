@@ -232,7 +232,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  thaiTitle:"📈 泰站做数据",thaiNone:"暂无做数据通告",thaiNote:"有通告时这里会显示词条与标签，跟着泰站一起刷起来。",
  latest:"✨ 最新动态",all:"全部",
  schedTitle:"🗓️ 行程",future:"未来行程",archive:"往期活动",book:"书展",solo:"个见",
- searchPh:"搜索活动 / 地点…",noResult:"没有找到相关记录。",
+ searchPh:"搜索活动 / 地点…",noResult:"没有找到相关记录。",archSF:"SF电影院观影",archBday:"泰站生日会",
  joinGo:"标记奔赴",joined:"已确认奔赴 ✓",joinPast:"我参加过",joinedPast:"已参加 ✓",inDays:"还有 {n} 天",today:"就是今天",passed:"已结束",
  travelTitle:"🧳 追星旅行助手",travelDesc:"选一场未来行程，规划你的奔赴之旅。",
  travelPick:"选择行程",travelFrom:"出发城市",travelFromPh:"例如：上海",travelDate:"出发日期",
@@ -265,7 +265,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  thaiTitle:"📈 Thai Fanbase Trending",thaiNone:"No trending call right now",thaiNote:"When there is a call, keywords and hashtags will appear here.",
  latest:"✨ Latest Updates",all:"All",
  schedTitle:"🗓️ Schedule",future:"Upcoming",archive:"Past",book:"Book Fairs",solo:"Solo Meets",
- searchPh:"Search events / places…",noResult:"No matching records.",
+ searchPh:"Search events / places…",noResult:"No matching records.",archSF:"SF Cinema Screenings",archBday:"Thai Fanbase Birthdays",
  joinGo:"I'm going",joined:"Going ✓",joinPast:"I was there",joinedPast:"Attended ✓",inDays:"in {n} days",today:"Today!",passed:"Ended",
  travelTitle:"🧳 Fan Trip Planner",travelDesc:"Pick an upcoming event and plan your trip.",
  travelPick:"Choose event",travelFrom:"Departure city",travelFromPh:"e.g. Shanghai",travelDate:"Departure date",
@@ -298,7 +298,7 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  thaiTitle:"📈 เทรนด์บ้านแฟนไทย",thaiNone:"ยังไม่มีประกาศเทรนด์",thaiNote:"เมื่อมีประกาศ คำค้นและแฮชแท็กจะแสดงที่นี่",
  latest:"✨ อัปเดตล่าสุด",all:"ทั้งหมด",
  schedTitle:"🗓️ ตารางงาน",future:"งานที่กำลังจะมา",archive:"งานที่ผ่านมา",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว",
- searchPh:"ค้นหางาน / สถานที่…",noResult:"ไม่พบข้อมูลที่ตรงกัน",
+ searchPh:"ค้นหางาน / สถานที่…",noResult:"ไม่พบข้อมูลที่ตรงกัน",archSF:"ดูหนัง SF Cinema",archBday:"วันเกิดบ้านแฟนไทย",
  joinGo:"ฉันจะไป",joined:"ยืนยันไปแล้ว ✓",joinPast:"ฉันเคยไป",joinedPast:"เคยไปแล้ว ✓",inDays:"อีก {n} วัน",today:"วันนี้!",passed:"จบแล้ว",
  travelTitle:"🧳 ผู้ช่วยวางแผนทริป",travelDesc:"เลือกงานที่กำลังจะมาและวางแผนการเดินทางของคุณ",
  travelPick:"เลือกงาน",travelFrom:"เมืองต้นทาง",travelFromPh:"เช่น เซี่ยงไฮ้",travelDate:"วันเดินทาง",
@@ -329,7 +329,7 @@ const store={
 };
 let lang=store.get("lang","zh"); if(!T[lang])lang="zh";
 let D=null, page="home";
-let feedWho="all", schedSeg="future", schedQ="", magWho="all", magYear="all", workWho="all";
+let feedWho="all", schedSeg="future", schedQ="", schedCat="all", magWho="all", magYear="all", workWho="all";
 let merchDraft=null;
 const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publishable_ET7iOvcbMGLVYdC0XoGu8Q_S0ARFLFP",bucket:"merch"}; /* 周边共享墙已开启：粉丝上传所有人可见 */
 let sharedMerch=null,sharedLoading=false;
@@ -550,7 +550,10 @@ function schedHTML(){
   const kind=schedSeg==="future"?"events":schedSeg;
   const q=schedQ.trim().toLowerCase();
   let items=(D[kind]||[]).filter(it=>!q||
-    ((it.title||"")+" "+(it.place||"")+" "+(it.who||"")).toLowerCase().includes(q));
+    ((it.title||"")+" "+(it.place||"")+" "+(it.who||"")+" "+(it.summary||"")+" "+(it.date||"")).toLowerCase().includes(q));
+  if(schedSeg==="archive"&&schedCat!=="all")items=items.filter(it=>{
+    const hay=(it.title||"")+" "+(it.place||"")+" "+(it.summary||"");
+    return schedCat==="sf"?/SF|电影院/.test(hay):/生日会|LOVE IS SUNSHINE/.test(hay)});
   if(schedSeg==="future")items=[...items].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
   const plan=store.get("tripPlan",{});
   const future=D.events||[];
@@ -559,6 +562,7 @@ function schedHTML(){
     <div class="segs" id="schedSegs">${segs.map(([v,label])=>
       `<button data-v="${v}" class="${v===schedSeg?"on":""}">${esc(label)}</button>`).join("")}</div>
     <input type="search" id="schedSearch" placeholder="${esc(L.searchPh)}" value="${esc(schedQ)}">
+    ${schedSeg==="archive"?filterBar("archCatFilter",[["all",L.all],["sf",L.archSF],["bday",L.archBday]],schedCat):""}
     <div id="schedList" style="margin-top:6px">
     ${items.length?items.map(it=>cardHTML(kind,it,{join:true,future:schedSeg==="future",countdown:schedSeg==="future"})).join("")
       :`<div class="empty">${esc(L.noResult)}</div>`}
@@ -844,6 +848,7 @@ function bindPage(){
   bindFilter("magWhoFilter",v=>{magWho=v;render()});
   bindFilter("magYearFilter",v=>{magYear=v;render()});
   bindFilter("workFilter",v=>{workWho=v;render()});
+  bindFilter("archCatFilter",v=>{schedCat=v;render()});
   const segs=$("#schedSegs");
   if(segs)segs.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");
     if(b){schedSeg=b.dataset.v;render()}});
