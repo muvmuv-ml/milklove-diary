@@ -13,12 +13,13 @@
   --shadow:0 2px 10px rgba(231,84,143,.10),0 1px 3px rgba(36,59,51,.06);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans Thai",sans-serif;
+html{scroll-behavior:smooth;width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0;width:100%;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans Thai",sans-serif;
   background:linear-gradient(180deg,#ffeef6 0%,#fff7fb 40%,#eafff3 100%);color:var(--ink)}
 a{color:var(--pink-d);text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-#app{max-width:560px;margin:0 auto;min-height:100dvh;background:rgba(255,255,255,.55);
+#app{width:100%;max-width:560px;margin:0 auto;overflow-x:clip;min-height:100dvh;background:rgba(255,255,255,.55);
   box-shadow:0 0 32px rgba(231,84,143,.14);position:relative}
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
@@ -40,7 +41,9 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:var(--shadow);padding:12px 14px;border-left:5px solid var(--pink)}
 .notice h4{margin:0 0 6px;font-size:14px}
 .notice p{margin:4px 0;font-size:13px;color:var(--muted);line-height:1.5}
-main{padding:12px 14px 96px}
+main{padding:12px 14px 96px;width:100%;min-width:0}
+img,svg,video{max-width:100%}
+.card,.acct,.magcard,.merch,.stat{min-width:0;overflow-wrap:anywhere}
 .page{display:none}.page.on{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* ---------- hero / banner ---------- */
@@ -90,8 +93,8 @@ input[type=text],input[type=date],input[type=search],select,textarea{
 input:focus,select:focus,textarea:focus{border-color:var(--pink)}
 label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:600}
 /* countdown */
-.count{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
-.count div{background:linear-gradient(160deg,#fff,var(--pink-soft));border-radius:14px;min-width:62px;
+.count{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;width:100%}
+.count div{background:linear-gradient(160deg,#fff,var(--pink-soft));border-radius:14px;flex:1;min-width:0;max-width:76px;
   padding:9px 4px;text-align:center;box-shadow:var(--shadow)}
 .count b{font-size:24px;display:block;color:var(--pink-d);font-variant-numeric:tabular-nums}
 .count span{font-size:11px;color:var(--muted)}
@@ -108,7 +111,7 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 .av-love{background:linear-gradient(140deg,#ff8fbf,#e7548f)}
 .av-muv{background:linear-gradient(140deg,#ffb35c,#f08a1d)}
 /* account cards */
-.accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
 .acct{background:#fff;border-radius:18px;padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow)}
 .acct .avatar{width:56px;height:56px;font-size:22px;margin:0 auto 7px}
 .acct b{font-size:15px;display:block}
@@ -121,15 +124,15 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 .acct .links span{background:#f4f4f4;color:#b5b5b5}
 /* schedule */
 .segs{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:var(--shadow);margin:4px 0 12px}
-.segs button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 2px;font-size:13.5px;color:var(--muted)}
+.segs button{flex:1;min-width:0;border:0;background:transparent;border-radius:999px;padding:8px 2px;font-size:13.5px;color:var(--muted)}
 .segs button.on{background:linear-gradient(90deg,var(--pink),var(--green));color:#fff;font-weight:700}
 .join{margin-top:9px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .checks label{display:flex;gap:7px;align-items:center;background:#fff;border:1.5px solid var(--line);
   border-radius:12px;padding:9px 11px;font-size:13.5px;cursor:pointer}
 .checks input{accent-color:var(--pink-d);width:16px;height:16px}
 /* merch */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .merch{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .merch img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .merch .info{padding:9px 11px}
@@ -147,12 +150,12 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 .magcard .star{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.88);border-radius:50%;
   width:32px;height:32px;font-size:17px;float:none}
 /* me */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
 .stat{background:#fff;border-radius:18px;padding:14px 6px;text-align:center;box-shadow:var(--shadow)}
 .stat b{font-size:24px;display:block;color:var(--pink-d)}
 .stat:nth-child(2) b{color:var(--green-d)}
 .stat span{font-size:12px;color:var(--muted)}
-.trip-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.trip-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0;width:100%}
 .trip-map{background:linear-gradient(160deg,#eafaf2,#fff0f7);border-radius:18px;box-shadow:var(--shadow);padding:8px;margin:10px 0}
 .trip-map svg{width:100%;height:auto;display:block}
 .trip-add{width:100%;padding:13px;font-size:16px;margin:10px 0}
@@ -169,10 +172,10 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 footer{text-align:center;color:var(--muted);padding:26px 14px 8px;font-size:13.5px;line-height:1.9}
 footer .heart{color:var(--pink-d)}
 /* bottom nav */
-.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:60;
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);max-width:560px;z-index:60;
   display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.bottomnav button{flex:1;border:0;background:transparent;border-radius:14px;padding:6px 0 4px;
+.bottomnav button{flex:1;min-width:0;border:0;background:transparent;border-radius:14px;padding:6px 0 4px;
   font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottomnav button .ic{font-size:19px;line-height:1.15}
 .bottomnav button.on{color:var(--pink-d);font-weight:800;background:linear-gradient(180deg,var(--pink-soft),var(--green-soft))}
