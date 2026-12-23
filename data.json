@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23 15:26 Asia/Shanghai",
+ "updatedAt": "2026-12-23 15:28 Asia/Shanghai",
  "feed": [
   {
    "date": "2026-12-23",
@@ -269,6 +269,15 @@
    "summary": ""
   },
   {
+   "date": "2026-10-11",
+   "title": "GMMTV FANIVAL 2026 Happy Family 签售 16:30（十月书展档期）",
+   "place": "Union Hall, Union Mall（签售 Union Hall 2）",
+   "who": "Both+Muv",
+   "url": "https://www.instagram.com/p/DeUCXWXkzi-/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展档期 · GMMTV FANIVAL 签售（非国家书展）"
+  },
+  {
    "date": "2026-10-06",
    "title": "GMMTV Fandom Character Parade (FANIVAL 2026)",
    "place": "Bangkok, Union Hall, Union Mall",
@@ -386,6 +395,15 @@
    "summary": ""
   },
   {
+   "date": "2026-03-28",
+   "title": "GMMTV FANIVAL 2026 签售 15:00（三月书展档期）",
+   "place": "centralwOrld PULSE 7楼",
+   "who": "Both",
+   "url": "https://www.instagram.com/p/DWYxrKRAasU/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展档期 · GMMTV FANIVAL 签售（非国家书展）"
+  },
+  {
    "date": "2026-03-27",
    "title": "Ready or Not 2: Here I Come SF Friends Screening",
    "place": "Bangkok, SF World Cinema CentralWorld",
@@ -492,6 +510,15 @@
    "url": "https://thaistarx.com/en/milklove-love-signal-fan-meeting-taipei-2025-2/",
    "source": "ThaiStarX",
    "summary": ""
+  },
+  {
+   "date": "2025-10-09",
+   "title": "DNA Travel & Fair 2025 签售 19:30（十月书展档期）",
+   "place": "QSNCC Exhibition Hall 3-4（签售 Meeting Room 103）",
+   "who": "Both",
+   "url": "https://www.instagram.com/p/DPkp-1hj0MX/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展档期 · DNA Travel & Fair 签售（与 Book Expo 同馆同日，非 Book Expo 本身）"
   },
   {
    "date": "2025-10-03",
@@ -1340,6 +1367,26 @@
  ],
  "book": [
   {
+   "date": "2026-10-11",
+   "title": "GMMTV FANIVAL 2026 Happy Family 签售 16:30（十月书展档期）",
+   "place": "Union Hall, Union Mall（签售 Union Hall 2）",
+   "who": "MilkLove+Muv",
+   "badge": "GMMTV展会",
+   "url": "https://www.instagram.com/p/DeUCXWXkzi-/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展档期 · GMMTV FANIVAL 签售（非国家书展）"
+  },
+  {
+   "date": "2026-03-28",
+   "title": "GMMTV FANIVAL 2026 签售 15:00（三月书展档期）",
+   "place": "centralwOrld PULSE 7楼",
+   "who": "MilkLove",
+   "badge": "GMMTV展会",
+   "url": "https://www.instagram.com/p/DWYxrKRAasU/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展档期 · GMMTV FANIVAL 签售（非国家书展）"
+  },
+  {
    "date": "2026-01-30",
    "title": "Naiin 书展签售 MilkLove+MuvMuv 17:00",
    "place": "Samyan Mitrtown 5楼 Meeting Rooms 2-3",
@@ -1348,6 +1395,16 @@
    "url": "https://www.instagram.com/p/DUF8zmFD_Jc/",
    "source": "GMMTV 官方 IG",
    "summary": "书展"
+  },
+  {
+   "date": "2025-10-09",
+   "title": "DNA Travel & Fair 2025 签售 19:30（十月书展档期）",
+   "place": "QSNCC Exhibition Hall 3-4（签售 Meeting Room 103）",
+   "who": "MilkLove",
+   "badge": "GMMTV展会",
+   "url": "https://www.instagram.com/p/DPkp-1hj0MX/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展档期 · DNA Travel & Fair 签售（与 Book Expo 同馆同日，非 Book Expo 本身）"
   },
   {
    "date": "2025-07-29",
