@@ -391,8 +391,8 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  heroSub:"和Milklove一起长长久久",
  cdTitle:"🎟️ Ullavee 开票倒计时",cdDesc:"ULLAVEE LOVE BEYOND TIME CONCERT 线上开票 · 2026-12-26 11:00（北京时间）· Milk 参演",
  cdOpen:"已开票，快去抢票！",cdGo:"去 ThaiTicketMajor",d:"天",h:"时",m:"分",s:"秒",
- checkTitle:"🌸 微博超话签到",checkDesc:"每天点开直达 milklove 超话签到，回来打卡记录连续天数。",
- checkGo:"去超话签到",checkIn:"今日打卡",checked:"今日已打卡 ✓",streak:"连续签到",total:"累计打卡",days:"天",
+ checkTitle:"🌸 微博超话签到",checkDesc:"每天点开直达 milklove 超话签到。",
+ checkGo:"去超话签到",streak:"连续签到",total:"累计打卡",days:"天",
  thaiTitle:"📈 泰站做数据",thaiNone:"暂无做数据通告",thaiNote:"有通告时这里会显示词条与标签，跟着泰站一起刷起来。",
  latest:"✨ 最新动态",all:"全部",
  schedTitle:"🗓️ 行程",future:"未来行程",archive:"往期活动",book:"书展",solo:"个见",
@@ -424,8 +424,8 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  heroSub:"Together with MilkLove, forever",
  cdTitle:"🎟️ Ullavee Ticket Countdown",cdDesc:"ULLAVEE LOVE BEYOND TIME CONCERT online sale · 2026-12-26 11:00 (Beijing) · Milk performs",
  cdOpen:"Tickets are on sale now!",cdGo:"Go to ThaiTicketMajor",d:"days",h:"hrs",m:"min",s:"sec",
- checkTitle:"🌸 Weibo Super Topic Check-in",checkDesc:"Check in at the #milklove# super topic daily, then log it here to build your streak.",
- checkGo:"Open super topic",checkIn:"Check in today",checked:"Checked in today ✓",streak:"Streak",total:"Total",days:"days",
+ checkTitle:"🌸 Weibo Super Topic Check-in",checkDesc:"Check in at the #milklove# super topic daily.",
+ checkGo:"Open super topic",streak:"Streak",total:"Total",days:"days",
  thaiTitle:"📈 Thai Fanbase Trending",thaiNone:"No trending call right now",thaiNote:"When there is a call, keywords and hashtags will appear here.",
  latest:"✨ Latest Updates",all:"All",
  schedTitle:"🗓️ Schedule",future:"Upcoming",archive:"Past",book:"Book Fairs",solo:"Solo Meets",
@@ -457,8 +457,8 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  heroSub:"อยู่กับ MilkLove ตลอดไป",
  cdTitle:"🎟️ นับถอยหลังเปิดขายบัตร Ullavee",cdDesc:"ULLAVEE LOVE BEYOND TIME CONCERT เปิดขายออนไลน์ · 2026-12-26 11:00 (เวลาปักกิ่ง) · Milk แสดง",
  cdOpen:"เปิดขายบัตรแล้ว!",cdGo:"ไปที่ ThaiTicketMajor",d:"วัน",h:"ชม.",m:"นาที",s:"วิ",
- checkTitle:"🌸 เช็กอิน Super Topic Weibo",checkDesc:"เช็กอินที่ #milklove# ทุกวัน แล้วกลับมาบันทึกเพื่อสะสมวันต่อเนื่อง",
- checkGo:"ไปที่ Super Topic",checkIn:"เช็กอินวันนี้",checked:"เช็กอินแล้ววันนี้ ✓",streak:"ต่อเนื่อง",total:"รวมทั้งหมด",days:"วัน",
+ checkTitle:"🌸 เช็กอิน Super Topic Weibo",checkDesc:"เช็กอินที่ #milklove# ทุกวัน",
+ checkGo:"ไปที่ Super Topic",streak:"ต่อเนื่อง",total:"รวมทั้งหมด",days:"วัน",
  thaiTitle:"📈 เทรนด์บ้านแฟนไทย",thaiNone:"ยังไม่มีประกาศเทรนด์",thaiNote:"เมื่อมีประกาศ คำค้นและแฮชแท็กจะแสดงที่นี่",
  latest:"✨ อัปเดตล่าสุด",all:"ทั้งหมด",
  schedTitle:"🗓️ ตารางงาน",future:"งานที่กำลังจะมา",archive:"งานที่ผ่านมา",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว",
@@ -627,7 +627,7 @@ function matchWho(it,who){
 }
 /* ================= pages ================= */
 function homeHTML(){
-  const L=t(),checks=getCheckins(),checkedToday=checks.includes(todayStr());
+  const L=t();
   const feed=(D.feed||[]).filter(it=>matchWho(it,feedWho));
   return `
   <section class="hero">
@@ -654,13 +654,8 @@ function homeHTML(){
   <section class="sec"><h2><span class="bar"></span>${esc(L.checkTitle)}</h2>
     <div class="card">
       <p style="margin-top:0">${esc(L.checkDesc)}</p>
-      <div class="row">
-        <div class="grow"><span class="big-num">${streak(checks)}</span> ${esc(L.days)} ${esc(L.streak)}
-          · ${esc(L.total)} ${checks.length} ${esc(L.days)}</div>
-      </div>
       <div class="row" style="margin-top:12px">
-        <a class="btn ghost" href="${SUPER_TOPIC}" target="_blank" rel="noopener">${esc(L.checkGo)} ↗</a>
-        <button class="btn" id="checkinBtn" ${checkedToday?"disabled":""}>${checkedToday?esc(L.checked):esc(L.checkIn)}</button>
+        <a class="btn" href="${SUPER_TOPIC}" target="_blank" rel="noopener">${esc(L.checkGo)} ↗</a>
       </div>
     </div>
   </section>
@@ -1045,11 +1040,6 @@ function bindPage(){
   if(search)search.addEventListener("input",()=>{
     schedQ=search.value;const pos=search.selectionStart;render();
     const s2=$("#schedSearch");if(s2){s2.focus();s2.setSelectionRange(pos,pos)}});
-  const ci=$("#checkinBtn");
-  if(ci)ci.addEventListener("click",()=>{
-    const list=getCheckins();
-    if(!list.includes(todayStr())){list.push(todayStr());store.set("checkins",list)}
-    render();toast(t().checked)});
   /* travel */
   const updSummary=()=>{const el=$("#tripSummary");if(el)el.textContent=tripSummaryText()};
   ["tripEvent","tripFrom"].forEach(id=>{const el=document.getElementById(id);
