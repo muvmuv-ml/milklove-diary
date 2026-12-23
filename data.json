@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 14:49 Asia/Shanghai",
+  "updatedAt": "2026-12-23 14:55 Asia/Shanghai",
   "feed": [
     {
       "date": "2026-12-23",
@@ -50,23 +50,39 @@
       "title": "Ditto 官方杀青：ระฟ้าหล่นสวรรค์ปิดกล้องแล้ว",
       "summary": "Ditto 官方账号于 2026-12-22 发布杀青帖，宣布《Ditto》拍摄完成，#DittoSeries #GMMTV。X 官方账号 @dittoseries 同步更新。",
       "url": "https://www.instagram.com/p/DhQjrvuksJK/",
-      "source": "Ditto 官方 @dittoseries / IG @dittoseries.th",
+      "source": "IG @dittoseries.th / X @dittoseries",
+      "who": "MilkLove"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Ditto X 官方杀青帖 @dittoseries",
+      "summary": "Ditto 官方 X 账号 @dittoseries 于 2026-12-22 同步发布杀青更新，宣布《Ditto》拍摄完成，#DittoSeries #GMMTV。",
+      "url": "https://x.com/dittoseries",
+      "source": "X @dittoseries",
       "who": "MilkLove"
     },
     {
       "date": "2026-12-15",
-      "title": "Milk 发文问是否喜欢 MilkLove 并艾特 Love",
+      "title": "Milk X 发文问是否喜欢 MilkLove 并艾特 Love",
       "summary": "据新浪新闻分享的截图，Panly（Milk）发文询问是否喜欢 MilkLove，并艾特 Love @loverrukk。",
       "url": "https://sina.cn/news/detail/5376436900463974.html",
-      "source": "新浪新闻",
+      "source": "X @panlyyy（新浪新闻整理）",
+      "who": "MilkLove"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "MilkLove TikTok 马德里旅行合集：那你呢？喜欢 MilkLove 吗？",
+      "summary": "TikTok 旅行合集记录马德里之行：机场、旋转木马、圣诞市集与双人自拍，文案问「那你呢？喜欢 MilkLove 吗？」。",
+      "url": "https://www.threads.com/@monsterhome1102/post/Dg9vpG3Alfl",
+      "source": "TikTok @panly.v / @luvrrukk（粉丝转载核实）",
       "who": "MilkLove"
     },
     {
       "date": "2026-12-14",
-      "title": "Milk分享凉天清单，MuvMuv留言互动",
+      "title": "Milk X 分享凉天清单，Muv 回复互动",
       "summary": "Milk 发布凉天爱做事项清单，MuvMuv 留言羡慕，Milk 回复已替对方吃过。",
       "url": "https://www.sina.cn/news/detail/5376093576238246.html",
-      "source": "新浪新闻",
+      "source": "X @panlyyy / @muvmuv_GMMTV（翻译组整理）",
       "who": "Milk"
     },
     {
@@ -75,6 +91,30 @@
       "summary": "AsianGL报道，Milk与Love于2026-12-12在马德里 Espacio Pablo VI 完成 White Christmas 2026 粉丝见面会。",
       "url": "https://asiangl.com/actress-pairing-news/milklove-complete-white-christmas-fan-meeting-madrid/",
       "source": "AsianGL",
+      "who": "MilkLove"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Muv TikTok 新视频 @muvmuv.gmmtv",
+      "summary": "Muv 官方 TikTok @muvmuv.gmmtv 于 2026-12-12 发布新视频，点击看原视频。",
+      "url": "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981",
+      "source": "TikTok @muvmuv.gmmtv",
+      "who": "Muv"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Muv X 回复 Lunar：永远做朋友",
+      "summary": "Muv 在 X 回复 Lunar（泰文娃娃音）：ขอบจัยนะจ๊ะห์แม่ม๋าซาแมวเสียงใส เป้นเพื่อนกัลห์ตลอดปัยเลยนร้า，大意是谢谢、要永远做朋友。",
+      "url": "https://lunarcrush.com/en/creator/x:lunar_gmmtv",
+      "source": "X @muvmuv_GMMTV（LunarCrush 记录）",
+      "who": "Muv"
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Love 与 Milk X 发文呼吁粉丝保密官方事务",
+      "summary": "Love 在 X 说明处理政府相关正式事务期间请粉丝避免分享具体信息细节，Milk 回复爱心与蝴蝶结表情支持。",
+      "url": "https://sina.cn/news/detail/5368857687757542.html",
+      "source": "X @loverrukk / @panlyyy（翻译组整理）",
       "who": "MilkLove"
     }
   ],
