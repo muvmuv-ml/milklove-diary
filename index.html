@@ -1144,15 +1144,50 @@ $("#bellBtn").addEventListener("click",()=>{
 });
 setInterval(tickCountdown,1000);
 render();
-fetch("data.json?t="+Date.now())
-  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(d=>{D={feed:[],events:[],archive:[],works:[],mag:[],book:[],solo:[],...d};render()})
-  .catch(()=>{$("#main").innerHTML=`<div class="empty">${esc(t().loadFail)}</div>`});
+function loadData(first){
+  return fetch("data.json?t="+Date.now(),{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(d=>{
+      if(!first&&D&&d.updatedAt===D.updatedAt)return; /* nothing new: don't disturb the page */
+      if(!first){
+        const ae=document.activeElement;
+        const typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+        const modalOpen=!$("#installModal").hidden||!$("#merchLightbox").hidden;
+        if(typing||modalOpen||page==="merch"||page==="me")return; /* retry on next tick */
+      }
+      const y=window.scrollY;
+      D={feed:[],events:[],archive:[],works:[],mag:[],book:[],solo:[],...d};
+      render();
+      if(!first)window.scrollTo(0,y);
+    })
+    .catch(()=>{if(first)$("#main").innerHTML=`<div class="empty">${esc(t().loadFail)}</div>`});
+}
+loadData(true);
+/* Auto-refresh dynamics: every 5 min and whenever the app returns to the foreground */
+setInterval(()=>{if(!document.hidden)loadData(false)},5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(false)});
 
 /* ================= PWA install ================= */
 (function(){
   if("serviceWorker" in navigator){
-    window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=4").catch(()=>{}));
+    /* When a new version takes control, reload once so fans see it immediately,
+       no reinstall / no manual refresh. Skip on first-ever install. */
+    const hadController=!!navigator.serviceWorker.controller;
+    let reloading=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(hadController&&!reloading){reloading=true;location.reload()}
+    });
+    window.addEventListener("load",async()=>{
+      try{
+        /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
+        const reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+        const check=()=>reg.update().catch(()=>{});
+        check();
+        document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
+        window.addEventListener("pageshow",check);
+        setInterval(check,15*60*1000);
+      }catch(e){}
+    });
   }
   const pill=$("#installPill"),modal=$("#installModal");
   const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
