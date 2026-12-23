@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MilkLove日记 · 和Milklove长长久久</title>
+<style>
+:root{--pink:#ff7eb6;--green:#3ecf8e;--ink:#243b33;--bg:#fff7fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#ffeef6,#eafff3);color:var(--ink)}
+header{text-align:center;padding:28px 16px 10px}header img{width:110px;height:110px;object-fit:cover;border-radius:28px}
+h1{margin:10px 0 4px;font-size:26px}.sub{color:#5a7a6e;margin:0}
+.langs{margin:14px}.langs button{border:2px solid var(--pink);background:#fff;border-radius:999px;padding:6px 16px;margin:0 4px;font-size:15px}
+.langs button.on{background:var(--pink);color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;background:rgba(255,247,251,.92)}
+nav button{white-space:nowrap;border:0;border-radius:999px;padding:8px 16px;background:#fff;font-size:15px;box-shadow:0 1px 4px #0001}
+nav button.on{background:linear-gradient(90deg,var(--pink),var(--green));color:#fff;font-weight:700}
+main{max-width:720px;margin:auto;padding:8px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 8px #0001;border-left:5px solid var(--green)}
+.card:nth-child(even){border-left-color:var(--pink)}
+.card b{font-size:16px}.meta{color:#6b8a7e;font-size:13px;margin:4px 0}.card p{margin:6px 0;line-height:1.55}
+a{color:#e7548f;text-decoration:none;word-break:break-all}
+footer{text-align:center;color:#6b8a7e;padding:24px;font-size:14px}
+#upd{text-align:center;color:#6b8a7e;font-size:13px}
+</style></head><body>
+<header><img src="logo.jpg" alt="MilkLove 官方图标"><h1>和Milklove长长久久</h1><p class="sub">和Milklove一起长长久久</p>
+<div class="langs"><button data-l="zh" class="on">中文</button><button data-l="en">EN</button><button data-l="th">ไทย</button></div>
+<p id="upd"></p></header>
+<nav id="nav"></nav><main id="main"></main>
+<footer>由@huuuyiiii03和@peekaboo_977共创</footer>
+<script>
+const T={zh:{feed:"最新动态",events:"行程",archive:"往期活动",works:"作品",mag:"杂志墙",book:"书展活动",solo:"个人见面会",upd:"更新于 "},
+en:{feed:"Latest",events:"Schedule",archive:"Past events",works:"Works",mag:"Magazines",book:"Book fairs",solo:"Solo fan meetings",upd:"Updated "},
+th:{feed:"ล่าสุด",events:"ตารางงาน",archive:"งานที่ผ่านมา",works:"ผลงาน",mag:"นิตยสาร",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว",upd:"อัปเดต "}};
+let D=null,lang="zh",tab="feed";
+const pick=(o,k)=>o[k+(lang==="zh"?"":lang==="en"?"En":"Th")]||o[k]||"";
+function render(){
+ document.getElementById("upd").textContent=T[lang].upd+(D.updatedAt||"");
+ const nav=document.getElementById("nav");nav.innerHTML="";
+ for(const k of["feed","events","archive","works","mag","book","solo"]){
+  const b=document.createElement("button");b.textContent=T[lang][k]+" ("+D[k].length+")";b.className=k===tab?"on":"";
+  b.onclick=()=>{tab=k;render()};nav.appendChild(b);}
+ const m=document.getElementById("main");m.innerHTML="";
+ for(const it of D[tab]){
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML="<b></b><div class=meta></div><p></p>"+(it.url?'<a target=_blank rel=noopener></a>':"");
+  c.querySelector("b").textContent=pick(it,"title");
+  c.querySelector(".meta").textContent=[it.date,pick(it,"place"),it.who,it.badge].filter(Boolean).join(" · ");
+  c.querySelector("p").textContent=pick(it,"summary");
+  if(it.url){const a=c.querySelector("a");a.href=it.url;a.textContent=it.source||it.url;}
+  m.appendChild(c);}}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{
+ lang=b.dataset.l;document.querySelectorAll(".langs button").forEach(x=>x.classList.toggle("on",x===b));render();});
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{D=d;render();});
+</script></body></html>
