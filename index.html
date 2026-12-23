@@ -1163,8 +1163,8 @@ function loadData(first){
     .catch(()=>{if(first)$("#main").innerHTML=`<div class="empty">${esc(t().loadFail)}</div>`});
 }
 loadData(true);
-/* Auto-refresh dynamics: every 5 min and whenever the app returns to the foreground */
-setInterval(()=>{if(!document.hidden)loadData(false)},5*60*1000);
+/* Auto-refresh dynamics: every 60s and whenever the app returns to the foreground */
+setInterval(()=>{if(!document.hidden)loadData(false)},60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(false)});
 
 /* ================= PWA install ================= */
