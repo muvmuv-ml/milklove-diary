@@ -1867,12 +1867,14 @@
   ],
   "autoState": {
     "ig_posts": 1798035064,
-    "lastCheck": "2026-12-23 22:11:44 北京时间",
+    "lastCheck": "2026-12-23 22:11:45 北京时间",
     "lastSource": "TikTok",
     "ig_stories": 1798035080,
     "ig_mentions": 1798034226,
     "tiktok": 1798035104,
-    "lastFailures": [],
+    "lastFailures": [
+      "X"
+    ],
     "x": 1798034488
   }
 }
