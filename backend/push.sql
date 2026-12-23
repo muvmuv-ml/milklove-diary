@@ -17,6 +17,9 @@ create table if not exists public.push_state(
 -- 只允许服务器端（Edge Function 的 service role）读写，粉丝端拿不到订阅名单
 alter table public.push_subscriptions enable row level security;
 alter table public.push_state enable row level security;
+-- 必须给 service_role 表权限：RLS 绕过不等于有 GRANT，缺了这句 Edge Function 会报
+-- "permission denied for table push_subscriptions"，且 VAPID 密钥存不进去、每次调用都换新密钥
+grant all on public.push_subscriptions, public.push_state to service_role;
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net;

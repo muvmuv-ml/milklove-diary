@@ -1316,9 +1316,28 @@ async function paintPush(){
     paintPush();
   };
 }
-/* If already subscribed, re-sync with the server (language / rotated endpoint). */
+/* If already subscribed, re-sync with the server (language / rotated endpoint).
+   If the subscription was made with a different VAPID key than the server's current
+   one (e.g. created before the server could persist its key), pushes signed with the
+   server key would be rejected by the push service — silently re-subscribe with the
+   current key so the fan does not have to toggle off/on manually. */
 if(pushSupported()&&Notification.permission==="granted"){
-  currentSub().then(s=>{if(s)pushCall({action:"subscribe",subscription:s.toJSON(),lang}).catch(()=>{})}).catch(()=>{});
+  (async()=>{
+    try{
+      let s=await currentSub();if(!s)return;
+      const {publicKey}=await pushCall({action:"publicKey"});
+      const want=b64ToBytes(publicKey);
+      const have=s.options&&s.options.applicationServerKey?new Uint8Array(s.options.applicationServerKey):null;
+      const same=have&&have.length===want.length&&have.every((b,i)=>b===want[i]);
+      if(!same){
+        await s.unsubscribe();
+        const reg=await navigator.serviceWorker.ready;
+        s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:want});
+      }
+      await pushCall({action:"subscribe",subscription:s.toJSON(),lang});
+      paintPush();
+    }catch(e){}
+  })();
 }
 </script>
 </body>
