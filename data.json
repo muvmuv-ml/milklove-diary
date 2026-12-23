@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23 15:22 Asia/Shanghai",
+ "updatedAt": "2026-12-23 15:26 Asia/Shanghai",
  "feed": [
   {
    "date": "2026-12-23",
@@ -440,6 +440,15 @@
    "summary": ""
   },
   {
+   "date": "2026-01-30",
+   "title": "Naiin 书展签售 MilkLove+MuvMuv 17:00",
+   "place": "Samyan Mitrtown 5楼 Meeting Rooms 2-3",
+   "who": "Both+Muv",
+   "url": "https://www.instagram.com/p/DUF8zmFD_Jc/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展"
+  },
+  {
    "date": "2026-01-28",
    "title": "Saint Laurent Men Winter Collection Show 2026",
    "place": "Venue/city not verified",
@@ -566,6 +575,15 @@
    "summary": ""
   },
   {
+   "date": "2025-07-29",
+   "title": "国际小说节签售 17:00",
+   "place": "Samyan Mitrtown 5楼 Meeting Rooms 2-3",
+   "who": "Both",
+   "url": "https://www.instagram.com/p/DMpwEmRN9U9/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展"
+  },
+  {
    "date": "2025-07-02",
    "title": "Onitsuka Tiger Paris Global Flagship Store Event",
    "place": "Paris",
@@ -645,6 +663,15 @@
    "url": "https://en.namu.wiki/w/%EB%B0%80%ED%81%AC%EB%9F%AC%EB%B8%8C",
    "source": "来源",
    "summary": ""
+  },
+  {
+   "date": "2025-03-27",
+   "title": "第53届国家书展签售 19:00",
+   "place": "QSNCC LG层 Halls 5-8",
+   "who": "Both",
+   "url": "https://www.instagram.com/p/DHqPzo8uZNq/",
+   "source": "GMMTV 官方 IG",
+   "summary": "书展"
   },
   {
    "date": "2025-03-11",
@@ -764,6 +791,15 @@
    "summary": "泰站生日会，含Milk单人部分与MilkLove双人部分；场地待核实。"
   },
   {
+   "date": "2024-08-02",
+   "title": "国际小说节签售 19:00",
+   "place": "Samyan Mitrtown 5楼（具体会议室待核实）",
+   "who": "Both",
+   "url": "http://ssglinfokr.tistory.com/219",
+   "source": "GMMTV SHOP 官方 X",
+   "summary": "书展 · GMMTV 展位签售"
+  },
+  {
    "date": "2024-07-27",
    "title": "2nd WTW Global Woman Summit (Most Popular Female Artist)",
    "place": "Shanghai, venue not verified",
@@ -800,6 +836,15 @@
    "summary": ""
   },
   {
+   "date": "2024-06-22",
+   "title": "Y Book Fair 8 签售（与 View、June 同场）",
+   "place": "MBK Center G层",
+   "who": "Both",
+   "url": "http://ssglinfokr.tistory.com/106",
+   "source": "GMMTV SHOP 官方 X",
+   "summary": "书展"
+  },
+  {
    "date": "2024-06-16",
    "title": "24TH LOVE IS SUNSHINE（Love 24岁生日会）",
    "place": "Bangkok, 场地待核实",
@@ -825,6 +870,24 @@
    "url": "https://en.namu.wiki/w/%EB%B0%80%ED%81%AC%EB%9F%AC%EB%B8%8C",
    "source": "NamuWiki",
    "summary": ""
+  },
+  {
+   "date": "2024-04-05",
+   "title": "第52届国家书展 everY《23.5》活动（展位 Q18）",
+   "place": "QSNCC LG层 Halls 5-7",
+   "who": "Both",
+   "url": "https://www.bilibili.com/en/video/BV1bu4m1F7xU",
+   "source": "粉丝记录 / Jamsai 展位",
+   "summary": "书展 · 时间待核实"
+  },
+  {
+   "date": "2023-04-05",
+   "title": "第51届国家书展 everY 八周年《23.5》舞台对谈 19:00",
+   "place": "QSNCC LG层 Halls 5-7 主舞台",
+   "who": "Both",
+   "url": "https://www.thailandbookfair.com/stage-bkkibf2023/",
+   "source": "书展主办方官方排期",
+   "summary": "书展"
   },
   {
    "date": "2022-08-06",
@@ -1284,7 +1347,7 @@
    "badge": "官方",
    "url": "https://www.instagram.com/p/DUF8zmFD_Jc/",
    "source": "GMMTV 官方 IG",
-   "summary": ""
+   "summary": "书展"
   },
   {
    "date": "2025-07-29",
@@ -1294,7 +1357,7 @@
    "badge": "官方",
    "url": "https://www.instagram.com/p/DMpwEmRN9U9/",
    "source": "GMMTV 官方 IG",
-   "summary": ""
+   "summary": "书展"
   },
   {
    "date": "2025-03-27",
@@ -1304,17 +1367,17 @@
    "badge": "官方",
    "url": "https://www.instagram.com/p/DHqPzo8uZNq/",
    "source": "GMMTV 官方 IG",
-   "summary": ""
+   "summary": "书展"
   },
   {
    "date": "2024-08-02",
-   "title": "国际小说节签售",
+   "title": "国际小说节签售 19:00",
    "place": "Samyan Mitrtown 5楼（具体会议室待核实）",
    "who": "MilkLove",
    "badge": "官方",
    "url": "http://ssglinfokr.tistory.com/219",
    "source": "GMMTV SHOP 官方 X",
-   "summary": ""
+   "summary": "书展 · GMMTV 展位签售"
   },
   {
    "date": "2024-06-22",
@@ -1324,7 +1387,7 @@
    "badge": "官方",
    "url": "http://ssglinfokr.tistory.com/106",
    "source": "GMMTV SHOP 官方 X",
-   "summary": ""
+   "summary": "书展"
   },
   {
    "date": "2024-04-05",
@@ -1334,7 +1397,7 @@
    "badge": "粉丝记录",
    "url": "https://www.bilibili.com/en/video/BV1bu4m1F7xU",
    "source": "粉丝记录 / Jamsai 展位",
-   "summary": "时间待核实"
+   "summary": "书展 · 时间待核实"
   },
   {
    "date": "2023-04-05",
@@ -1344,7 +1407,7 @@
    "badge": "官方",
    "url": "https://www.thailandbookfair.com/stage-bkkibf2023/",
    "source": "书展主办方官方排期",
-   "summary": ""
+   "summary": "书展"
   }
  ],
  "solo": [
