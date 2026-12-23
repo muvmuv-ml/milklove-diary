@@ -623,20 +623,52 @@ function allTrips(){
  return out.sort((a,b)=>(a.date||"").localeCompare(b.date||""));
 }
 function tripMapHTML(home,trips){
- const pts={};trips.forEach(x=>pts[x.city]=(pts[x.city]||0)+1);
- const proj=c=>{const [la,lo]=CITIES[c];return [(lo+180)/360*560,(90-la)/180*300]};
- let arcs="",dots="";
+ const pts={};trips.forEach(x=>{if(CITIES[x.city])pts[x.city]=(pts[x.city]||0)+1});
+ const names=Object.keys(pts);
+ const focus=[...names];if(home&&CITIES[home]&&!focus.includes(home))focus.push(home);
+ /* 按真实经纬度自动缩放：只框住常驻地+去过的城市，城市按地图位置散开，不再挤在世界地图一角 */
+ let minLa,maxLa,minLo,maxLo;
+ if(focus.length){const las=focus.map(c=>CITIES[c][0]),los=focus.map(c=>CITIES[c][1]);
+  minLa=Math.min(...las);maxLa=Math.max(...las);minLo=Math.min(...los);maxLo=Math.max(...los);
+  const padLa=Math.max(2.2,(maxLa-minLa)*.18),padLo=Math.max(2.8,(maxLo-minLo)*.18);
+  minLa-=padLa;maxLa+=padLa;minLo-=padLo;maxLo+=padLo;
+ }else{minLa=2;maxLa=54;minLo=72;maxLo=146} /* 还没记录时默认东亚/东南亚范围 */
+ /* 保持地理比例：经度按纬度余弦折算，避免拉伸变形 */
+ const W=560,H=320,pad=34,cosLa=Math.max(.35,Math.cos((minLa+maxLa)/2*Math.PI/180));
+ let spanLo=maxLo-minLo,spanLa=maxLa-minLa;
+ const needLo=spanLa*(W-2*pad)/(H-2*pad)/cosLa,needLa=spanLo*cosLa*(H-2*pad)/(W-2*pad);
+ if(spanLo<needLo){const d=(needLo-spanLo)/2;minLo-=d;maxLo+=d;spanLo=maxLo-minLo}
+ else if(spanLa<needLa){const d=(needLa-spanLa)/2;minLa-=d;maxLa+=d;spanLa=maxLa-minLa}
+ const proj=c=>{const [la,lo]=CITIES[c];return [pad+(lo-minLo)/spanLo*(W-2*pad),pad+(maxLa-la)/spanLa*(H-2*pad)]};
+ const step=spanLo>60?20:spanLo>28?10:spanLo>12?5:2;
+ let grid="";
+ for(let lo=Math.ceil(minLo/step)*step;lo<=maxLo;lo+=step){const x=pad+(lo-minLo)/spanLo*(W-2*pad);
+  grid+=`<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke="#cfe9dc"/><text x="${(x+3).toFixed(1)}" y="${H-6}" font-size="9" fill="#8fb8a4">${lo}°E</text>`}
+ for(let la=Math.ceil(minLa/step)*step;la<=maxLa;la+=step){const y=pad+(maxLa-la)/spanLa*(H-2*pad);
+  grid+=`<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="#cfe9dc"/><text x="6" y="${(y-4).toFixed(1)}" font-size="9" fill="#8fb8a4">${la}°N</text>`}
+ /* 范围内的其他城市作浅色参照点，让地图有方位感 */
+ let ref="";
+ for(const c of Object.keys(CITIES)){if(pts[c]||c===home)continue;const [la,lo]=CITIES[c];
+  if(la<minLa||la>maxLa||lo<minLo||lo>maxLo)continue;const [x,y]=proj(c);
+  ref+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="#b9d8c8"/><text x="${(x+4).toFixed(1)}" y="${(y+3).toFixed(1)}" font-size="9" fill="#9dbfab">${esc(c)}</text>`}
+ let arcs="",dots="";const placed=[];
+ const label=(c,x,y,fill,weight,prefix="")=>{
+  let dy=-8,anchor=x>W-90?"end":"start",lx=anchor==="end"?x-8:x+8;
+  for(let i=0;i<6;i++){const ly=y+dy;
+   if(!placed.some(q=>Math.abs(q[0]-lx)<52&&Math.abs(q[1]-ly)<15))break;
+   dy+=15;if(dy>22){dy=-8;anchor=anchor==="end"?"start":"end";lx=anchor==="end"?x-8:x+8}}
+  placed.push([lx,y+dy]);
+  return `<text x="${lx.toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anchor}" font-size="12" fill="${fill}" font-weight="${weight}" stroke="#f4fbf7" stroke-width="3" paint-order="stroke">${prefix}${esc(c)}</text>`};
  if(home&&CITIES[home]){const [hx,hy]=proj(home);
-  for(const c of Object.keys(pts)){if(c===home)continue;const [x,y]=proj(c),mx=(hx+x)/2,my=Math.min(hy,y)-Math.max(18,Math.abs(x-hx)*.22);
-   arcs+=`<path d="M${hx} ${hy} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#e7548f" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>`}}
+  for(const c of names){if(c===home)continue;const [x,y]=proj(c),mx=(hx+x)/2,my=Math.min(hy,y)-Math.max(16,Math.hypot(x-hx,y-hy)*.18);
+   arcs+=`<path d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#e7548f" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>`}}
  for(const [c,n] of Object.entries(pts)){const [x,y]=proj(c);
-  dots+=`<circle cx="${x}" cy="${y}" r="${6+Math.min(n,5)}" fill="#ff7eb6" opacity=".35"/><circle cx="${x}" cy="${y}" r="4" fill="#e7548f" stroke="#fff" stroke-width="1.5"/><text x="${x+7}" y="${y-6}" font-size="11" fill="#243b33" font-weight="700">${esc(c)}</text>`}
- if(home&&CITIES[home]){const [x,y]=proj(home);dots+=`<circle cx="${x}" cy="${y}" r="6" fill="#1fae6e" stroke="#fff" stroke-width="2"/><text x="${x+8}" y="${y+4}" font-size="11" fill="#1fae6e" font-weight="800">⌂ ${esc(home)}</text>`}
- return `<div class="trip-map"><svg viewBox="0 0 560 300" role="img" aria-label="奔赴地图">
- <rect width="560" height="300" rx="14" fill="#eafaf2"/>
- ${[0,1,2,3,4,5].map(i=>`<line x1="${i*112}" y1="0" x2="${i*112}" y2="300" stroke="#cfe9dc"/>`).join("")}
- ${[0,1,2,3].map(i=>`<line x1="0" y1="${i*100}" x2="560" y2="${i*100}" stroke="#cfe9dc"/>`).join("")}
- <text x="280" y="150" text-anchor="middle" font-size="42" opacity=".12">♡</text>${arcs}${dots}</svg></div>`;
+  dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${7+Math.min(n,5)}" fill="#ff7eb6" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#e7548f" stroke="#fff" stroke-width="1.5"/>`+label(c,x,y,"#243b33","700")}
+ if(home&&CITIES[home]){const [x,y]=proj(home);
+  dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#1fae6e" stroke="#fff" stroke-width="2"/>`+label(home,x,y+6,"#128a57","800","⌂ ")}
+ return `<div class="trip-map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="奔赴地图">
+ <rect width="${W}" height="${H}" rx="14" fill="#eafaf2"/>${grid}${ref}
+ <text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="42" opacity=".10">♡</text>${arcs}${dots}</svg></div>`;
 }
 function meHTML(){
   const L=t();
