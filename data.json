@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 22:06 北京时间",
+  "updatedAt": "2026-12-23 22:11 北京时间",
   "feed": [
     {
       "date": "2026-12-23",
@@ -265,8 +265,14 @@
       "url": "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985",
       "source": "TikTok @muvmuv.gmmtv",
       "who": "Muv",
-      "img": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/oMZfIgEVAi5jAgKRWfgBP3L9IxDUoJemCFIIGr~tplv-tiktokx-origin.image?dr=10395&x-expires=1798203600&x-signature=hENRfVO6aFY74cWfekBbqpBwn60%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a",
-      "original": "คนละฮ้าสองฮ้าให้อภัยกันด้วยนะค้า #MUVMUV @PERMPOON @ANY @LUNAR"
+      "img": "feed-media/007039dce3/1.jpg",
+      "original": "คนละฮ้าสองฮ้าให้อภัยกันด้วยนะค้า #MUVMUV @PERMPOON @ANY @LUNAR",
+      "imgs": [
+        {
+          "s": "feed-media/007039dce3/1.jpg",
+          "f": "feed-media/007039dce3/1.jpg"
+        }
+      ]
     },
     {
       "date": "2026-12-23",
@@ -1861,11 +1867,11 @@
   ],
   "autoState": {
     "ig_posts": 1798035064,
-    "lastCheck": "2026-12-23 22:11:20 北京时间",
-    "lastSource": "IG stories",
+    "lastCheck": "2026-12-23 22:11:44 北京时间",
+    "lastSource": "TikTok",
     "ig_stories": 1798035080,
     "ig_mentions": 1798034226,
-    "tiktok": 1798034256,
+    "tiktok": 1798035104,
     "lastFailures": [],
     "x": 1798034488
   }
