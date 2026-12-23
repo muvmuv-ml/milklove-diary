@@ -85,6 +85,11 @@ img,svg,video{max-width:100%}
 .src{font-size:13px;word-break:break-all}
 .feed-img{display:block;margin:10px 0 4px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;min-height:120px;background:linear-gradient(120deg,#ffb3d1,#8fe6bd)}
 .feed-img img{width:100%;max-height:420px;object-fit:cover;display:block;pointer-events:none}
+.feed-img video{width:100%;max-height:520px;display:block;background:#000}
+.feed-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(36,59,51,.62);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.feed-vtag{position:absolute;left:10px;top:10px;background:rgba(36,59,51,.72);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;pointer-events:none;z-index:2}
+.feed-thumb video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.feed-thumb .feed-play{width:38px;height:38px;font-size:16px}
 .feed-ph{display:flex;align-items:center;justify-content:center;min-height:120px;padding:22px;text-align:center;color:#fff;font-weight:800;font-size:17px;text-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
 .feed-go{position:absolute;right:10px;bottom:10px;background:rgba(36,59,51,.72);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;pointer-events:none}
 .feed-save{position:absolute;left:10px;bottom:10px;border:0;background:rgba(255,255,255,.92);color:#c2185b;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:2}
@@ -424,7 +429,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  worksTitle:"🎬 作品",cpTitle:"💗 CP 时间轴",cpDesc:"Milk 与 Love 一起走过的作品之路。",
  favTitle:"⭐ 我的收藏",favEmpty:"还没有收藏，点动态或杂志上的 ☆ 就能收藏到这里。",
  favKind:{feed:"动态",events:"行程",archive:"往期",works:"作品",mag:"杂志",book:"书展",solo:"个见"},
- birthday:"生日",none:"暂无",source:"来源",viewOrig:"查看原帖",saveImg:"⬇ 保存原图",saveHint:"点「保存原图」下载，或长按图片保存",origText:"原文",zhTrans:"中文翻译",saving:"正在下载原图…",saveFail:"下载失败，已打开原图，长按保存",
+ birthday:"生日",none:"暂无",source:"来源",viewOrig:"查看原帖",saveImg:"⬇ 保存原图",saveVideo:"⬇ 保存视频",videoLabel:"▶ 视频",watchOrig:"看原视频",saveHint:"点「保存原图」下载，或长按图片保存",saveVideoHint:"视频可直接播放，点「保存视频」下载",origText:"原文",zhTrans:"中文翻译",saving:"正在下载原图…",saveFail:"下载失败，已打开原图，长按保存",
  installBtn:"安装到主屏幕",installGo:"安装",installTitle:"📲 把 MilkLove日记 装到手机",installDesc:"装好后桌面有图标，点开就是全屏 App，不用每次找链接。",installIOS:"iPhone：用 Safari 打开本页 → 点下方「分享」按钮 → 选「添加到主屏幕」→ 点「添加」。",installAndroid:"安卓：用 Chrome 打开本页 → 点右上角「⋮」菜单 → 选「安装应用」或「添加到主屏幕」。",installOk:"知道了",foot1:"和Milklove长长久久",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With MilkLove, forever and always",
  nav:{home:"Feed",sched:"Schedule",merch:"Merch",mag:"Magazines",me:"Me",works:"Works",favs:"Saved"},
@@ -457,7 +462,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  worksTitle:"🎬 Works",cpTitle:"💗 CP Timeline",cpDesc:"The works Milk and Love have shared together.",
  favTitle:"⭐ My Saved Items",favEmpty:"Nothing saved yet. Tap ☆ on updates or magazines to save them here.",
  favKind:{feed:"Update",events:"Schedule",archive:"Past",works:"Work",mag:"Magazine",book:"Book fair",solo:"Solo meet"},
- birthday:"Birthday",none:"None",source:"Source",viewOrig:"View original",saveImg:"⬇ Save image",saveHint:"Tap Save image to download, or long-press the image",origText:"Original",zhTrans:"Chinese translation",saving:"Downloading…",saveFail:"Download failed; image opened, long-press to save",
+ birthday:"Birthday",none:"None",source:"Source",viewOrig:"View original",saveImg:"⬇ Save image",saveVideo:"⬇ Save video",videoLabel:"▶ Video",watchOrig:"Watch original",saveHint:"Tap Save image to download, or long-press the image",saveVideoHint:"Play the video here, or tap Save video to download",origText:"Original",zhTrans:"Chinese translation",saving:"Downloading…",saveFail:"Download failed; image opened, long-press to save",
  installBtn:"Add to Home Screen",installGo:"Install",installTitle:"📲 Install MilkLove Diary",installDesc:"Get an icon on your home screen and open it full-screen like an app.",installIOS:"iPhone: open this page in Safari → tap Share → Add to Home Screen → Add.",installAndroid:"Android: open this page in Chrome → tap the ⋮ menu → Install app / Add to Home screen.",installOk:"Got it",foot1:"With MilkLove, forever and always",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไป",banner:"อยู่กับ MilkLove ตลอดไป",
  nav:{home:"อัปเดต",sched:"ตารางงาน",merch:"ของสะสม",mag:"นิตยสาร",me:"ของฉัน",works:"ผลงาน",favs:"บันทึก"},
@@ -490,7 +495,7 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  worksTitle:"🎬 ผลงาน",cpTitle:"💗 ไทม์ไลน์ CP",cpDesc:"ผลงานที่ Milk และ Love เดินทางมาด้วยกัน",
  favTitle:"⭐ รายการที่บันทึก",favEmpty:"ยังไม่มีรายการที่บันทึก แตะ ☆ ที่อัปเดตหรือนิตยสารเพื่อบันทึกไว้ที่นี่",
  favKind:{feed:"อัปเดต",events:"ตารางงาน",archive:"งานที่ผ่านมา",works:"ผลงาน",mag:"นิตยสาร",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว"},
- birthday:"วันเกิด",none:"ไม่มี",source:"แหล่งที่มา",viewOrig:"ดูต้นฉบับ",saveImg:"⬇ บันทึกรูป",saveHint:"แตะบันทึกรูปเพื่อดาวน์โหลด หรือกดค้างที่รูป",origText:"ต้นฉบับ",zhTrans:"คำแปลภาษาจีน",saving:"กำลังดาวน์โหลด…",saveFail:"ดาวน์โหลดไม่สำเร็จ เปิดรูปแล้ว กดค้างเพื่อบันทึก",
+ birthday:"วันเกิด",none:"ไม่มี",source:"แหล่งที่มา",viewOrig:"ดูต้นฉบับ",saveImg:"⬇ บันทึกรูป",saveVideo:"⬇ บันทึกวิดีโอ",videoLabel:"▶ วิดีโอ",watchOrig:"ดูวิดีโอต้นฉบับ",saveHint:"แตะบันทึกรูปเพื่อดาวน์โหลด หรือกดค้างที่รูป",saveVideoHint:"เล่นวิดีโอได้ที่นี่ หรือแตะบันทึกวิดีโอเพื่อดาวน์โหลด",origText:"ต้นฉบับ",zhTrans:"คำแปลภาษาจีน",saving:"กำลังดาวน์โหลด…",saveFail:"ดาวน์โหลดไม่สำเร็จ เปิดรูปแล้ว กดค้างเพื่อบันทึก",
  installBtn:"เพิ่มไปยังหน้าจอหลัก",installGo:"ติดตั้ง",installTitle:"📲 ติดตั้ง MilkLove Diary",installDesc:"มีไอคอนบนหน้าจอหลัก เปิดเต็มจอเหมือนแอป ไม่ต้องหา ลิงก์ทุกครั้ง",installIOS:"iPhone: เปิดหน้านี้ใน Safari → แตะปุ่มแชร์ → เพิ่มไปยังหน้าจอหลัก → เพิ่ม",installAndroid:"Android: เปิดหน้านี้ใน Chrome → แตะเมนู ⋮ → ติดตั้งแอป / เพิ่มไปยังหน้าจอหลัก",installOk:"เข้าใจแล้ว",foot1:"อยู่กับ MilkLove ตลอดไป",foot2:"由@huuuyiiii03和@peekaboo_977共创"}
 };
 /* ================= state ================= */
@@ -610,9 +615,38 @@ function cardHTML(kind,it,opts={}){
     when=`<span class="badge ${du<0?"gray":"pink"}">${du>0?t().inDays.replace("{n}",du):du===0?t().today:t().passed}</span>`;
   const joinBtn=opts.join?`<div class="join"><button class="btn small ${isJoined(kind,it)?"":"ghost"}" data-join="${esc(kind)}" data-key="${esc(itemKey(kind,it))}">${isJoined(kind,it)?(opts.future?t().joined:t().joinedPast):(opts.future?t().joinGo:t().joinPast)}</button></div>`:"";
   const L=t();
-  const feedImgs=kind==="feed"?((it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[])).map(x=>typeof x==="string"?{s:x,f:x}:x)):[];
-  const saveBtn=(im,i)=>`<button type="button" class="feed-save" data-save="${esc(im.f)}" data-name="${esc((it.date||"")+"-"+(it.who||"milklove")+"-"+(i+1)+".jpg")}">${esc(L.saveImg)}</button>`;
-  const feedMedia=kind==="feed"&&it.url?`<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${feedImgs.length?`<img loading="lazy" src="${esc(feedImgs[0].s)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'">`:`<span class="feed-ph">🩷 MilkLove 💚</span>`}<span class="feed-go">${esc(L.viewOrig)} ↗</span></a>${feedImgs.length?saveBtn(feedImgs[0],0):""}</div>${feedImgs.length>1?`<div class="feed-gallery">${feedImgs.slice(1).map((im,i)=>`<span class="feed-thumb"><a href="${esc(im.f)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(im.s)}" alt="${esc(pick(it,"title"))} ${i+2}"></a>${saveBtn(im,i+1)}</span>`).join("")}</div>`:""}${feedImgs.length?`<p class="feed-hint">${esc(L.saveHint)}${feedImgs.length>1?" · "+feedImgs.length+" 📷":""}</p>`:""}`:"";
+  const normIm=x=>typeof x==="string"?{s:x,f:x}:x;
+  let feedMediaList=[];
+  if(kind==="feed"){
+    if(it.media&&it.media.length)feedMediaList=it.media.map(m=>m.type==="video"?{type:"video",src:m.src||m.f||"",poster:m.poster||m.s||""}:{type:"image",s:m.s||m.f,f:m.f||m.s});
+    else{
+      const vids=(it.videos||[]).map(v=>typeof v==="string"?{type:"video",src:v,poster:""}:{type:"video",src:v.src||v.f||"",poster:v.poster||v.s||""}).filter(v=>v.src);
+      const imgs=(it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[])).map(normIm);
+      if(vids.length)feedMediaList=vids.concat(imgs.filter(im=>!vids.some(v=>v.poster&&v.poster===im.s)).map(im=>({type:"image",s:im.s,f:im.f})));
+      else if(it.isVideo||it.mediaType==="video")feedMediaList=[{type:"video",src:"",poster:it.poster||(imgs.length?imgs[0].s:"")}];
+      else feedMediaList=imgs.map(im=>({type:"image",s:im.s,f:im.f}));
+    }
+  }
+  const saveBtn=(m,i)=>m.type==="video"
+    ?(m.src?`<button type="button" class="feed-save" data-save="${esc(m.src)}" data-name="${esc((it.date||"")+"-"+(it.who||"milklove")+"-"+(i+1)+".mp4")}">${esc(L.saveVideo)}</button>`:"")
+    :`<button type="button" class="feed-save" data-save="${esc(m.f)}" data-name="${esc((it.date||"")+"-"+(it.who||"milklove")+"-"+(i+1)+".jpg")}">${esc(L.saveImg)}</button>`;
+  const mainMedia=m=>{
+    if(m.type==="video"){
+      if(m.src)return `<div class="feed-img"><video controls playsinline preload="metadata"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video><span class="feed-vtag">${esc(L.videoLabel)}</span>${saveBtn(m,0)}</div>`;
+      return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${m.poster?`<img loading="lazy" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'">`:`<span class="feed-ph">🩷 MilkLove 💚</span>`}<span class="feed-vtag">${esc(L.videoLabel)}</span><span class="feed-play">▶</span><span class="feed-go">${esc(L.watchOrig)} ↗</span></a></div>`;
+    }
+    return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" src="${esc(m.s)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'"><span class="feed-go">${esc(L.viewOrig)} ↗</span></a>${saveBtn(m,0)}</div>`;
+  };
+  const thumbMedia=(m,i)=>m.type==="video"
+    ?(m.src?`<span class="feed-thumb"><video controls playsinline preload="metadata"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video>${saveBtn(m,i)}</span>`
+      :`<span class="feed-thumb"><a href="${esc(it.url)}" target="_blank" rel="noopener">${m.poster?`<img loading="lazy" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))} ${i+1}">`:""}<span class="feed-play">▶</span></a></span>`)
+    :`<span class="feed-thumb"><a href="${esc(m.f)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.s)}" alt="${esc(pick(it,"title"))} ${i+1}"></a>${saveBtn(m,i)}</span>`;
+  const nImg=feedMediaList.filter(m=>m.type==="image").length,nVid=feedMediaList.filter(m=>m.type==="video").length;
+  const feedMedia=kind==="feed"&&it.url?(feedMediaList.length
+    ?mainMedia(feedMediaList[0])
+      +(feedMediaList.length>1?`<div class="feed-gallery">${feedMediaList.slice(1).map((m,i)=>thumbMedia(m,i+1)).join("")}</div>`:"")
+      +`<p class="feed-hint">${esc(nVid?L.saveVideoHint:L.saveHint)}${feedMediaList.length>1?" · "+(nImg?nImg+" 📷 ":"")+(nVid?nVid+" 🎬":""):""}</p>`
+    :`<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><span class="feed-ph">🩷 MilkLove 💚</span><span class="feed-go">${esc(L.viewOrig)} ↗</span></a></div>`):"";
   return `<article class="card ${it.who&&it.who.includes("Love")&&!it.who.includes("Milk")?"pink":""}"${kind==="feed"&&it.url?` data-open="${esc(it.url)}"`:""}>
     ${starBtn(kind,it)}
     <b class="t">${kind==="feed"&&it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
@@ -1125,7 +1159,7 @@ document.addEventListener("click",async e=>{
     }catch(err){window.open(url,"_blank","noopener");toast(t().saveFail)}
     return}
   const openCard=e.target.closest("[data-open]");
-  if(openCard&&!e.target.closest("a,button")){window.open(openCard.dataset.open,"_blank","noopener");return}
+  if(openCard&&!e.target.closest("a,button,video")){window.open(openCard.dataset.open,"_blank","noopener");return}
   const view=e.target.closest("[data-merch-view]");
   if(view){openMerchLightbox(+view.dataset.merchView);return}
   if(e.target.closest("#merchLightboxClose")||e.target.id==="merchLightbox"){closeMerchLightbox();return}

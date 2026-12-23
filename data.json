@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 22:11 北京时间",
+  "updatedAt": "2026-12-23 22:06 北京时间",
   "feed": [
     {
       "date": "2026-12-23",
@@ -80,13 +80,10 @@
       "who": "Muv",
       "ts": 1798011878,
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/chrissiechrossie-DhRnKMwsazo/1-thumb.jpg",
-      "imgs": [
-        {
-          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/chrissiechrossie-DhRnKMwsazo/1-thumb.jpg",
-          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/chrissiechrossie-DhRnKMwsazo/1.jpg"
-        }
-      ],
-      "original": "Sidequested too hard and saw Lunar sing this in REAL LIFE?! as you’ve seen, I’ve been obsessed with this song. It’s the first thing that plays in my brain when I wake up so it’s crazy for me to see Lunar do it in real life… LUNAR IS REALLY HERE!!! \nactually, I came for Muvmuv, Any & Lunar but truly, I enjoyed the aerobics class and the community atmosphere! In the end this is such an unexpected but wholesome adventure. \n\n#djiosmopocket4 #osmopocket4 #shotonosmo  #gmmtv #lunargmmtv"
+      "original": "Sidequested too hard and saw Lunar sing this in REAL LIFE?! as you’ve seen, I’ve been obsessed with this song. It’s the first thing that plays in my brain when I wake up so it’s crazy for me to see Lunar do it in real life… LUNAR IS REALLY HERE!!! \nactually, I came for Muvmuv, Any & Lunar but truly, I enjoyed the aerobics class and the community atmosphere! In the end this is such an unexpected but wholesome adventure. \n\n#djiosmopocket4 #osmopocket4 #shotonosmo  #gmmtv #lunargmmtv",
+      "isVideo": true,
+      "mediaType": "video",
+      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/chrissiechrossie-DhRnKMwsazo/1-thumb.jpg"
     },
     {
       "date": "2026-12-23",
@@ -97,13 +94,10 @@
       "who": "Muv",
       "ts": 1798009204,
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ink-DhSCtOQP2QS/1-thumb.jpg",
-      "imgs": [
-        {
-          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ink-DhSCtOQP2QS/1-thumb.jpg",
-          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ink-DhSCtOQP2QS/1.jpg"
-        }
-      ],
-      "original": "ทิ้งเธอไว้ในปีนี้ เวอร์ชั่น SAMTUABAHT ✨😆 #ทิ้งเธอไว้ในปีนี้ #INKWARUNTORN #MUVMUV #LUNAR #ANY"
+      "original": "ทิ้งเธอไว้ในปีนี้ เวอร์ชั่น SAMTUABAHT ✨😆 #ทิ้งเธอไว้ในปีนี้ #INKWARUNTORN #MUVMUV #LUNAR #ANY",
+      "isVideo": true,
+      "mediaType": "video",
+      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/ink-DhSCtOQP2QS/1-thumb.jpg"
     },
     {
       "date": "2026-12-23",
@@ -265,14 +259,10 @@
       "url": "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985",
       "source": "TikTok @muvmuv.gmmtv",
       "who": "Muv",
-      "img": "feed-media/007039dce3/1.jpg",
+      "img": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/oMZfIgEVAi5jAgKRWfgBP3L9IxDUoJemCFIIGr~tplv-tiktokx-origin.image?dr=10395&x-expires=1798203600&x-signature=hENRfVO6aFY74cWfekBbqpBwn60%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a",
       "original": "คนละฮ้าสองฮ้าให้อภัยกันด้วยนะค้า #MUVMUV @PERMPOON @ANY @LUNAR",
-      "imgs": [
-        {
-          "s": "feed-media/007039dce3/1.jpg",
-          "f": "feed-media/007039dce3/1.jpg"
-        }
-      ]
+      "isVideo": true,
+      "mediaType": "video"
     },
     {
       "date": "2026-12-23",
@@ -281,13 +271,10 @@
       "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4058324606656817534",
       "source": "IG 快拍 @muvmuv.gmmtv",
       "who": "Muv",
-      "imgs": [
-        {
-          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg",
-          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1.jpg"
-        }
-      ],
-      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg"
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg",
+      "isVideo": true,
+      "mediaType": "video",
+      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg"
     },
     {
       "date": "2026-12-23",
@@ -310,7 +297,9 @@
       "summary": "Love 于 2026-12-23 12:35（北京时间）转发 thanitaelle 视频快拍，暗色剧场红幕布前一排白衣儿童谢幕。",
       "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
       "source": "IG 快拍 @loverrukk",
-      "who": "Love"
+      "who": "Love",
+      "isVideo": true,
+      "mediaType": "video"
     },
     {
       "date": "2026-12-23",
@@ -426,7 +415,9 @@
       "summary": "TikTok 旅行合集记录马德里之行：机场、旋转木马、圣诞市集与双人自拍，文案问「那你呢？喜欢 MilkLove 吗？」。",
       "url": "https://www.threads.com/@monsterhome1102/post/Dg9vpG3Alfl",
       "source": "TikTok @panly.v / @luvrrukk（粉丝转载核实）",
-      "who": "MilkLove"
+      "who": "MilkLove",
+      "isVideo": true,
+      "mediaType": "video"
     },
     {
       "date": "2026-12-14",
@@ -450,7 +441,9 @@
       "summary": "Muv 官方 TikTok @muvmuv.gmmtv 于 2026-12-12 发布新视频，点击看原视频。",
       "url": "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981",
       "source": "TikTok @muvmuv.gmmtv",
-      "who": "Muv"
+      "who": "Muv",
+      "isVideo": true,
+      "mediaType": "video"
     },
     {
       "date": "2026-12-07",
@@ -1867,14 +1860,12 @@
   ],
   "autoState": {
     "ig_posts": 1798035064,
-    "lastCheck": "2026-12-23 22:11:45 北京时间",
-    "lastSource": "TikTok",
-    "ig_stories": 1798035080,
+    "lastCheck": "2026-12-23 22:11:04 北京时间",
+    "lastSource": "IG posts",
+    "ig_stories": 1798034481,
     "ig_mentions": 1798034226,
-    "tiktok": 1798035104,
-    "lastFailures": [
-      "X"
-    ],
+    "tiktok": 1798034256,
+    "lastFailures": [],
     "x": 1798034488
   }
 }

@@ -37,6 +37,12 @@ Dedup by URL, newest first, cap feed 60, updatedAt Beijing time.
    site instead of hotlinked CDN URLs that expire. Outside GitHub Actions
    remote URLs are kept (local binary files cannot be pushed by hand).
    Media folders of items that fall out of the 60-item feed are pruned.
+10. Videos are NOT images (Kim 2026-12-23: 有的原图是视频，不能把视频
+   变成一张图): Reels/video stories/TikTok/X videos keep their mp4 in
+   item["media"]=[{type:"video",src,poster}] (downloaded to feed-media/
+   as .mp4 when <=40MB), the cover is only the poster, and the site plays
+   the video inline with a 保存视频 button instead of 保存原图. Mixed
+   carousels keep image/video order in item["media"].
 """
 import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
@@ -155,7 +161,7 @@ def all_imgs(r):
     if not isinstance(r, dict):
         return out
     for child in r.get("childPosts") or []:
-        if isinstance(child, dict):
+        if isinstance(child, dict) and not is_video_row(child):
             add(child.get("displayUrl") or child.get("imageUrl"))
     for u in r.get("images") or []:
         add(u if isinstance(u, str) else
@@ -181,40 +187,146 @@ def all_imgs(r):
         add(r.get(k))
     return out[:10]
 
-def download_media(url, img_urls):
-    """Download images into feed-media/ (Actions only, where git can commit
-    binaries); returns imgs list [{s,f}]. Failures keep the remote URL."""
-    if not img_urls:
+def _is_url(u):
+    return isinstance(u, str) and u.startswith("http")
+
+def video_url_of(r):
+    """Direct mp4 URL of a row/child across IG / X / TikTok shapes."""
+    if not isinstance(r, dict):
+        return None
+    for k in ("videoUrl", "video_url", "playAddr", "downloadAddr",
+              "videoPlayUrl", "video_download_url"):
+        if _is_url(r.get(k)):
+            return r[k]
+    vm = r.get("videoMeta") or {}
+    if isinstance(vm, dict):
+        for k in ("downloadAddr", "playAddr", "videoUrl", "url"):
+            if _is_url(vm.get(k)):
+                return vm[k]
+    for k in ("video_versions", "videoVersions"):
+        for v in r.get(k) or []:
+            if isinstance(v, dict) and _is_url(v.get("url")):
+                return v["url"]
+    vi = r.get("video_info") or r.get("videoInfo") or {}
+    if isinstance(vi, dict):
+        variants = [v for v in vi.get("variants") or []
+                    if isinstance(v, dict) and _is_url(v.get("url"))
+                    and ("mp4" in str(v.get("content_type") or "")
+                         or ".mp4" in v["url"])]
+        if variants:
+            variants.sort(key=lambda v: v.get("bitrate") or 0, reverse=True)
+            return variants[0]["url"]
+    for k in ("mediaUrls", "media_urls"):
+        for u in r.get(k) or []:
+            if _is_url(u) and ".mp4" in u.split("?")[0]:
+                return u
+    return None
+
+def is_video_row(r):
+    if not isinstance(r, dict):
+        return False
+    if video_url_of(r):
+        return True
+    t = str(r.get("type") or r.get("mediaType") or r.get("media_type")
+            or r.get("productType") or "").lower()
+    return t in ("video", "reel", "clips", "2") or bool(r.get("isVideo"))
+
+def all_media(r):
+    """Ordered [{type:image,s,f}|{type:video,src,poster}] for a post.
+
+    A video's cover is its poster only -- never an image entry -- so the
+    site cannot offer 保存原图 for what is really a video.
+    """
+    out, seen = [], set()
+    def add_img(u):
+        if _is_url(u) and u not in seen and "profile" not in u.lower() \
+                and "avatar" not in u.lower():
+            seen.add(u)
+            out.append({"type": "image", "s": u, "f": u})
+    def add_vid(src, poster=None):
+        if _is_url(src) and src not in seen:
+            seen.add(src)
+            out.append({"type": "video", "src": src,
+                        "poster": poster if _is_url(poster) else ""})
+    if not isinstance(r, dict):
+        return out
+    children = [c for c in r.get("childPosts") or [] if isinstance(c, dict)]
+    if children:
+        for c in children:
+            v = video_url_of(c)
+            if v or is_video_row(c):
+                add_vid(v, c.get("displayUrl") or c.get("imageUrl"))
+            else:
+                add_img(c.get("displayUrl") or c.get("imageUrl"))
+        return out[:10]
+    # X extended entities carry the real mp4 variants.
+    ext = r.get("extendedEntities") or r.get("extended_entities") or {}
+    if isinstance(ext, dict) and ext.get("media"):
+        for x in ext["media"]:
+            if not isinstance(x, dict):
+                continue
+            poster = x.get("media_url_https") or x.get("media_url")
+            v = video_url_of(x)
+            if v or str(x.get("type") or "").lower() in ("video", "animated_gif"):
+                add_vid(v, poster)
+            else:
+                add_img(poster)
+        if out:
+            return out[:10]
+    v = video_url_of(r)
+    if v or is_video_row(r):
+        add_vid(v, first_img(r))
+        return out
+    for u in all_imgs(r):
+        add_img(u)
+    return out[:10]
+
+
+def download_media(url, media):
+    """Download media into feed-media/ (Actions only, where git can commit
+    binaries). Images -> N.jpg, videos -> N.mp4 (<=40MB; bigger/failed
+    keep the remote src so the video still plays). Outside Actions the
+    remote URLs are kept as-is."""
+    if not media:
         return []
     if not os.environ.get("GITHUB_ACTIONS"):
-        return [{"s": u, "f": u} for u in img_urls]
+        return media
     slug = hashlib.md5(url.split("?")[0].encode()).hexdigest()[:10]
     folder = os.path.join(ROOT, "feed-media", slug)
-    imgs = []
-    for i, u in enumerate(img_urls, 1):
-        rel = f"feed-media/{slug}/{i}.jpg"
+    out = []
+    for i, m in enumerate(media, 1):
+        is_vid = m.get("type") == "video"
+        src = m.get("src") if is_vid else m.get("f")
+        if not src:
+            out.append(m)
+            continue
+        rel = f"feed-media/{slug}/{i}.{'mp4' if is_vid else 'jpg'}"
         dest = os.path.join(ROOT, rel)
+        cap = 40 * 1024 * 1024 if is_vid else 12 * 1024 * 1024
         if os.path.exists(dest) and os.path.getsize(dest) > 0:
-            imgs.append({"s": rel, "f": rel})
+            out.append({**m, "src": rel} if is_vid else {"type": "image", "s": rel, "f": rel})
             continue
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 ctype = resp.headers.get_content_type()
-                data = resp.read(12 * 1024 * 1024)
-            if not ctype.startswith("image/") or len(data) < 1000:
-                raise ValueError(f"not an image: {ctype} {len(data)}B")
+                data = resp.read(cap + 1)
+            want = "video/" if is_vid else "image/"
+            if len(data) > cap:
+                raise ValueError(f"too large: {len(data)}B")
+            if not ctype.startswith(want) or len(data) < 1000:
+                raise ValueError(f"not {'a video' if is_vid else 'an image'}: {ctype} {len(data)}B")
             os.makedirs(folder, exist_ok=True)
             with open(dest, "wb") as f:
                 f.write(data)
-            imgs.append({"s": rel, "f": rel})
             print(f"downloaded {rel} ({len(data)}B)")
+            out.append({**m, "src": rel} if is_vid else {"type": "image", "s": rel, "f": rel})
         except Exception as e:
-            print(f"image download failed {u[:80]}: {e}", file=sys.stderr)
-            imgs.append({"s": u, "f": u})
-    return imgs
+            print(f"media download failed {src[:80]}: {e}", file=sys.stderr)
+            out.append(m)
+    return out
 
-def item(who, platform, handle, text, url, ts=None, img=None, imgs=None):
+def item(who, platform, handle, text, url, ts=None, img=None, imgs=None, media=None):
     text = (text or "").strip()
     epoch = parse_ts(ts)
     date = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d") if epoch \
@@ -230,10 +342,23 @@ def item(who, platform, handle, text, url, ts=None, img=None, imgs=None):
         it["original"] = text[:500]
     if epoch:
         it["ts"] = int(epoch)
-    media = download_media(url, imgs or ([img] if img else []))
+    if media is None:
+        media = [{"type": "image", "s": u, "f": u}
+                 for u in (imgs or ([img] if img else []))]
+    media = download_media(url, media)
     if media:
-        it["imgs"] = media
-        it["img"] = media[0]["s"]
+        it["media"] = media
+        vids = [m for m in media if m.get("type") == "video"]
+        pics = [m for m in media if m.get("type") == "image"]
+        if vids:
+            it["videos"] = [{"src": m.get("src", ""), "poster": m.get("poster", "")}
+                            for m in vids]
+            it["isVideo"] = not pics
+        if pics:
+            it["imgs"] = [{"s": m["s"], "f": m["f"]} for m in pics]
+            it["img"] = pics[0]["s"]
+        elif vids and vids[0].get("poster"):
+            it["img"] = vids[0]["poster"]  # poster only, never 保存原图
     elif img:
         it["img"] = img
     return it
@@ -315,7 +440,7 @@ def src_ig_posts(token):
         url = r.get("url") or r.get("permalink")
         if url and h in IG and recent(r.get("timestamp")):
             out.append(item(IG[h], "IG 帖子", h, r.get("caption"), url,
-                            r.get("timestamp"), first_img(r), all_imgs(r)))
+                            r.get("timestamp"), first_img(r), all_imgs(r), all_media(r)))
     return out, len(rows)
 
 def src_ig_stories(token):
@@ -356,7 +481,7 @@ def src_ig_stories(token):
         when = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d %H:%M") \
             if epoch else ""
         who = IG[h]
-        it = item(who, "IG 快拍", h, text, url, ts, first_img(r), all_imgs(r))
+        it = item(who, "IG 快拍", h, text, url, ts, first_img(r), all_imgs(r), all_media(r))
         it["title"] = f"{who} 快拍" + (f"：{text[:40]}" if text else "")
         bits = [f"{who} 于 {when}（北京时间）发布快拍" if when
                 else f"{who} 发布了新快拍"]
@@ -405,7 +530,7 @@ def src_ig_mentions(token):
         who = "MilkLove" if {"panly.v", "loverrukk"} <= set(hit) \
             else targets[hit[0]]
         it = item(who, "IG 帖子", owner, (r.get("caption") or "").strip(),
-                  url, r.get("timestamp"), first_img(r), all_imgs(r))
+                  url, r.get("timestamp"), first_img(r), all_imgs(r), all_media(r))
         text = (r.get("caption") or "").strip()
         it["title"] = f"@{owner} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"IG 帖子 @{owner}（艾特 {'、'.join('@' + h for h in hit)}）"
@@ -447,7 +572,7 @@ def src_x(token):
                    r.get("content") or "").strip()
         if h in XMAP:
             out.append(item(XMAP[h], "X", h, text, url, ts, first_img(r),
-                            all_imgs(r)))
+                            all_imgs(r), all_media(r)))
             continue
         if not worthy_tag(r, h):
             continue
@@ -456,7 +581,7 @@ def src_x(token):
             continue
         who = "MilkLove" if {"panlyyy", "loverrukk"} <= set(hit) \
             else XMAP[hit[0]]
-        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r))
+        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r), all_media(r))
         it["title"] = f"@{h} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"X @{h}（艾特 {'、'.join('@' + x for x in hit)}）"
         out.append(it)
@@ -476,7 +601,7 @@ def src_tiktok(token):
         if url and h in TT and recent(ts):
             out.append(item(TT[h], "TikTok", h,
                             r.get("text") or r.get("desc"), url, ts,
-                            first_img(r), all_imgs(r)))
+                            first_img(r), all_imgs(r), all_media(r)))
     return out, len(rows)
 
 # ---------------------------------------------------------------- git sync
@@ -523,7 +648,19 @@ def merge(data, fresh):
         old = by_url.get(i["url"].split("?")[0].rstrip("/"))
         if old is None:
             continue
-        if i.get("imgs") and not old.get("imgs"):
+        if i.get("media") and (not old.get("media")
+                               or (i.get("videos") and not old.get("videos"))):
+            old["media"] = i["media"]
+            if i.get("videos"):
+                old["videos"] = i["videos"]
+                old["isVideo"] = i.get("isVideo", False)
+            if i.get("imgs"):
+                old["imgs"] = i["imgs"]
+                old["img"] = i["imgs"][0]["s"]
+            elif old.get("isVideo"):
+                old.pop("imgs", None)  # cover was a video poster, not a photo
+            backfilled += 1
+        elif i.get("imgs") and not old.get("imgs") and not old.get("isVideo"):
             old["imgs"] = i["imgs"]
             old["img"] = i["imgs"][0]["s"]
             backfilled += 1
@@ -558,8 +695,10 @@ def prune_media(data):
         return
     keep = set()
     for it in data.get("feed", []):
-        for im in it.get("imgs") or []:
-            f = im.get("f") if isinstance(im, dict) else im
+        refs = list(it.get("imgs") or []) + list(it.get("media") or []) \
+            + list(it.get("videos") or [])
+        for im in refs:
+            f = (im.get("f") or im.get("src")) if isinstance(im, dict) else im
             if isinstance(f, str) and f.startswith("feed-media/"):
                 keep.add(f.split("/")[1])
     for name in os.listdir(base):
