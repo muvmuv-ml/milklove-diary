@@ -313,6 +313,24 @@ let lang=store.get("lang","zh"); if(!T[lang])lang="zh";
 let D=null, page="home";
 let feedWho="all", schedSeg="future", schedQ="", magWho="all", magYear="all", workWho="all";
 let merchDraft=null;
+const SUPABASE={url:"",anonKey:"",bucket:"merch"}; /* Kim 连 Supabase 后填 url+anonKey 即开启共享 */
+let sharedMerch=null,sharedLoading=false;
+const SELL_RE=/(出售|售价|价格|多少钱|私聊|加微信|支付宝|转账|代购|拼单|sell|selling|for sale|price|buy now|dm me|ขาย|ราคา|สั่งซื้อ)/i;
+function sbOn(){return !!(SUPABASE.url&&SUPABASE.anonKey)}
+async function loadSharedMerch(){if(!sbOn()||sharedLoading)return;sharedLoading=true;
+ try{const r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,image_path,created_at&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
+ if(r.ok){sharedMerch=(await r.json()).map(m=>({id:m.id,img:SUPABASE.url+"/storage/v1/object/public/"+SUPABASE.bucket+"/"+m.image_path,name:m.name,note:m.note||"",date:(m.created_at||"").slice(0,10),shared:true}));if(page==="merch")render()}}catch(e){}
+ sharedLoading=false}
+async function uploadSharedMerch(name,note){
+ const blob=await (await fetch(merchDraft)).blob();
+ const path=Date.now()+"-"+Math.random().toString(36).slice(2,10)+".jpg";
+ const up=await fetch(SUPABASE.url+"/storage/v1/object/"+SUPABASE.bucket+"/"+path,{method:"POST",headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey,"Content-Type":"image/jpeg"},body:blob});
+ if(!up.ok)throw new Error("upload");
+ const token=crypto.randomUUID();
+ const r=await fetch(SUPABASE.url+"/rest/v1/merch_posts",{method:"POST",headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({name,note,image_path:path,delete_token:token})});
+ if(!r.ok)throw new Error("post");
+ const row=(await r.json())[0];const mine=store.get("merchTokens",{});mine[row.id]=token;store.set("merchTokens",mine);
+ sharedMerch=null;await loadSharedMerch()}
 const t=()=>T[lang];
 const pick=(o,k)=>o[k+(lang==="zh"?"":lang==="en"?"En":"Th")]||o[k]||"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -545,7 +563,7 @@ function tripSummaryText(){
     .replace("{n}",n===null?"?":Math.max(n,0));
 }
 function merchHTML(){
-  const L=t(),items=store.get("merch",[]);
+  const L=t(),items=sbOn()?(sharedMerch||[]):store.get("merch",[]);if(sbOn()&&sharedMerch===null)loadSharedMerch();
   return `
   <section class="sec" style="margin-top:2px"><h2><span class="bar"></span>${esc(L.merchTitle)}</h2>
     <div class="card pink">
@@ -558,13 +576,13 @@ function merchHTML(){
       <label class="f">${esc(L.merchNote)}</label>
       <textarea id="merchNote" rows="2" maxlength="140"></textarea>
       <div style="margin-top:14px"><button class="btn" id="merchAdd">${esc(L.merchAdd)}</button></div>
-      <p style="color:var(--muted);font-size:12.5px">${esc(L.merchLocal)}</p>
+      <p style="color:var(--muted);font-size:12.5px">${sbOn()?"🩷 分享后所有粉丝都能看到，只分享、不买卖。":esc(L.merchLocal)}</p>
     </div>
     ${items.length?`<div class="grid2">${items.map((m,i)=>`
       <div class="merch"><img src="${m.img}" alt="${esc(m.name)}">
         <div class="info"><b>${esc(m.name)}</b>${m.note?`<p>${esc(m.note)}</p>`:""}
         <div class="meta">${esc(m.date||"")}</div>
-        <button class="del" data-merch-del="${i}">🗑 ${esc(L.merchDel)}</button></div>
+        ${(!m.shared||store.get("merchTokens",{})[m.id])?`<button class="del" data-merch-del="${i}" data-merch-id="${m.id||""}">🗑 ${esc(L.merchDel)}</button>`:""}</div>
       </div>`).join("")}</div>`
     :`<div class="empty">${esc(L.merchEmpty)}</div>`}
   </section>`;
@@ -786,10 +804,12 @@ function bindPage(){
   });
   const ma=$("#merchAdd");
   if(ma)ma.addEventListener("click",()=>{
-    const name=($("#merchName").value||"").trim();
+    const name=($("#merchName").value||"").trim(),note=($("#merchNote").value||"").trim();
     if(!merchDraft||!name){toast(t().merchNeed);return}
+    if(SELL_RE.test(name+" "+note)){toast("只分享、不买卖，请勿发布交易信息");return}
+    if(sbOn()){ma.disabled=true;uploadSharedMerch(name,note).then(()=>{merchDraft=null;render();toast("已分享，所有粉丝都能看到 🩷")}).catch(()=>{ma.disabled=false;toast("上传失败，稍后再试")});return}
     const items=store.get("merch",[]);
-    items.unshift({img:merchDraft,name,note:($("#merchNote").value||"").trim(),date:todayStr()});
+    items.unshift({img:merchDraft,name,note,date:todayStr()});
     if(!store.set("merch",items)){toast(t().merchFull);return}
     merchDraft=null;render()});
   /* me */
@@ -824,7 +844,10 @@ document.addEventListener("click",e=>{
   const mdel=e.target.closest("[data-manual-del]");
   if(mdel){const arr=store.get("manualTrips",[]);arr.splice(+mdel.dataset.manualDel,1);store.set("manualTrips",arr);render();return}
   const del=e.target.closest("[data-merch-del]");
-  if(del){const items=store.get("merch",[]);items.splice(+del.dataset.merchDel,1);
+  if(del){const id=del.dataset.merchId;
+    if(sbOn()&&id){const token=store.get("merchTokens",{})[id];
+      fetch(SUPABASE.url+"/rest/v1/rpc/delete_merch",{method:"POST",headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey,"Content-Type":"application/json"},body:JSON.stringify({post_id:id,token})}).then(()=>{sharedMerch=null;loadSharedMerch()});return}
+    const items=store.get("merch",[]);items.splice(+del.dataset.merchDel,1);
     store.set("merch",items);render()}
 });
 $("#langs").addEventListener("click",e=>{
