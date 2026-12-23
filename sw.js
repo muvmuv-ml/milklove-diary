@@ -1,7 +1,7 @@
-/* MilkLove日记 PWA service worker v9: always fetch fresh (bypass HTTP cache), cache only as offline fallback.
+/* MilkLove日记 PWA service worker v10: always fetch fresh (bypass HTTP cache), cache only as offline fallback.
    GitHub Pages serves max-age=600, so a plain fetch(req) can return a 10-minute-old page;
    cache:"no-store" forces a real network request so UI updates appear without reinstalling. */
-const CACHE="milklove-v9";
+const CACHE="milklove-v10";
 const SHELL=["./","index.html","manifest.webmanifest","icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(

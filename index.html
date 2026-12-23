@@ -367,6 +367,42 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,126,182,.75);
 .installsheet ol{margin:8px 0;padding-left:22px;font-size:14.5px;line-height:1.9;color:var(--ink)}
 .installsheet .btn{width:100%;margin-top:12px;padding:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- phone push: Apple Liquid Glass ---------- */
+#pushToggle{position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:8px;
+  padding:13px 20px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:.02em;
+  color:#a4134f;text-shadow:0 1px 0 rgba(255,255,255,.75);
+  border:1px solid rgba(255,255,255,.82);
+  background:
+    radial-gradient(120% 180% at 18% -40%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),
+    radial-gradient(90% 160% at 88% 130%,rgba(62,207,142,.42),rgba(62,207,142,0) 58%),
+    radial-gradient(90% 160% at 8% 130%,rgba(255,126,182,.46),rgba(255,126,182,0) 58%),
+    linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,227,239,.30) 42%,rgba(223,247,234,.34) 72%,rgba(255,255,255,.50));
+  -webkit-backdrop-filter:blur(24px) saturate(210%) brightness(1.07);
+  backdrop-filter:blur(24px) saturate(210%) brightness(1.07);
+  box-shadow:
+    0 14px 34px rgba(190,90,140,.24),0 3px 10px rgba(36,59,51,.08),
+    inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.55),
+    inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(255,255,255,.35),
+    inset 0 10px 18px rgba(255,255,255,.28),inset 0 -12px 20px rgba(255,126,182,.14);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,filter .22s ease}
+#pushToggle::before{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:999px 999px 60% 60%;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.08));
+  pointer-events:none}
+#pushToggle::after{content:"";position:absolute;left:6%;right:6%;bottom:1px;height:42%;border-radius:50%;
+  background:radial-gradient(50% 100% at 50% 115%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);
+  pointer-events:none}
+#pushToggle:hover{filter:brightness(1.04) saturate(1.06)}
+#pushToggle:active{transform:scale(.965);filter:brightness(1.08) saturate(1.12);
+  box-shadow:0 7px 20px rgba(190,90,140,.22),inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 12px 22px rgba(255,255,255,.34),inset 0 -10px 18px rgba(62,207,142,.18)}
+#pushToggle:focus-visible{outline:3px solid rgba(255,126,182,.55);outline-offset:3px}
+#pushToggle:disabled{opacity:.62;filter:saturate(.65);cursor:default;transform:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #pushToggle{background:linear-gradient(120deg,rgba(255,227,239,.96),rgba(255,255,255,.94),rgba(223,247,234,.96))}
+}
+@media (prefers-reduced-transparency:reduce){
+  #pushToggle{background:linear-gradient(120deg,#ffe3ef,#fff,#dff7ea)}
+}
 </style>
 </head>
 <body>
@@ -1194,7 +1230,7 @@ $("#bellBtn").addEventListener("click",()=>{
     ${latest.length?latest.map(it=>`<p>· ${esc(it.date||"")} ${esc(pick(it,"title"))}</p>`).join("")
       :`<p>${esc(L.bellNone)}</p>`}
     <p id="pushStatus" style="margin-top:10px"></p>
-    <button class="btn" id="pushToggle" type="button" style="width:100%;margin-top:6px;padding:11px"></button>`;
+    <button id="pushToggle" type="button"></button>`;
   paintPush();
   box.hidden=false;
   if(D)store.set("seenUpd",D.updatedAt||"");
