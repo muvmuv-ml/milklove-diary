@@ -134,7 +134,16 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-w
 /* merch */
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .merch{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.merch-photo{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .merch img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,8,16,.92);display:flex;align-items:center;justify-content:center;padding:18px}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;max-width:min(100%,720px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox img{max-width:100%;max-height:calc(100dvh - 120px);object-fit:contain;border-radius:14px;display:block}
+.lightbox figcaption{color:#fff;text-align:center;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.lightbox figcaption b{display:block;font-size:16px}
+.lightbox figcaption span{display:block;color:#ffd7ea}
+.lightbox-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .merch .info{padding:9px 11px}
 .merch b{font-size:13.5px;display:block;line-height:1.4}
 .merch p{font-size:12px;color:var(--muted);margin:3px 0;line-height:1.5}
@@ -203,6 +212,10 @@ footer .heart{color:var(--pink-d)}
 </div>
 <nav class="bottomnav" id="bottomNav"></nav>
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="merchLightbox" hidden role="dialog" aria-modal="true" aria-label="周边大图">
+  <button class="lightbox-close" id="merchLightboxClose" type="button" aria-label="关闭大图">×</button>
+  <figure><img id="merchLightboxImg" alt=""><figcaption id="merchLightboxCaption"></figcaption></figure>
+</div>
 <script>
 "use strict";
 /* ================= i18n ================= */
@@ -228,7 +241,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  merchTitle:"🎁 周边分享",merchDesc:"晒晒你的 MilkLove 周边吧！这里只分享、不买卖，请勿发布交易信息。",
  merchUp:"上传照片",merchFan:"你的名字",merchFanPh:"例如：小奶糖（会显示在周边墙上）",merchBy:"来自",merchName:"周边名称",merchNamePh:"例如：23.5 官方立牌",merchNote:"想说的话（选填）",
  merchAdd:"分享到周边墙",merchLocal:"照片只保存在你自己的设备上。",merchEmpty:"还没有分享，快来晒出第一件周边！",
- merchNeed:"请先选择照片，并填写你的名字和周边名称",merchDel:"删除",merchFull:"本机存储空间不足，照片太大了，换一张小一点的试试。",
+ merchNeed:"请先选择照片，并填写你的名字和周边名称",merchDel:"删除",merchView:"查看大图",merchClose:"关闭大图",merchFull:"本机存储空间不足，照片太大了，换一张小一点的试试。",
  magTitle:"📖 杂志墙",allYear:"全部年份",
  meTitle:"♡ 我的",likeDays:"喜欢 MilkLove",likeSince:"从哪天开始喜欢的？",likeSet:"设置日期",
  likeNone:"设置你开始喜欢 MilkLove 的日期，记录专属纪念日。",likeDay:"第 {n} 天",
@@ -261,7 +274,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  merchTitle:"🎁 Merch Sharing",merchDesc:"Show off your MilkLove merch! Sharing only — no buying or selling here.",
  merchUp:"Upload photo",merchFan:"Your name",merchFanPh:"e.g. Little Milk Candy (shown on the wall)",merchBy:"by",merchName:"Merch name",merchNamePh:"e.g. 23.5 official standee",merchNote:"Caption (optional)",
  merchAdd:"Share to merch wall",merchLocal:"Photos stay on your own device.",merchEmpty:"Nothing shared yet — be the first!",
- merchNeed:"Please choose a photo and enter your name and the merch name",merchDel:"Delete",merchFull:"Device storage is full — try a smaller photo.",
+ merchNeed:"Please choose a photo and enter your name and the merch name",merchDel:"Delete",merchView:"View larger image",merchClose:"Close larger image",merchFull:"Device storage is full — try a smaller photo.",
  magTitle:"📖 Magazine Wall",allYear:"All years",
  meTitle:"♡ Me",likeDays:"Loving MilkLove",likeSince:"Since when?",likeSet:"Set date",
  likeNone:"Set the date you started loving MilkLove.",likeDay:"Day {n}",
@@ -294,7 +307,7 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  merchTitle:"🎁 แชร์ของสะสม",merchDesc:"อวดของสะสม MilkLove ของคุณ! แชร์เท่านั้น ไม่มีการซื้อขายที่นี่",
  merchUp:"อัปโหลดรูป",merchFan:"ชื่อของคุณ",merchFanPh:"เช่น น้องนมหวาน (จะแสดงบนผนัง)",merchBy:"จาก",merchName:"ชื่อของสะสม",merchNamePh:"เช่น สแตนดี้ทางการ 23.5",merchNote:"คำบรรยาย (ไม่บังคับ)",
  merchAdd:"แชร์ขึ้นผนังของสะสม",merchLocal:"รูปภาพเก็บไว้ในอุปกรณ์ของคุณเท่านั้น",merchEmpty:"ยังไม่มีใครแชร์ เป็นคนแรกเลย!",
- merchNeed:"โปรดเลือกรูปและใส่ชื่อของคุณและชื่อของสะสม",merchDel:"ลบ",merchFull:"พื้นที่จัดเก็บเต็ม ลองรูปที่เล็กกว่านี้",
+ merchNeed:"โปรดเลือกรูปและใส่ชื่อของคุณและชื่อของสะสม",merchDel:"ลบ",merchView:"ดูรูปใหญ่",merchClose:"ปิดรูปใหญ่",merchFull:"พื้นที่จัดเก็บเต็ม ลองรูปที่เล็กกว่านี้",
  magTitle:"📖 ผนังนิตยสาร",allYear:"ทุกปี",
  meTitle:"♡ ของฉัน",likeDays:"รัก MilkLove",likeSince:"เริ่มรักตั้งแต่เมื่อไหร่?",likeSet:"ตั้งวันที่",
  likeNone:"ตั้งวันที่คุณเริ่มรัก MilkLove",likeDay:"วันที่ {n}",
@@ -579,8 +592,24 @@ function tripSummaryText(){
   return t().travelSummary.replace("{from}",from).replace("{place}",pick(it,"place")||pick(it,"title"))
     .replace("{n}",n===null?"?":Math.max(n,0));
 }
+let merchItems=[];
+function openMerchLightbox(i){
+  const m=merchItems[i];if(!m)return;
+  const box=$("#merchLightbox"),img=$("#merchLightboxImg"),cap=$("#merchLightboxCaption"),L=t();
+  img.src=m.img;img.alt=m.name||"";
+  cap.innerHTML=`<b>${esc(m.name||"")}</b>${m.fan?`<span>🩷 ${esc(L.merchBy)} ${esc(m.fan)}</span>`:""}${m.note?`<span>${esc(m.note)}</span>`:""}${m.date?`<span>${esc(m.date)}</span>`:""}`;
+  box.setAttribute("aria-label",L.merchView);
+  $("#merchLightboxClose").setAttribute("aria-label",L.merchClose);
+  box.hidden=false;document.body.style.overflow="hidden";
+  $("#merchLightboxClose").focus();
+}
+function closeMerchLightbox(){
+  const box=$("#merchLightbox");if(box.hidden)return;
+  box.hidden=true;$("#merchLightboxImg").removeAttribute("src");
+  document.body.style.overflow="";
+}
 function merchHTML(){
-  const L=t(),items=sbOn()?(sharedMerch||[]):store.get("merch",[]);if(sbOn()&&sharedMerch===null)loadSharedMerch();
+  const L=t(),items=sbOn()?(sharedMerch||[]):store.get("merch",[]);merchItems=items;if(sbOn()&&sharedMerch===null)loadSharedMerch();
   return `
   <section class="sec" style="margin-top:2px"><h2><span class="bar"></span>${esc(L.merchTitle)}</h2>
     <div class="card pink">
@@ -598,7 +627,7 @@ function merchHTML(){
       <p style="color:var(--muted);font-size:12.5px">${sbOn()?"🩷 分享后所有粉丝都能看到，只分享、不买卖。":esc(L.merchLocal)}</p>
     </div>
     ${items.length?`<div class="grid2">${items.map((m,i)=>`
-      <div class="merch"><img src="${m.img}" alt="${esc(m.name)}">
+      <div class="merch"><button class="merch-photo" type="button" data-merch-view="${i}" aria-label="${esc(L.merchView)}：${esc(m.name)}"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"></button>
         <div class="info"><b>${esc(m.name)}</b>${m.fan?`<div class="fan">🩷 ${esc(L.merchBy)} ${esc(m.fan)}</div>`:""}${m.note?`<p>${esc(m.note)}</p>`:""}
         <div class="meta">${esc(m.date||"")}</div>
         ${(!m.shared||store.get("merchTokens",{})[m.id])?`<button class="del" data-merch-del="${i}" data-merch-id="${m.id||""}">🗑 ${esc(L.merchDel)}</button>`:""}</div>
@@ -890,6 +919,9 @@ function bindPage(){
 }
 /* global clicks: nav, fav, join, merch delete */
 document.addEventListener("click",e=>{
+  const view=e.target.closest("[data-merch-view]");
+  if(view){openMerchLightbox(+view.dataset.merchView);return}
+  if(e.target.closest("#merchLightboxClose")||e.target.id==="merchLightbox"){closeMerchLightbox();return}
   const nav=e.target.closest("#bottomNav button[data-page]");
   if(nav){page=nav.dataset.page;render();window.scrollTo({top:0});return}
   const fav=e.target.closest("[data-fav]");
@@ -907,6 +939,7 @@ document.addEventListener("click",e=>{
     const items=store.get("merch",[]);items.splice(+del.dataset.merchDel,1);
     store.set("merch",items);render()}
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMerchLightbox()});
 $("#langs").addEventListener("click",e=>{
   const b=e.target.closest("button[data-l]");if(!b)return;
   lang=b.dataset.l;store.set("lang",lang);render();
