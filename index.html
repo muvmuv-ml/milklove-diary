@@ -83,8 +83,11 @@ img,svg,video{max-width:100%}
 .badge.orange{background:#fff0dd;color:#d97c16}
 .badge.gray{background:#eef3f1;color:var(--muted)}
 .src{font-size:13px;word-break:break-all}
-.feed-img{display:block;margin:10px 0 4px;border-radius:14px;overflow:hidden}
-.feed-img img{width:100%;max-height:420px;object-fit:cover;display:block}
+.feed-img{display:block;margin:10px 0 4px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;min-height:120px;background:linear-gradient(120deg,#ffb3d1,#8fe6bd)}
+.feed-img img{width:100%;max-height:420px;object-fit:cover;display:block;pointer-events:none}
+.feed-ph{display:flex;align-items:center;justify-content:center;min-height:120px;padding:22px;text-align:center;color:#fff;font-weight:800;font-size:17px;text-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+.feed-go{position:absolute;right:10px;bottom:10px;background:rgba(36,59,51,.72);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;pointer-events:none}
+.card[data-open]{cursor:pointer}
 .card b.t a{color:inherit;text-decoration:none}
 .star{border:0;background:transparent;font-size:20px;line-height:1;color:#d8c9d2;padding:2px 4px;float:right}
 .star.on{color:#ffb400}
@@ -579,10 +582,11 @@ function cardHTML(kind,it,opts={}){
   if(opts.countdown&&du!==null)
     when=`<span class="badge ${du<0?"gray":"pink"}">${du>0?t().inDays.replace("{n}",du):du===0?t().today:t().passed}</span>`;
   const joinBtn=opts.join?`<div class="join"><button class="btn small ${isJoined(kind,it)?"":"ghost"}" data-join="${esc(kind)}" data-key="${esc(itemKey(kind,it))}">${isJoined(kind,it)?(opts.future?t().joined:t().joinedPast):(opts.future?t().joinGo:t().joinPast)}</button></div>`:"";
-  return `<article class="card ${it.who&&it.who.includes("Love")&&!it.who.includes("Milk")?"pink":""}">
+  const feedMedia=kind==="feed"&&it.url?`<a class="feed-img" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${it.img?`<img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'">`:`<span class="feed-ph">🩷 MilkLove 💚</span>`}<span class="feed-go">查看原帖 ↗</span></a>`:"";
+  return `<article class="card ${it.who&&it.who.includes("Love")&&!it.who.includes("Milk")?"pink":""}"${kind==="feed"&&it.url?` data-open="${esc(it.url)}"`:""}>
     ${starBtn(kind,it)}
     <b class="t">${kind==="feed"&&it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
-    ${kind==="feed"&&it.img?`<a class="feed-img" href="${esc(it.url||it.img)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.remove()"></a>`:""}
+    ${feedMedia}
     <div class="meta"><span>${esc(it.date||"")}</span>${whoBadge(it.who)}${it.badge?`<span class="badge pink">${esc(it.badge)}</span>`:""}${when}</div>
     ${pick(it,"place")?`<p>📍 ${esc(pick(it,"place"))}</p>`:""}
     ${pick(it,"summary")?`<p>${esc(pick(it,"summary"))}</p>`:""}
@@ -1068,6 +1072,8 @@ function bindPage(){
 }
 /* global clicks: nav, fav, join, merch delete */
 document.addEventListener("click",e=>{
+  const openCard=e.target.closest("[data-open]");
+  if(openCard&&!e.target.closest("a,button")){window.open(openCard.dataset.open,"_blank","noopener");return}
   const view=e.target.closest("[data-merch-view]");
   if(view){openMerchLightbox(+view.dataset.merchView);return}
   if(e.target.closest("#merchLightboxClose")||e.target.id==="merchLightbox"){closeMerchLightbox();return}
