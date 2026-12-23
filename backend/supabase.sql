@@ -11,6 +11,9 @@ create table if not exists public.merch_posts(
   constraint no_selling check ((name||' '||note) !~* '(出售|售价|价格|多少钱|私聊|加微信|支付宝|转账|代购|拼单|sell|selling|for sale|price|buy now|dm me|ขาย|ราคา|สั่งซื้อ)')
 );
 alter table public.merch_posts enable row level security;
+-- Data API 表权限（建项目时未勾自动授权则必须手动给，否则 42501 permission denied）
+grant select, insert on public.merch_posts to anon;
+grant select, insert on public.merch_posts to authenticated;
 drop policy if exists "anyone can read merch" on public.merch_posts;
 create policy "anyone can read merch" on public.merch_posts for select to anon using (true);
 drop policy if exists "anyone can share merch" on public.merch_posts;

@@ -314,7 +314,7 @@ let lang=store.get("lang","zh"); if(!T[lang])lang="zh";
 let D=null, page="home";
 let feedWho="all", schedSeg="future", schedQ="", magWho="all", magYear="all", workWho="all";
 let merchDraft=null;
-const SUPABASE={url:"",anonKey:"",bucket:"merch"}; /* Kim 连 Supabase 后填 url+anonKey 即开启共享 */
+const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publishable_ET7iOvcbMGLVYdC0XoGu8Q_S0ARFLFP",bucket:"merch"}; /* 周边共享墙已开启：粉丝上传所有人可见 */
 let sharedMerch=null,sharedLoading=false;
 const SELL_RE=/(出售|售价|价格|多少钱|私聊|加微信|支付宝|转账|代购|拼单|sell|selling|for sale|price|buy now|dm me|ขาย|ราคา|สั่งซื้อ)/i;
 function sbOn(){return !!(SUPABASE.url&&SUPABASE.anonKey)}
@@ -389,7 +389,7 @@ const THAI=[["Milk","av-milk","@milkfamily__","https://x.com/milkfamily__","http
             ["Love","av-love","@LoveOfficialTH","https://x.com/LoveOfficialTH","https://unavatar.io/twitter/LoveOfficialTH"]];
 const TICKET_URL="https://event.thaiticketmajor.com/concert/ullavee-love-beyond-time-concert.html";
 const SALE_AT=new Date("2026-12-26T11:00:00+08:00").getTime();
-const SUPER_TOPIC="https://m.weibo.cn/search?containerid=100103type%3D38%26q%3Dmilklove";
+const SUPER_TOPIC="https://m.weibo.cn/p/index?extparam=milklove&containerid=1008086a3f910bdc5fcd535fb9aeffdffc75ff&luicode=10000011"; /* 直达 milklove 超话主页签到（图2），containerid=100808+md5(超话名) */
 /* ================= shared bits ================= */
 function whoBadge(who){
   if(!who)return"";
