@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-24 20:51 北京时间",
+  "updatedAt": "2026-12-24 20:56 北京时间",
   "feed": [
+    {
+      "date": "2026-12-24",
+      "title": "GMMTV 公布 Ullavee 演唱会特别嘉宾：MUVMUV 饰 HONGKHAM 登台",
+      "titleEn": "GMMTV announces Ullavee concert special guests: MUVMUV as HONGKHAM on stage",
+      "titleTh": "GMMTV ประกาศแขกรับเชิญพิเศษคอนเสิร์ต Ullavee: MUVMUV เป็น HONGKHAM ขึ้นเวที",
+      "summary": "GMMTV 于 2026-12-24 晚公布 ULLAVEE LOVE BEYOND TIME CONCERT 特别嘉宾海报「SPECIAL GUESTS · SEE YOU ON STAGE!」：MUVMUV 饰 HONGKHAM、PERMPOON 饰 FAH HAAM、METAA 饰 MUEANG FAH、NILKNHAKE 饰 SAEN THEP、TOMAFOX 饰 PHA WIANG、FONG NUAN、DOMIIA 饰 KONG TAI、POLCASAN 饰 INDRARAJA、LOOK KHUNNOO 饰 JOM HARN。演唱会 2027 年 2 月 27–28 日 18:00（曼谷时间，北京时间 19:00）在曼谷 BITEC Bangna Hall 98–99 举行，TTM LIVE 全球直播；2026 年 12 月 26 日曼谷时间 10:00（北京时间 11:00）ThaiTicketMajor 线上开票，12 月 27 日起全渠道。原图已放站内，可保存。",
+      "summaryEn": "On the evening of Dec 24, 2026, GMMTV unveiled the ULLAVEE LOVE BEYOND TIME CONCERT special-guests poster 'SPECIAL GUESTS · SEE YOU ON STAGE!': MUVMUV as HONGKHAM, PERMPOON as FAH HAAM, METAA as MUEANG FAH, NILKNHAKE as SAEN THEP, TOMAFOX as PHA WIANG, FONG NUAN, DOMIIA as KONG TAI, POLCASAN as INDRARAJA and LOOK KHUNNOO as JOM HARN. The concert runs Feb 27–28, 2027 at 18:00 Bangkok time (19:00 Beijing) at BITEC Bangna Hall 98–99, with worldwide TTM LIVE streaming; online tickets via ThaiTicketMajor from Dec 26, 2026 at 10:00 Bangkok time (11:00 Beijing), all channels from Dec 27. Original poster in-site.",
+      "summaryTh": "ค่ำวันที่ 24 ธ.ค. 2026 GMMTV เปิดโปสเตอร์แขกรับเชิญพิเศษ ULLAVEE LOVE BEYOND TIME CONCERT 'SPECIAL GUESTS · SEE YOU ON STAGE!' MUVMUV เป็น HONGKHAM, PERMPOON เป็น FAH HAAM, METAA เป็น MUEANG FAH, NILKNHAKE เป็น SAEN THEP, TOMAFOX เป็น PHA WIANG, FONG NUAN, DOMIIA เป็น KONG TAI, POLCASAN เป็น INDRARAJA, LOOK KHUNNOO เป็น JOM HARN คอนเสิร์ต 27–28 ก.พ. 2027 เวลา 18:00 น. ที่ BITEC Bangna Hall 98–99 ถ่ายทอดสดทั่วโลกทาง TTM LIVE เปิดขายบัตรออนไลน์ ThaiTicketMajor 26 ธ.ค. 2026 เวลา 10:00 น. ทุกช่องทาง 27 ธ.ค. เป็นต้นไป",
+      "url": "https://www.instagram.com/p/DhVNN1WGBmp/",
+      "source": "IG @gmmtv 官方",
+      "who": "Muv",
+      "original": "SPECIAL GUESTS SEE YOU ON STAGE! MUVMUV AS HONGKHAM / PERMPOON AS FAH HAAM / METAA AS MUEANG FAH / NILKNHAKE AS SAEN THEP / TOMAFOX AS PHA WIANG / FONG NUAN / DOMIIA AS KONG TAI / POLCASAN AS INDRARAJA / LOOK KHUNNOO AS JOM HARN. ULLAVEE LOVE BEYOND TIME CONCERT 27-28 FEBRUARY 2027, SHOWTIME 6 PM, BITEC BANGNA HALL 98-99, WORLDWIDE LIVE STREAMING VIA TTM LIVE.",
+      "ts": 1798116840,
+      "mediaExpected": 1,
+      "media": [
+        {
+          "type": "image",
+          "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-ullavee-guests-20261224/1.jpg",
+          "thumb": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-ullavee-guests-20261224/1-thumb.jpg"
+        }
+      ],
+      "images": [
+        "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-ullavee-guests-20261224/1.jpg"
+      ],
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-ullavee-guests-20261224/1-thumb.jpg"
+    },
     {
       "date": "2026-12-24",
       "title": "Love 快拍：转发 ELLE BEST OF BEAUTY",
@@ -4291,11 +4317,11 @@
   "events": [
     {
       "date": "2026-12-26",
-      "title": "ULLAVEE LOVE BEYOND TIME CONCERT 线上开票（曼谷 10:00 / 北京 11:00）· Milk 参演，Love 不在阵容",
+      "title": "ULLAVEE LOVE BEYOND TIME CONCERT 线上开票（曼谷 10:00 / 北京 11:00）· Milk 参演，Muv 特别嘉宾饰 HONGKHAM，Love 不在阵容",
       "place": "线上",
       "url": "https://event.thaiticketmajor.com/concert/ullavee-love-beyond-time-concert.html",
       "source": "ThaiTicketMajor 官方",
-      "who": "Milk"
+      "who": "Milk+Muv"
     },
     {
       "date": "2027-01-09",
@@ -4331,11 +4357,11 @@
     },
     {
       "date": "2027-02-27",
-      "title": "Ullavee Love Beyond Time演唱会（2月27–28日两场）Milk参演",
+      "title": "Ullavee Love Beyond Time演唱会（2月27–28日两场）Milk参演，Muv特别嘉宾饰HONGKHAM登台",
       "place": "曼谷 BITEC Bangna 98–99号馆",
       "url": "https://event.thaiticketmajor.com/concert/ullavee-love-beyond-time-concert.html",
-      "source": "ThaiTicketMajor 官方表演者名单",
-      "who": "Milk"
+      "source": "ThaiTicketMajor 官方表演者名单 / GMMTV 2026-12-24 特别嘉宾海报",
+      "who": "Milk+Muv"
     }
   ],
   "archive": [
