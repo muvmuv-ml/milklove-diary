@@ -430,7 +430,12 @@ def download_media(url, media):
             want = "video/" if is_vid else "image/"
             if len(data) > cap:
                 raise ValueError(f"too large: {len(data)}B")
-            if not (ctype.startswith(want) or ctype == "application/octet-stream") or len(data) < 1000:
+            # Supabase merch bucket rejects video/mp4, so manually
+            # synced story videos are stored there under an image mime;
+            # accept by mp4 magic (ftyp box) so Actions can localize.
+            is_mp4 = len(data) > 8 and data[4:8] == b"ftyp"
+            if not (ctype.startswith(want) or ctype == "application/octet-stream"
+                    or (is_vid and is_mp4)) or len(data) < 1000:
                 raise ValueError(f"not {'a video' if is_vid else 'an image'}: {ctype} {len(data)}B")
             os.makedirs(folder, exist_ok=True)
             with open(dest, "wb") as f:
@@ -824,6 +829,16 @@ def backfill_media(data, token):
     tried = state.setdefault("mediaBackfillTried", {})
     now = int(time.time())
     filled = 0
+    # Localize manually synced story videos hosted on Supabase
+    # (bucket mime workaround) into feed-media/ as proper mp4.
+    for it in data.get("feed", []):
+        media = it.get("media") or []
+        if any(isinstance(m, dict) and m.get("type") == "video"
+               and "supabase.co" in (m.get("src") or "")
+               and (m.get("src") or "").endswith(".mp4") for m in media):
+            if _apply_media(it, media):
+                filled += 1
+                print("localized supabase video:", it.get("url"))
     x_done = 0
     for it in data.get("feed", []):
         url = it.get("url") or ""
