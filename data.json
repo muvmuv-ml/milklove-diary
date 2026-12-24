@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-24 12:29 北京时间",
+  "updatedAt": "2026-12-24 12:37 北京时间",
   "feed": [
+    {
+      "date": "2026-12-24",
+      "title": "Milk 快拍：Happy birthday na🫶🏻",
+      "titleEn": "Milk story: Happy birthday na🫶🏻",
+      "titleTh": "สตอรี่ Milk: Happy birthday na🫶🏻",
+      "summary": "Milk 于 2026-12-24 12:30（北京时间）发布快拍，画面是泰式婚礼仪式：一对新人坐在白色花艺布置前，背景有黑色字母标志，左侧一位穿奶黄色长裙的女子正在为新人行洒水礼。快拍文字「Happy birthday na🫶🏻」，中文翻译：生日快乐呀🫶🏻。",
+      "summaryEn": "Milk posted a story at 12:30 on Dec 24, 2026 (Beijing time). The photo shows a Thai wedding ceremony: a couple seated before white floral decor with a black monogram backdrop, while a woman in a pale yellow dress pours water over their hands. Story text: \"Happy birthday na🫶🏻\" (Happy birthday).",
+      "summaryTh": "24 ธ.ค. 2026 เวลา 12:30 (เวลาปักกิ่ง) Milk โพสต์สตอรี่ ภาพพิธีแต่งงานแบบไทย คู่บ่าวสาวนั่งหน้าฉากดอกไม้สีขาว มีโลโก้ตัวอักษรสีดำด้านหลัง หญิงสาวชุดยาวสีเหลืองอ่อนกำลังรดน้ำสังข์ให้ ข้อความในสตอรี่ \"Happy birthday na🫶🏻\"",
+      "url": "https://www.instagram.com/stories/panly.v/4058967430042130601",
+      "source": "IG 快拍 @panly.v",
+      "who": "Milk",
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261224/1-thumb.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261224/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261224/1.jpg"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261224/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261224/1.jpg"
+        }
+      ],
+      "original": "Happy birthday na🫶🏻",
+      "ts": 1798086644
+    },
     {
       "date": "2026-12-24",
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-tt-20261224/1-thumb.jpg",
