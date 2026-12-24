@@ -549,6 +549,16 @@ const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publi
 let sharedMerch=null,sharedLoading=false;
 const SELL_RE=/(出售|售价|价格|多少钱|私聊|加微信|支付宝|转账|代购|拼单|sell|selling|for sale|price|buy now|dm me|ขาย|ราคา|สั่งซื้อ)/i;
 function sbOn(){return !!(SUPABASE.url&&SUPABASE.anonKey)}
+/* 访问统计：本地随机ID哈希后上报一次，不记IP/姓名，粉丝端不显示 */
+async function recordVisit(){try{
+ if(!sbOn()||!crypto||!crypto.subtle)return;
+ let id=store.get("visitId","");
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():(Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));store.set("visitId",id)}
+ const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("milklove-diary:"+id));
+ const hash=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ fetch(SUPABASE.url+"/rest/v1/rpc/record_visit",{method:"POST",keepalive:true,headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey,"Content-Type":"application/json"},body:JSON.stringify({p_hash:hash})}).catch(()=>{});
+}catch(e){}}
+recordVisit();
 function parseFan(m){let fan=(m.fan_name||"").trim(),note=m.note||"";
  const mm=/^【粉丝：([^】]{1,30})】\s*/.exec(note);if(mm){if(!fan)fan=mm[1].trim();note=note.slice(mm[0].length)}
  return{fan,note}}
