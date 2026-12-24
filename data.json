@@ -6178,5 +6178,29 @@
         "missing": 1
       }
     ]
-  }
+  },
+  "lives": [
+    {
+      "id": "gmmtv-live-house-20261224",
+      "title": "GMMTV Live House 圣诞直播 · Muv 出场",
+      "titleEn": "GMMTV Live House Christmas Live · Muv appears",
+      "titleTh": "GMMTV Live House ไลฟ์คริสต์มาส · Muv ปรากฏตัว",
+      "desc": "今晚 2026-12-24 22:30（北京时间）/ 21:30（曼谷时间）直播，Muv 在下排。YouTube 与 TikTok 都是 GMMTV，点下面直接跳转。",
+      "descEn": "Tonight 2026-12-24 22:30 (Beijing) / 21:30 (Bangkok). Muv is in the bottom row. Watch on GMMTV YouTube or TikTok — tap below.",
+      "descTh": "คืนนี้ 2026-12-24 เวลา 21:30 (กรุงเทพฯ) / 22:30 (ปักกิ่ง) Muv อยู่แถวล่าง ดูได้ที่ YouTube และ TikTok ของ GMMTV แตะด้านล่างเลย",
+      "start": "2026-12-24T22:30:00+08:00",
+      "who": "Muv",
+      "url": "https://www.instagram.com/p/DhVArfpmMjM/",
+      "watch": [
+        {
+          "name": "YouTube GMMTV",
+          "url": "https://www.youtube.com/@gmmtv"
+        },
+        {
+          "name": "TikTok GMMTV",
+          "url": "https://www.tiktok.com/@gmmtv"
+        }
+      ]
+    }
+  ]
 }

@@ -27,3 +27,8 @@
 - 稳定长期：自有域名 + ICP 备案 + 腾讯云 COS/EdgeOne 或阿里云 OSS/CDN。国内最稳，但要买域名、实名、备案（数个工作日至数周）和少量流量费。
 - 不推荐：Gitee Pages 已下线；Vercel 国内可用性风险大；Cloudflare Pages/Netlify 无大陆官方节点，只能作海外备用，不能承诺国内免翻墙稳定打开。
 - 周边共享墙仍走 Supabase（首尔区），国内粉丝上传/看图速度也需在 EdgeOne 镜像上线后实测；若不稳，再迁国内对象存储/云开发。
+
+## 直播提醒板块（2026-12-24 Kim 要求）
+- 首页有「📺 直播提醒」板块：数据在 data.json 的 `lives` 数组，每条含 title/titleEn/titleTh、desc/descEn/descTh、start（ISO 带时区）、可选 end、who、url（官方原帖）、watch:[{name,url}]（在哪直播、点开直接跳转，如 YouTube/TikTok GMMTV）。
+- 自动显隐：开播前 24 小时内出现并倒计时，开播后显示「正在直播」，end（未填则开播后 3 小时）到点自动消失；没有直播时板块不显示。
+- 以后 Milk/Love/Muv 有直播，往 lives 里加一条即可，板块自动出现，不用改页面。

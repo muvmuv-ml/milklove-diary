@@ -78,6 +78,15 @@ img,svg,video{max-width:100%}
 .xmas p{margin:4px 0 0;font-size:13.5px;color:#4a6b5a;line-height:1.5}
 .xmas .off{position:absolute;right:8px;top:8px;border:0;background:rgba(255,255,255,.7);border-radius:999px;width:26px;height:26px;font-size:14px;color:#999;cursor:pointer}
 .xmas .snow{position:absolute;inset:0;pointer-events:none;color:#fff;font-size:12px;text-shadow:0 0 4px #bfe9d2}
+/* live reminder */
+.live-card{margin:12px 0 0;border-radius:24px;padding:16px;position:relative;overflow:hidden;background:linear-gradient(120deg,#fff0f6,#eafff3);border:2px solid var(--pink);box-shadow:var(--shadow);text-align:center}
+.live-card h3{margin:0;font-size:19px;color:var(--pink-d)}
+.live-card p{margin:6px 0 0;font-size:14px;color:#4a6b5a;line-height:1.55}
+.live-badge{display:inline-block;background:#ff2d55;color:#fff;font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:8px;animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.55}}
+.live-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.live-links a{flex:1;min-width:130px;max-width:220px}
+.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
 /* ---------- cards & sections ---------- */
 .sec{margin-top:20px}
 .sec>h2{font-size:17px;margin:0 2px 10px;display:flex;align-items:center;gap:7px}
@@ -766,6 +775,44 @@ function matchWho(it,who){
   return w===who;
 }
 /* ================= pages ================= */
+function nextLive(){
+  const now=Date.now();
+  const lives=(D.lives||[]).map(it=>({...it,_start:new Date(it.start).getTime(),_end:it.end?new Date(it.end).getTime():(new Date(it.start).getTime()+3*3600*1000)}))
+    .filter(it=>!isNaN(it._start)&&it._end>now&&it._start-now<=24*3600*1000).sort((a,b)=>a._start-b._start);
+  return lives[0]||null;
+}
+function liveHTML(){
+  const it=nextLive(); if(!it)return"";
+  const title=lang==="en"?(it.titleEn||it.title):lang==="th"?(it.titleTh||it.title):it.title;
+  const desc=lang==="en"?(it.descEn||it.desc||""):lang==="th"?(it.descTh||it.desc||""):(it.desc||"");
+  const head=lang==="en"?"📺 Live Reminder":lang==="th"?"📺 เตือนไลฟ์":"📺 直播提醒";
+  const watch=lang==="en"?"Watch on ":lang==="th"?"ดูที่ ":"去看直播 · ";
+  const links=(it.watch||[]).map(w=>`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(watch+w.name)} ↗</a>`).join("");
+  const src=it.url?`<p style="font-size:12.5px"><a href="${esc(it.url)}" target="_blank" rel="noopener">${lang==="en"?"Official post":lang==="th"?"โพสต์ทางการ":"官方原帖"} ↗</a></p>`:"";
+  return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
+    <span class="live-badge" id="liveBadge">🔴 LIVE</span>
+    <h3>${esc(head)} · ${esc(title)}</h3>
+    <p>${esc(desc)}</p>
+    <div class="live-count" id="liveCount">--:--:--</div>
+    <div class="live-links">${links}</div>${src}
+  </section>`;
+}
+function tickLive(){
+  const card=document.getElementById("liveCard"); if(!card)return;
+  const start=+card.dataset.start, now=Date.now(), diff=start-now;
+  if(card.dataset.end&&now>=+card.dataset.end){card.remove();return;}
+  const el=document.getElementById("liveCount"), badge=document.getElementById("liveBadge");
+  if(!el)return;
+  if(diff<=0){
+    el.textContent=lang==="en"?"🔴 Live now! Tap a platform above to watch":lang==="th"?"🔴 กำลังไลฟ์! แตะแพลตฟอร์มด้านบนเพื่อดู":"🔴 正在直播！点上面平台直接看";
+    if(badge)badge.textContent="🔴 LIVE NOW";
+    return;
+  }
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
+  const pre=lang==="en"?"Starts in ":lang==="th"?"เริ่มในอีก ":"距开播 ";
+  el.textContent=pre+(d>0?d+(lang==="en"?"d ":lang==="th"?" วัน ":"天 "):"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+  if(badge)badge.textContent=lang==="en"?"🔴 Upcoming Live":lang==="th"?"🔴 ไลฟ์ที่จะถึง":"🔴 即将直播";
+}
 function homeHTML(){
   const L=t();
   const feed=(D.feed||[]).filter(it=>matchWho(it,feedWho)&&matchSrc(it,feedSrc));
@@ -797,6 +844,7 @@ function homeHTML(){
     <button class="off" aria-label="close" onclick="store.set('xmasOff2026',true);document.getElementById('xmasCard').remove()">✕</button>
   </div>`}
 
+  ${liveHTML()}
   <section class="sec"><h2><span class="bar"></span>${esc(L.cdTitle)}</h2>
     <div class="card pink" style="text-align:center">
       <b class="t">${esc(L.cdDesc)}</b>
@@ -866,6 +914,7 @@ function homeHTML(){
   </section>`;
 }
 function tickCountdown(){
+  tickLive();
   const box=$("#countdown");if(!box)return;
   let diff=SALE_AT-Date.now();
   const st=$("#cdState");
