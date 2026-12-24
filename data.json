@@ -585,7 +585,7 @@
     {
       "date": "2026-12-23",
       "title": "Love 快拍（视频）",
-      "summary": "Love 于 2026-12-23 21:43（北京时间）发布视频快拍。 ⚠️原视频正在补抓，先点「看原视频」看原快拍。",
+      "summary": "Love 于 2026-12-23 21:43（北京时间）发布视频快拍。 ⚠️原视频正在补抓，先点「看原视频」看原快拍。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
       "url": "https://www.instagram.com/stories/loverrukk/4058521062063277158",
       "source": "IG 快拍 @loverrukk",
       "who": "Love",
@@ -1038,7 +1038,7 @@
     {
       "date": "2026-12-23",
       "title": "Love 转发 thanitaelle 视频快拍",
-      "summary": "Love 于 2026-12-23 12:35（北京时间）转发 thanitaelle 视频快拍，暗色剧场红幕布前一排白衣儿童谢幕。 ⚠️原视频正在补抓，先点「看原视频」看原快拍。",
+      "summary": "Love 于 2026-12-23 12:35（北京时间）转发 thanitaelle 视频快拍，暗色剧场红幕布前一排白衣儿童谢幕。 ⚠️原视频正在补抓，先点「看原视频」看原快拍。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
       "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
       "source": "IG 快拍 @loverrukk",
       "who": "Love",
@@ -1199,9 +1199,7 @@
       "mediaType": "video",
       "poster": "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/958756513_4618549615061152_3526405613698874514_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qF7KzAUP_J8Q7kNvwHu7kJs&_nc_oc=AdruMtcRnpY7Dwn84N6lum-d8ihlbzXPIODlEQ0RkyKLOsDUUwHXlbh9KXKdNdd9sR6iuIi2PdP09UtvXOGv7Skq&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=L6t2HqMMvJQVdck5djV2zA&_nc_ss=7930f&_nc_ct=FQQlAhUKLDwVChUKAAAA&oh=00_AQUvf3blQiOda8Rau3tK3ovT2pf0nyp3Z6V4yc3hEcDFoA&oe=6B326D1E",
       "img": "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/958756513_4618549615061152_3526405613698874514_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qF7KzAUP_J8Q7kNvwHu7kJs&_nc_oc=AdruMtcRnpY7Dwn84N6lum-d8ihlbzXPIODlEQ0RkyKLOsDUUwHXlbh9KXKdNdd9sR6iuIi2PdP09UtvXOGv7Skq&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=L6t2HqMMvJQVdck5djV2zA&_nc_ss=7930f&_nc_ct=FQQlAhUKLDwVChUKAAAA&oh=00_AQUvf3blQiOda8Rau3tK3ovT2pf0nyp3Z6V4yc3hEcDFoA&oe=6B326D1E",
-      "mediaIncomplete": true,
-      "mediaExpected": 1,
-      "mediaMissing": 1
+      "mediaExpected": 1
     },
     {
       "date": "2026-12-14",
@@ -3138,7 +3136,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-24 13:35:53 北京时间",
+    "lastCheck": "2026-12-24 13:41:05 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -3166,6 +3164,18 @@
       "https://x.com/muvmuv_gmmtv/status/2135601416383386086": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981": 1798084916
-    }
+    },
+    "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/loverrukk/4058521062063277158",
+        "expected": 1,
+        "missing": 1
+      },
+      {
+        "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
+        "expected": 1,
+        "missing": 1
+      }
+    ]
   }
 }
