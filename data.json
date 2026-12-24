@@ -113,7 +113,8 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/4.jpg"
         }
       ],
-      "ts": 1798044660
+      "ts": 1798044660,
+      "mediaExpected": 4
     },
     {
       "date": "2026-12-23",
@@ -3085,12 +3086,14 @@
   ],
   "autoState": {
     "ig_posts": 1798089960,
-    "lastCheck": "2026-12-24 13:26:40 北京时间",
+    "lastCheck": "2026-12-24 13:26:42 北京时间",
     "lastSource": "IG mentions",
     "ig_stories": 1798089987,
     "ig_mentions": 1798090000,
     "tiktok": 1798088248,
-    "lastFailures": [],
+    "lastFailures": [
+      "TikTok"
+    ],
     "x": 1798089993,
     "mediaBackfillTried": {
       "https://x.com/gmmtv/status/2135751383307710522": 1798083714,
@@ -3108,13 +3111,6 @@
       "https://x.com/muvmuv_gmmtv/status/2135601416383386086": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981": 1798084916
-    },
-    "mediaIncomplete": [
-      {
-        "url": "https://www.xiaohongshu.com/discovery/item/6b2bf6c30000000033035381",
-        "expected": 4,
-        "missing": 3
-      }
-    ]
+    }
   }
 }
