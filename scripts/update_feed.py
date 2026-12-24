@@ -310,6 +310,8 @@ def download_media(url, media):
             hdrs = {"User-Agent": "Mozilla/5.0"}
             if "tiktok" in src: hdrs["Referer"] = "https://www.tiktok.com/"
             if "twimg" in src: hdrs["Referer"] = "https://x.com/"
+            if "api.apify.com" in src and os.environ.get("APIFY_TOKEN"):
+                hdrs["Authorization"] = f"Bearer {os.environ['APIFY_TOKEN']}"
             req = urllib.request.Request(src, headers=hdrs)
             with urllib.request.urlopen(req, timeout=60) as resp:
                 ctype = resp.headers.get_content_type()
@@ -690,7 +692,7 @@ def backfill_media(data, token):
             rows = apify(os.environ.get("APIFY_TIKTOK_ACTOR",
                                         "clockworks/tiktok-scraper"),
                          {"postURLs": [it["url"] for it in tt],
-                          "shouldDownloadVideos": False}, token)
+                          "shouldDownloadVideos": True}, token)
             print(f"tiktok backfill rows: {len(rows)}")
             for it in tt:
                 vid = re.search(r"/video/(\d+)", it["url"]).group(1)
@@ -765,7 +767,9 @@ def src_x(token):
 def src_tiktok(token):
     rows = apify(os.environ.get("APIFY_TIKTOK_ACTOR", "clockworks/tiktok-scraper"),
         {"profiles": list(TT), "resultsPerPage": 2,
-         "profileSorting": "latest", "excludePinnedPosts": True}, token)
+         "profileSorting": "latest", "excludePinnedPosts": True,
+         # downloadAddr only exists with this on (charged add-on)
+         "shouldDownloadVideos": True}, token)
     out = []
     for r in rows:
         if not isinstance(r, dict):
