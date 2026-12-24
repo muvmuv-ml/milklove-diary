@@ -610,7 +610,7 @@ function parseFan(m){let fan=(m.fan_name||"").trim(),note=m.note||"";
 async function loadSharedMerch(){if(!sbOn()||sharedLoading)return;sharedLoading=true;
  try{let r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,fan_name,image_path,created_at&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
  if(!r.ok)r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,image_path,created_at&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
- if(r.ok){sharedMerch=(await r.json()).map(m=>{const pf=parseFan(m);return{id:m.id,img:SUPABASE.url+"/storage/v1/object/public/"+SUPABASE.bucket+"/"+m.image_path,name:m.name,fan:pf.fan,note:pf.note,date:(m.created_at||"").slice(0,10),shared:true}});if(page==="merch")render()}}catch(e){}
+ if(r.ok){sharedMerch=(await r.json()).filter(m=>m.name!=="live-tr").map(m=>{const pf=parseFan(m);return{id:m.id,img:SUPABASE.url+"/storage/v1/object/public/"+SUPABASE.bucket+"/"+m.image_path,name:m.name,fan:pf.fan,note:pf.note,date:(m.created_at||"").slice(0,10),shared:true}});if(page==="merch")render()}}catch(e){}
  sharedLoading=false}
 async function uploadSharedMerch(name,note,fan){
  const blob=await (await fetch(merchDraft)).blob();
@@ -792,12 +792,9 @@ function liveHTML(){
   const embedSrc=it.embed||"https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";
   const embed=`<div class="live-embed"><iframe id="liveEmbed" src="${esc(embedSrc)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="embed-rail l"></div><div class="embed-rail r"></div><button class="embed-play" id="embedPlay" onclick="enableEmbed()">▶ 点这里播放直播</button></div><div class="live-links"><button class="btn" onclick="testThaiLive()">🧪 先试泰语直播同声翻译</button><button class="btn" onclick="lockEmbed()">🔓 恢复页面滑动</button><button class="btn" onclick="backLive()">↩ 回到 GMMTV 直播</button></div>`;
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
-  const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"开播后这里滚动中文翻译，约每分钟更新。也可以点播放器里的 CC 开自动字幕。";
+  const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"服务端翻译滚动显示在这里，约每分钟更新，主屏幕版直接看。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
-  const siHead=lang==="en"?"🎙 Simultaneous translation (experimental)":lang==="th"?"🎙 แปลสดพร้อมกัน (ทดลอง)":"🎙 同声翻译（实验版）";
-  const siTip=lang==="en"?"Play the live out loud (no earphones), tap start and allow the microphone. Your phone listens to the Thai and shows Chinese below, a few seconds behind.":lang==="th"?"เปิดเสียงไลฟ์ออกลำโพง (ไม่ใส่หูฟัง) แตะเริ่มและอนุญาตไมโครโฟน โทรศัพท์จะฟังภาษาไทยและแสดงภาษาจีนด้านล่าง ช้ากว่าไม่กี่วินาที":"直播声音外放（不要戴耳机），点开始并允许麦克风。手机听泰语，下面出中文，慢几秒。";
-  const siBtn=lang==="en"?"🎙 Start simultaneous translation":lang==="th"?"🎙 เริ่มแปลสด":"🎙 开启同声翻译";
-  const si=`<div class="live-tr"><h4>${siHead}</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">${siTip}</p><button class="btn si-btn" id="siBtn" onclick="toggleSI()">${siBtn}</button> <button class="btn si-btn" onclick="siTest()">🧪 测试翻译</button> <label style="font-size:13.5px"><input type="checkbox" id="siSpeak"> 🔊朗读中文</label><div class="si-status" id="siStatus"></div><div class="live-tr-list" id="siList"></div><div class="si-interim" id="siInterim"></div></div>`;
+  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端抓直播泰语字幕翻译后推到这里滚动显示，约慢 1 分钟。</p><div class="si-status" id="siStatus"></div></div>`;
   const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>${si}`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
@@ -1654,6 +1651,41 @@ function loadData(first){
     })
     .catch(()=>{if(first)$("#main").innerHTML=`<div class="empty">${esc(t().loadFail)}</div>`});
 }
+
+/* Server-side live translation: poll Supabase JSON (stored as .jpg, bucket mime limit) */
+const liveTrCache={};
+async function deviceTranslate(th){
+  if(liveTrCache[th])return liveTrCache[th];
+  const q=encodeURIComponent(th.slice(0,450));
+  for(const u of ["https://api.mymemory.translated.net/get?q="+q+"&langpair=th|zh-CN",
+                  "https://translate.googleapis.com/translate_a/single?client=gtx&sl=th&tl=zh-CN&dt=t&q="+q]){
+    try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();
+      const zh=d.responseData?d.responseData.translatedText:(d[0]||[]).map(x=>x&&x[0]||"").join("");
+      if(zh&&zh.trim()&&zh.trim().toLowerCase()!==th.trim().toLowerCase()){liveTrCache[th]=zh.trim();return liveTrCache[th];}}catch(e){}
+  }
+  return "";
+}
+async function pollLiveTr(){
+  const box=document.getElementById("liveTrList"); if(!box||document.hidden)return;
+  try{
+    const r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=note,created_at&name=eq.live-tr&order=created_at.desc&limit=40",{cache:"no-store",headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
+    if(!r.ok)return; const rows=await r.json(); if(!rows.length)return;
+    const d={updatedAt:rows[0].created_at};
+    const items=rows.slice().reverse().filter((x,i,a)=>i===0||x.note!==a[i-1].note).map(x=>({t:new Date(x.created_at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"}),th:x.note,zh:""}));
+    if(!items.length)return;
+    const html=[];
+    for(const x of items){
+      let zh=x.zh||"";
+      if(!zh&&x.th)zh=await deviceTranslate(x.th);
+      html.push(`<div><b>${esc(x.t||"")}</b> ${esc(zh||"翻译中…")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`);
+    }
+    const joined=html.join("");
+    if(box.dataset.h!==joined){box.innerHTML=joined;box.dataset.h=joined;box.scrollTop=box.scrollHeight;}
+    const st=document.getElementById("siStatus");
+    if(st&&d.updatedAt)st.textContent="服务端翻译更新于 "+new Date(d.updatedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"})+"（北京时间）";
+  }catch(e){}
+}
+setInterval(pollLiveTr,15000); setTimeout(pollLiveTr,2000);
 loadData(true);
 /* Auto-refresh dynamics: every 60s and whenever the app returns to the foreground */
 setInterval(()=>{if(!document.hidden)loadData(false)},60*1000);
