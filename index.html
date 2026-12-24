@@ -789,7 +789,8 @@ function liveHTML(){
   const watch=lang==="en"?"Watch on ":lang==="th"?"ดูที่ ":"去看直播 · ";
   const links=(it.watch||[]).map(w=>`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(watch+w.name)} ↗</a>`).join("");
   const src=it.url?`<p style="font-size:12.5px"><a href="${esc(it.url)}" target="_blank" rel="noopener">${lang==="en"?"Official post":lang==="th"?"โพสต์ทางการ":"官方原帖"} ↗</a></p>`:"";
-  const embed=it.embed?`<div class="live-embed"><iframe id="liveEmbed" src="${esc(it.embed)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:"";
+  const embedSrc=it.embed||"https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";
+  const embed=`<div class="live-embed"><iframe id="liveEmbed" src="${esc(embedSrc)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="live-links"><button class="btn" onclick="testThaiLive()">🧪 先试泰语直播同声翻译</button><button class="btn" onclick="backLive()">↩ 回到 GMMTV 直播</button></div>`;
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
   const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"开播后这里滚动中文翻译，约每分钟更新。也可以点播放器里的 CC 开自动字幕。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
@@ -818,14 +819,17 @@ async function siTranslate(th){
   const row=document.createElement("div"); row.innerHTML=`<div class="th"></div><div></div>`;
   row.children[0].textContent=th; row.children[1].textContent="翻译中…"; list.appendChild(row); list.scrollTop=list.scrollHeight;
   try{
-    const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(th.slice(0,450))+"&langpair=th%7Czh-CN");
-    const j=await r.json(); const zh=(j&&j.responseData&&j.responseData.translatedText)||"";
+    let zh="";
+    try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=th&tl=zh-CN&dt=t&q="+encodeURIComponent(th.slice(0,450))); const j=await r.json(); zh=(j&&j[0]||[]).map(x=>x&&x[0]||"").join("");}catch(e){}
+    if(!zh){const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(th.slice(0,450))+"&langpair=th%7Czh-CN"); const j=await r.json(); zh=(j&&j.responseData&&j.responseData.translatedText)||""; if(/QUERY LENGTH|INVALID|TOO MANY/i.test(zh))zh="";}
     row.children[1].textContent=zh||"（没译出来）";
     const sp=document.getElementById("siSpeak");
     if(zh&&sp&&sp.checked&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(zh);u.lang="zh-CN";u.rate=1.05;speechSynthesis.speak(u);}
   }catch(e){row.children[1].textContent="（翻译失败，网络或免费额度问题）";}
   list.scrollTop=list.scrollHeight;
 }
+function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/guuMF18V1ns?autoplay=1&cc_load_policy=1&hl=zh-Hans"; siSetStatus("已切到泰语新闻直播测试：点播放、外放声音，再点开启同声翻译。");}}
+function backLive(){const f=document.getElementById("liveEmbed"); if(f)f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";}
 function toggleSI(){
   const btn=document.getElementById("siBtn");
   if(siOn){siOn=false;try{siRec&&siRec.stop()}catch(e){} if(btn)btn.textContent="🎙 开启同声翻译"; siSetStatus("已停止。"); return;}
