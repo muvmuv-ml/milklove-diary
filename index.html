@@ -794,7 +794,7 @@ function liveHTML(){
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
   const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"服务端翻译滚动显示在这里，约每分钟更新，主屏幕版直接看。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
-  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端 v30）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端听直播泰语转中文推到这里滚动显示，约慢 10 秒左右。</p><div class="si-status" id="siStatus"></div></div>`;
+  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端 v31）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端听直播泰语转中文推到这里滚动显示，约慢 5 秒左右。</p><div class="si-status" id="siStatus"></div></div>`;
   const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>${si}`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
@@ -1684,7 +1684,7 @@ async function pollLiveTr(){
     if(st&&d.updatedAt)st.textContent="服务端翻译更新于 "+new Date(d.updatedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"})+"（北京时间）";
   }catch(e){}
 }
-setInterval(pollLiveTr,1000); setTimeout(pollLiveTr,500);
+setInterval(pollLiveTr,500); setTimeout(pollLiveTr,500);
 loadData(true);
 /* Auto-refresh dynamics: every 60s and whenever the app returns to the foreground */
 setInterval(()=>{if(!document.hidden)loadData(false)},60*1000);
@@ -1704,7 +1704,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(f
     window.addEventListener("load",async()=>{
       try{
         /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
-        const reg=await navigator.serviceWorker.register("sw.js?v=30",{updateViaCache:"none"});
+        const reg=await navigator.serviceWorker.register("sw.js?v=31",{updateViaCache:"none"});
         const check=()=>reg.update().catch(()=>{});
         check();
         document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
@@ -1755,7 +1755,7 @@ async function pushReg(){
      yet (or failed), .ready never resolves and the button looks dead on Android.
      Register explicitly, with a timeout so we can surface a real error. */
   let reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=30",{updateViaCache:"none"});
+  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=31",{updateViaCache:"none"});
   if(!reg.active){
     await Promise.race([
       navigator.serviceWorker.ready,
