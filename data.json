@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 13:48 北京时间",
+  "updatedAt": "2026-12-24 13:51 北京时间",
   "feed": [
     {
       "date": "2026-12-24",
@@ -59,18 +59,18 @@
     },
     {
       "date": "2026-12-24",
-      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-tt-20261224/1-thumb.jpg",
+      "img": "feed-media/8842fa42e5/1-poster.jpg",
       "isVideo": true,
       "media": [
         {
           "type": "video",
           "src": "feed-media/8842fa42e5/1.mp4",
-          "poster": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/ocUF8EBPQNRpxJlTBfkCZQIir5rBkDfLLEEgAB~tplv-tiktokx-origin.image?dr=10395&x-expires=1798254000&x-signature=GpKs8SNWMmrFXpih7YD2gtZSgpQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a"
+          "poster": "feed-media/8842fa42e5/1-poster.jpg"
         }
       ],
       "mediaType": "video",
       "original": "",
-      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-tt-20261224/1-thumb.jpg",
+      "poster": "feed-media/8842fa42e5/1-poster.jpg",
       "source": "TikTok @luvrrukk",
       "summary": "Love 于 2026-12-24 10:30（北京时间）在 TikTok 发 11 秒视频，无文案。车后座自拍对口型，深色针织长袖上衣，比手势、挥手、飞吻。",
       "summaryEn": "Love posted an 11-second TikTok at 10:30 on Dec 24, 2026 (Beijing time), with no caption. A car back-seat selfie lip-sync in a dark ribbed long-sleeve top, with hand gestures, a wave and a blown kiss.",
@@ -84,7 +84,7 @@
       "videos": [
         {
           "src": "feed-media/8842fa42e5/1.mp4",
-          "poster": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/ocUF8EBPQNRpxJlTBfkCZQIir5rBkDfLLEEgAB~tplv-tiktokx-origin.image?dr=10395&x-expires=1798254000&x-signature=GpKs8SNWMmrFXpih7YD2gtZSgpQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a"
+          "poster": "feed-media/8842fa42e5/1-poster.jpg"
         }
       ]
     },
@@ -791,18 +791,18 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v16-notes.tiktokcdn-us.com/af5bc0929839de71dfe44435202af086/6b2d0586/video/tos/alisg/tos-alisg-pve-0037c001/o00BFvD9FCckJomX2R6WABPETfdIEUQfgrqMVE/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1411&ft=asKJYqq2mToPD12ES~OS3wUMb4gLaeF~O5&mime_type=video_mp4&rc=ZDw7OTk0MztpNjs2OjU2OkBpM3ZubXk5cnNkZjMzODczNEAuYzYvYS8tXzUxYC9jMjZfYSNfcjA2MmQ0L2dhLS1kMTFzcw%3D%3D&vvpl=1&l=202612240543501568CF9CD4ADB521C6A8&btag=e050b8000",
-          "poster": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/oMd5EBAFPIGf0RAgTtEJcFIqPWokDfBBUaRrMm~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_7b8a48af&x-expires=1798174800&x-signature=UwgCO%2Bna3K2qKrXEHxgpd1PnK8c%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover"
+          "src": "feed-media/9926032e74/1.mp4",
+          "poster": "feed-media/9926032e74/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v16-notes.tiktokcdn-us.com/af5bc0929839de71dfe44435202af086/6b2d0586/video/tos/alisg/tos-alisg-pve-0037c001/o00BFvD9FCckJomX2R6WABPETfdIEUQfgrqMVE/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1411&ft=asKJYqq2mToPD12ES~OS3wUMb4gLaeF~O5&mime_type=video_mp4&rc=ZDw7OTk0MztpNjs2OjU2OkBpM3ZubXk5cnNkZjMzODczNEAuYzYvYS8tXzUxYC9jMjZfYSNfcjA2MmQ0L2dhLS1kMTFzcw%3D%3D&vvpl=1&l=202612240543501568CF9CD4ADB521C6A8&btag=e050b8000",
-          "poster": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/oMd5EBAFPIGf0RAgTtEJcFIqPWokDfBBUaRrMm~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_7b8a48af&x-expires=1798174800&x-signature=UwgCO%2Bna3K2qKrXEHxgpd1PnK8c%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover"
+          "src": "feed-media/9926032e74/1.mp4",
+          "poster": "feed-media/9926032e74/1-poster.jpg"
         }
       ],
-      "poster": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/oMd5EBAFPIGf0RAgTtEJcFIqPWokDfBBUaRrMm~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_7b8a48af&x-expires=1798174800&x-signature=UwgCO%2Bna3K2qKrXEHxgpd1PnK8c%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover",
-      "img": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/oMd5EBAFPIGf0RAgTtEJcFIqPWokDfBBUaRrMm~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_7b8a48af&x-expires=1798174800&x-signature=UwgCO%2Bna3K2qKrXEHxgpd1PnK8c%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover"
+      "poster": "feed-media/9926032e74/1-poster.jpg",
+      "img": "feed-media/9926032e74/1-poster.jpg"
     },
     {
       "date": "2026-12-19",
@@ -832,18 +832,18 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v19-notes.tiktokcdn-us.com/af961bba53ea35cfa370543d966657e5/6b2d0582/video/tos/alisg/tos-alisg-pve-0037c001/owkCxAfxukEQv8I0Cmw8IaiiZwBMJ1k8BOAnAx/?a=0&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=1057&ft=asKJYqq2mToPD12pS~OS3wUIuooLaeF~O5&mime_type=video_mp4&rc=MzpnNGg8ZWlkZDM6aGY7OUBpamZrZms5cm1pZjMzODczNEBgYDAzLTZgXi0xLTJfYDQ2YSNraGMuMmRjMWZhLS1kMWBzcw%3D%3D&vvpl=1&l=20261224054354900A9AB83BE78A10B450&btag=e050b0000",
-          "poster": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/o8VwCfMxBAU1iZ8Cmki8nEIykAuICvawxXIhkA~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_5ddfc2dd&x-expires=1798174800&x-signature=I58qnPlmPywJXDKQX3EohCdqPSA%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover"
+          "src": "feed-media/21e27622c0/1.mp4",
+          "poster": "feed-media/21e27622c0/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v19-notes.tiktokcdn-us.com/af961bba53ea35cfa370543d966657e5/6b2d0582/video/tos/alisg/tos-alisg-pve-0037c001/owkCxAfxukEQv8I0Cmw8IaiiZwBMJ1k8BOAnAx/?a=0&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=1057&ft=asKJYqq2mToPD12pS~OS3wUIuooLaeF~O5&mime_type=video_mp4&rc=MzpnNGg8ZWlkZDM6aGY7OUBpamZrZms5cm1pZjMzODczNEBgYDAzLTZgXi0xLTJfYDQ2YSNraGMuMmRjMWZhLS1kMWBzcw%3D%3D&vvpl=1&l=20261224054354900A9AB83BE78A10B450&btag=e050b0000",
-          "poster": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/o8VwCfMxBAU1iZ8Cmki8nEIykAuICvawxXIhkA~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_5ddfc2dd&x-expires=1798174800&x-signature=I58qnPlmPywJXDKQX3EohCdqPSA%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover"
+          "src": "feed-media/21e27622c0/1.mp4",
+          "poster": "feed-media/21e27622c0/1-poster.jpg"
         }
       ],
-      "poster": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/o8VwCfMxBAU1iZ8Cmki8nEIykAuICvawxXIhkA~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_5ddfc2dd&x-expires=1798174800&x-signature=I58qnPlmPywJXDKQX3EohCdqPSA%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover",
-      "img": "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-p-0037/o8VwCfMxBAU1iZ8Cmki8nEIykAuICvawxXIhkA~tplv-tiktokx-shrink-aq:360:360:q75.webp?dr=11731&refresh_token=v3_5ddfc2dd&x-expires=1798174800&x-signature=I58qnPlmPywJXDKQX3EohCdqPSA%3D&t=bacd0480&ps=d97f9a4f&shp=d05b14bd&shcp=1d1a97fc&idc=useast5&biz_tag=tt_video&s=AWEME_DETAIL&sc=feed_cover"
+      "poster": "feed-media/21e27622c0/1-poster.jpg",
+      "img": "feed-media/21e27622c0/1-poster.jpg"
     },
     {
       "date": "2026-12-15",
@@ -5291,7 +5291,10 @@
       "https://x.com/dittoseries/status/2135612377785901324": 1798084916,
       "https://x.com/muvmuv_gmmtv/status/2135601416383386086": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985": 1798084916,
-      "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981": 1798084916
+      "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981": 1798084916,
+      "https://www.tiktok.com/@luvrrukk/video/7722692289188990214": 1798091453,
+      "https://www.tiktok.com/@panly.v/video/7721036320310562069": 1798091453,
+      "https://www.tiktok.com/@panly.v/video/7720562927752809729": 1798091453
     },
     "mediaIncomplete": [
       {
