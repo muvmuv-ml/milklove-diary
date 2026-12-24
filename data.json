@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24 23:46 北京时间",
+ "updatedAt": "2026-12-24 23:48 北京时间",
  "feed": [
   {
    "date": "2026-12-24",
@@ -6376,7 +6376,8 @@
     }
    ],
    "embed": "https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans",
-   "translations": []
+   "translations": [],
+   "end": "2026-12-24T23:47:00+08:00"
   }
  ]
 }
