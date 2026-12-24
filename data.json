@@ -3114,12 +3114,13 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-24 13:31:06 北京时间",
+    "lastCheck": "2026-12-24 13:31:13 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
     "tiktok": 1798088248,
     "lastFailures": [
+      "X",
       "TikTok"
     ],
     "x": 1798089993,
