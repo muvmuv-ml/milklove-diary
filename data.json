@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 12:02 北京时间",
+  "updatedAt": "2026-12-24 12:29 北京时间",
   "feed": [
     {
       "date": "2026-12-24",
@@ -1101,6 +1101,34 @@
       "who": "Milk"
     },
     {
+      "date": "2026-12-13",
+      "title": "Milk 广播频道 👽🌍：冰淇淋柜台",
+      "titleEn": "Milk broadcast channel 👽🌍: ice cream counter",
+      "titleTh": "ช่อง Milk 👽🌍: ตู้ไอศกรีม",
+      "summary": "2026-12-13 16:15（北京时间）Milk 在广播频道 👽🌍 发了一张照片，无文字：冰淇淋柜台，多种口味和巧克力脆筒。",
+      "summaryEn": "Dec 13, 2026 16:15 (Beijing time), Milk posted a photo in her broadcast channel 👽🌍 with no text: an ice cream counter with many flavors and chocolate cones.",
+      "summaryTh": "13 ธ.ค. 2026 เวลา 16:15 (เวลาปักกิ่ง) Milk โพสต์รูปในช่อง 👽🌍 ไม่มีข้อความ: ตู้ไอศกรีมหลายรสชาติและโคนช็อกโกแลต",
+      "url": "https://www.instagram.com/direct/t/6447739935287634/",
+      "source": "IG 广播频道 👽🌍 @panly.v",
+      "who": "Milk",
+      "original": "",
+      "ts": 1797149753,
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-bc-20261213/1-thumb.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-bc-20261213/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-bc-20261213/1.jpg"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-bc-20261213/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-bc-20261213/1.jpg"
+        }
+      ]
+    },
+    {
       "date": "2026-12-12",
       "title": "MilkLove完成马德里White Christmas粉丝见面会",
       "summary": "AsianGL报道，Milk与Love于2026-12-12在马德里 Espacio Pablo VI 完成 White Christmas 2026 粉丝见面会。",
@@ -1148,6 +1176,34 @@
       "url": "https://sina.cn/news/detail/5368857687757542.html",
       "source": "X @loverrukk / @panlyyy（翻译组整理）",
       "who": "MilkLove"
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Love 广播频道 Talk talk gub loverrukk🫨：💪🏻",
+      "titleEn": "Love broadcast channel Talk talk gub loverrukk🫨: 💪🏻",
+      "titleTh": "ช่อง Love Talk talk gub loverrukk🫨: 💪🏻",
+      "summary": "2026-10-28 10:45（北京时间）Love 在广播频道 Talk talk gub loverrukk🫨 发了一张照片，随后发「💪🏻」：车里一盒鸡肉木耳香菜凉拌菜。",
+      "summaryEn": "Oct 28, 2026 10:45 (Beijing time), Love posted a photo in her broadcast channel Talk talk gub loverrukk🫨, then sent 💪🏻: a box of chicken, wood ear mushroom and coriander salad in the car.",
+      "summaryTh": "28 ต.ค. 2026 เวลา 10:45 (เวลาปักกิ่ง) Love โพสต์รูปในช่อง Talk talk gub loverrukk🫨 แล้วส่ง 💪🏻: กล่องยำไก่เห็ดหูหนูผักชีในรถ",
+      "url": "https://www.instagram.com/direct/t/5847070072063939/",
+      "source": "IG 广播频道 Talk talk gub loverrukk🫨 @loverrukk",
+      "who": "Love",
+      "original": "💪🏻",
+      "ts": 1793155584,
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-bc-20261028/1-thumb.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-bc-20261028/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-bc-20261028/1.jpg"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-bc-20261028/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-bc-20261028/1.jpg"
+        }
+      ]
     }
   ],
   "events": [
@@ -2970,15 +3026,13 @@
     }
   ],
   "autoState": {
-    "ig_posts": 1798086660,
-    "lastCheck": "2026-12-24 12:31:23 北京时间",
-    "lastSource": "IG stories",
-    "ig_stories": 1798086676,
+    "ig_posts": 1798086359,
+    "lastCheck": "2026-12-24 12:27:49 北京时间",
+    "lastSource": "TikTok",
+    "ig_stories": 1798086400,
     "ig_mentions": 1798086095,
     "tiktok": 1798086468,
-    "lastFailures": [
-      "X"
-    ],
+    "lastFailures": [],
     "x": 1798086406,
     "mediaBackfillTried": {
       "https://x.com/gmmtv/status/2135751383307710522": 1798083714,

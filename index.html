@@ -543,7 +543,7 @@ const store={
 };
 let lang=store.get("lang","zh"); if(!T[lang])lang="zh";
 let D=null, page="home";
-let feedWho="all", schedSeg="future", schedQ="", schedCat="all", magWho="all", magYear="all", workWho="all";
+let feedWho="all", feedSrc="all", schedSeg="future", schedQ="", schedCat="all", magWho="all", magYear="all", workWho="all";
 let merchDraft=null;
 const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publishable_ET7iOvcbMGLVYdC0XoGu8Q_S0ARFLFP",bucket:"merch"}; /* 周边共享墙已开启：粉丝上传所有人可见 */
 let sharedMerch=null,sharedLoading=false;
@@ -709,6 +709,17 @@ function filterBar(id,options,current){
     `<button data-v="${esc(v)}" class="${v===current?"on":""}">${esc(label)}</button>`).join("")+`</div>`;
 }
 const WHO_OPTS=()=>[["all",t().all],["Milk","Milk"],["Love","Love"],["MilkLove","MilkLove"],["Muv","Muv"]];
+const SRC_OPTS=()=>[["all",lang==="zh"?"全部来源":lang==="en"?"All sources":"ทุกแหล่ง"],["broadcast",lang==="zh"?"📣 广播频道":lang==="en"?"📣 Broadcast":"📣 ช่องบรอดแคสต์"],["ig","IG"],["x","X"],["tiktok","TikTok"],["xhs",lang==="zh"?"小红书":"Xiaohongshu"]];
+function matchSrc(it,src){
+  if(src==="all")return true;
+  const h=((it.source||"")+" "+(it.title||"")+" "+(it.url||"")).toLowerCase();
+  if(src==="broadcast")return /广播频道|broadcast/.test(h);
+  if(src==="xhs")return /小红书|xiaohongshu/.test(h);
+  if(src==="tiktok")return h.includes("tiktok");
+  if(src==="x")return /(^| )x @|x\.com/.test(h)&&!/广播频道/.test(h);
+  if(src==="ig")return (/ig |instagram/.test(h))&&!/广播频道/.test(h);
+  return true;
+}
 function matchWho(it,who){
   if(who==="all")return true;
   const w=it.who||"";
@@ -721,7 +732,7 @@ function matchWho(it,who){
 /* ================= pages ================= */
 function homeHTML(){
   const L=t();
-  const feed=(D.feed||[]).filter(it=>matchWho(it,feedWho));
+  const feed=(D.feed||[]).filter(it=>matchWho(it,feedWho)&&matchSrc(it,feedSrc));
   return `
   <section class="hero">
     <h1>Milk <span class="h">♡</span> Love <span class="h">♡</span> Muv</h1>
@@ -784,8 +795,15 @@ function homeHTML(){
     </div>
   </section>
 
+  <section class="sec"><div class="card pink" style="text-align:center">
+      <b class="t">📚 ${esc(L.archive)} · ${lang==="zh"?"共 "+(D.archive||[]).length+" 条":(D.archive||[]).length+(lang==="en"?" events":" งาน")}</b>
+      <p>${lang==="zh"?"含《鲸鱼杂货铺》Whale Store xoxo 终映粉丝见面会（2025-08-27）等全部往期活动，可搜索。":lang==="en"?"Includes the Whale Store xoxo Final EP. Fan Meeting (2025-08-27) and all past events, searchable.":"รวม Whale Store xoxo Final EP. Fan Meeting (2025-08-27) และงานที่ผ่านมาทั้งหมด ค้นหาได้"}</p>
+      <button class="btn" id="goArchive" type="button">${lang==="zh"?"查看往期活动":lang==="en"?"View past events":"ดูงานที่ผ่านมา"} →</button>
+    </div></section>
+
   <section class="sec"><h2><span class="bar"></span>${esc(L.latest)}</h2>
     ${filterBar("feedFilter",WHO_OPTS(),feedWho)}
+    ${filterBar("feedSrcFilter",SRC_OPTS(),feedSrc)}
     ${feed.length?feed.map(it=>cardHTML("feed",it)).join(""):`<div class="empty">${esc(L.noResult)}</div>`}
   </section>`;
 }
@@ -815,6 +833,7 @@ function schedHTML(){
   <section class="sec" style="margin-top:2px"><h2><span class="bar"></span>${esc(L.schedTitle)}</h2>
     <div class="segs" id="schedSegs">${segs.map(([v,label])=>
       `<button data-v="${v}" class="${v===schedSeg?"on":""}">${esc(label)}</button>`).join("")}</div>
+    ${schedSeg==="archive"?`<p style="color:var(--muted);margin:8px 2px">📚 ${esc(L.archive)} · ${lang==="zh"?"共 "+(D.archive||[]).length+" 条":(D.archive||[]).length+(lang==="en"?" events":" งาน")}</p>`:""}
     <input type="search" id="schedSearch" placeholder="${esc(L.searchPh)}" value="${esc(schedQ)}">
     ${schedSeg==="archive"?filterBar("archCatFilter",[["all",L.all],["sf",L.archSF],["bday",L.archBday],["book",L.archBook]],schedCat):""}
     <div id="schedList" style="margin-top:6px">
@@ -1122,6 +1141,8 @@ function bindFilter(id,fn){
 }
 function bindPage(){
   bindFilter("feedFilter",v=>{feedWho=v;render()});
+  bindFilter("feedSrcFilter",v=>{feedSrc=v;render()});
+  const ga=$("#goArchive");if(ga)ga.addEventListener("click",()=>{page="sched";schedSeg="archive";schedQ="";schedCat="all";render();window.scrollTo(0,0)});
   bindFilter("magWhoFilter",v=>{magWho=v;render()});
   bindFilter("magYearFilter",v=>{magYear=v;render()});
   bindFilter("workFilter",v=>{workWho=v;render()});
