@@ -409,19 +409,14 @@ def download_media(url, media):
         return media
     slug = hashlib.md5(url.split("?")[0].encode()).hexdigest()[:10]
     folder = os.path.join(ROOT, "feed-media", slug)
-    out = []
-    for i, m in enumerate(media, 1):
-        is_vid = m.get("type") == "video"
-        src = m.get("src") if is_vid else m.get("f")
-        if not src:
-            out.append(m)
-            continue
-        rel = f"feed-media/{slug}/{i}.{'mp4' if is_vid else 'jpg'}"
+    def fetch(src, rel, is_vid):
+        """Download src to rel; return rel on success, None on failure."""
         dest = os.path.join(ROOT, rel)
         cap = 40 * 1024 * 1024 if is_vid else 12 * 1024 * 1024
         if os.path.exists(dest) and os.path.getsize(dest) > 0:
-            out.append({**m, "src": rel} if is_vid else {"type": "image", "s": rel, "f": rel})
-            continue
+            return rel
+        if not _is_url(src):
+            return None
         try:
             hdrs = {"User-Agent": "Mozilla/5.0"}
             if "tiktok" in src: hdrs["Referer"] = "https://www.tiktok.com/"
@@ -441,10 +436,29 @@ def download_media(url, media):
             with open(dest, "wb") as f:
                 f.write(data)
             print(f"downloaded {rel} ({len(data)}B)")
-            out.append({**m, "src": rel} if is_vid else {"type": "image", "s": rel, "f": rel})
+            return rel
         except Exception as e:
             print(f"media download failed {src[:80]}: {e}", file=sys.stderr)
+            return None
+    out = []
+    for i, m in enumerate(media, 1):
+        is_vid = m.get("type") == "video"
+        src = m.get("src") if is_vid else m.get("f")
+        if not src and not (is_vid and m.get("poster")):
             out.append(m)
+            continue
+        rel = f"feed-media/{slug}/{i}.{'mp4' if is_vid else 'jpg'}"
+        got = fetch(src, rel, is_vid) if src else None
+        if is_vid:
+            nm = {**m, "src": got or src or ""}
+            # Poster CDN links expire; store the cover in-site too.
+            prel = f"feed-media/{slug}/{i}-poster.jpg"
+            pgot = fetch(m.get("poster"), prel, False)
+            if pgot:
+                nm["poster"] = pgot
+            out.append(nm)
+        else:
+            out.append({"type": "image", "s": got, "f": got} if got else m)
     return out
 
 def item(who, platform, handle, text, url, ts=None, img=None, imgs=None, media=None, expected=None):
@@ -830,9 +844,14 @@ def backfill_media(data, token):
                 filled += 1
                 mark_media_completeness(it)
                 print("backfilled X media:", url)
+    def _remote_tt(it):
+        return any((m.get("src") or "").startswith("http")
+                   or (m.get("poster") or "").startswith("http")
+                   for m in it.get("media") or []
+                   if isinstance(m, dict) and m.get("type") == "video")
     tt = [it for it in data.get("feed", [])
           if "tiktok.com" in (it.get("url") or "")
-          and (not _playable(it) or it.get("mediaIncomplete"))
+          and (not _playable(it) or it.get("mediaIncomplete") or _remote_tt(it))
           and now - int(tried.get(it["url"]) or 0) >= 25 * 60][:3]
     for it in list(tt):
         tried[it["url"]] = now
@@ -919,9 +938,12 @@ def src_x(token):
         out.append(it)
     return out, len(rows)
 
-def src_tiktok(token):
+def src_tiktok(token, backfill=False):
+    # backfill (Kim 2026-12-24: TikTok 历史能补的都补): one-off deeper
+    # pull, 12 latest per account regardless of age; merge dedupes by URL
+    # and sorts by ts, so old videos land in date order, not on top.
     rows = apify(os.environ.get("APIFY_TIKTOK_ACTOR", "clockworks/tiktok-scraper"),
-        {"profiles": list(TT), "resultsPerPage": 2,
+        {"profiles": list(TT), "resultsPerPage": 12 if backfill else 2,
          "profileSorting": "latest", "excludePinnedPosts": True,
          # downloadAddr only exists with this on (charged add-on)
          "shouldDownloadVideos": True}, token)
@@ -932,13 +954,16 @@ def src_tiktok(token):
         h = str((r.get("authorMeta") or {}).get("name") or "").lower()
         url = r.get("webVideoUrl") or r.get("url")
         ts = r.get("createTimeISO") or r.get("createTime")
-        if url and h in TT and recent(ts):
+        if url and h in TT and (backfill or recent(ts)):
             media = all_media(r)
             if not any(m.get("src") for m in media if m.get("type") == "video"):
                 media = resolve_tiktok_media(url) or media
-            out.append(item(TT[h], "TikTok", h,
-                            r.get("text") or r.get("desc"), url, ts,
-                            first_img(r), all_imgs(r), media, expected_media_count(r)))
+            it = item(TT[h], "TikTok", h,
+                      r.get("text") or r.get("desc"), url, ts,
+                      first_img(r), all_imgs(r), media, expected_media_count(r))
+            if not recent(ts):
+                it["title"] = it["title"].replace("TikTok 新动态", "TikTok")
+            out.append(it)
     return out, len(rows)
 
 # ---------------------------------------------------------------- git sync
@@ -1024,7 +1049,11 @@ def merge(data, fresh):
             seen.add(key)
             new.append(i)
     if new or backfilled:
-        data["feed"] = (new + feed)[:60]
+        # Sort by publish time (backfilled history must not jump on top
+        # or push recent items out); cap raised for history backfill.
+        def _key(i):
+            return i.get("ts") or parse_ts(i.get("date")) or 0
+        data["feed"] = sorted(new + feed, key=_key, reverse=True)[:150]
         data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
         prune_media(data)
     return new, backfilled
@@ -1073,12 +1102,15 @@ def main():
     failures = []
     for name, fn, interval, critical in plan:
         key = name.lower().replace(" ", "_")
+        tt_backfill = name == "TikTok" and not state.get("ttBackfill20261224")
         if interval and now - int(state.get(key) or 0) < interval \
-                and not os.environ.get("FORCE_ALL"):
+                and not os.environ.get("FORCE_ALL") and not tt_backfill:
             print(f"{name}: not due yet, skip")
             continue
         try:
-            items, rows = fn(token)
+            items, rows = fn(token, True) if tt_backfill else fn(token)
+            if tt_backfill:
+                state["ttBackfill20261224"] = int(time.time())
         except Exception as e:
             print(f"{name} FAILED: {e}", file=sys.stderr)
             failures.append(name)
