@@ -82,7 +82,7 @@ img,svg,video{max-width:100%}
 .sec{margin-top:20px}
 .sec>h2{font-size:17px;margin:0 2px 10px;display:flex;align-items:center;gap:7px}
 .sec>h2 .bar{width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--pink),var(--green))}
-.card{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow);
+.card{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow);content-visibility:auto;contain-intrinsic-size:auto 420px;
   border-left:5px solid var(--green)}
 .card.pink{border-left-color:var(--pink)}
 .card b.t{font-size:15.5px;line-height:1.45;display:block}
@@ -588,7 +588,7 @@ const store={
 };
 let lang=store.get("lang","zh"); if(!T[lang])lang="zh";
 let D=null, page="home";
-let feedWho="all", feedSrc="all", schedSeg="future", schedQ="", schedCat="all", magWho="all", magYear="all", workWho="all";
+let feedWho="all", feedSrc="all", feedLimit=20; const FEED_PAGE=20; let schedSeg="future", schedQ="", schedCat="all", magWho="all", magYear="all", workWho="all";
 let merchDraft=null;
 const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publishable_ET7iOvcbMGLVYdC0XoGu8Q_S0ARFLFP",bucket:"merch"}; /* 周边共享墙已开启：粉丝上传所有人可见 */
 let sharedMerch=null,sharedLoading=false;
@@ -723,15 +723,15 @@ function cardHTML(kind,it,opts={}){
     :`<button type="button" class="feed-save" data-save="${esc(m.f)}" data-name="${esc((it.date||"")+"-"+(it.who||"milklove")+"-"+(i+1)+".jpg")}">${esc(L.saveImg)}</button>`;
   const mainMedia=m=>{
     if(m.type==="video"){
-      if(m.src)return `<div class="feed-img"><video controls playsinline preload="metadata"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video><span class="feed-vtag">${esc(L.videoLabel)}</span>${saveBtn(m,0)}</div>`;
-      return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${m.poster?`<img loading="lazy" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'">`:`<span class="feed-ph">🩷 MilkLove 💚</span>`}<span class="feed-vtag">${esc(L.videoLabel)}</span><span class="feed-play">▶</span><span class="feed-go">${esc(L.watchOrig)} ↗</span></a></div>`;
+      if(m.src)return `<div class="feed-img"><video controls playsinline preload="none"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video><span class="feed-vtag">${esc(L.videoLabel)}</span>${saveBtn(m,0)}</div>`;
+      return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${m.poster?`<img loading="lazy" decoding="async" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'">`:`<span class="feed-ph">🩷 MilkLove 💚</span>`}<span class="feed-vtag">${esc(L.videoLabel)}</span><span class="feed-play">▶</span><span class="feed-go">${esc(L.watchOrig)} ↗</span></a></div>`;
     }
-    return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" src="${esc(m.s)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'"><span class="feed-go">${esc(L.viewOrig)} ↗</span></a>${saveBtn(m,0)}</div>`;
+    return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" decoding="async" src="${esc(m.s)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'"><span class="feed-go">${esc(L.viewOrig)} ↗</span></a>${saveBtn(m,0)}</div>`;
   };
   const thumbMedia=(m,i)=>m.type==="video"
-    ?(m.src?`<span class="feed-thumb"><video controls playsinline preload="metadata"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video>${saveBtn(m,i)}</span>`
-      :`<span class="feed-thumb"><a href="${esc(it.url)}" target="_blank" rel="noopener">${m.poster?`<img loading="lazy" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))} ${i+1}">`:""}<span class="feed-play">▶</span></a></span>`)
-    :`<span class="feed-thumb"><a href="${esc(m.f)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.s)}" alt="${esc(pick(it,"title"))} ${i+1}"></a>${saveBtn(m,i)}</span>`;
+    ?(m.src?`<span class="feed-thumb"><video controls playsinline preload="none"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video>${saveBtn(m,i)}</span>`
+      :`<span class="feed-thumb"><a href="${esc(it.url)}" target="_blank" rel="noopener">${m.poster?`<img loading="lazy" decoding="async" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))} ${i+1}">`:""}<span class="feed-play">▶</span></a></span>`)
+    :`<span class="feed-thumb"><a href="${esc(m.f)}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${esc(m.s)}" alt="${esc(pick(it,"title"))} ${i+1}"></a>${saveBtn(m,i)}</span>`;
   const nImg=feedMediaList.filter(m=>m.type==="image").length,nVid=feedMediaList.filter(m=>m.type==="video").length;
   const feedMedia=kind==="feed"&&it.url?(feedMediaList.length
     ?mainMedia(feedMediaList[0])
@@ -871,7 +871,7 @@ function homeHTML(){
     ${filterBar("feedFilter",WHO_OPTS(),feedWho)}
     ${filterBar("feedSrcFilter",SRC_OPTS(),feedSrc)}
     ${feedSrc==="broadcast"?`<p class="bc-feednote">📣 ${esc(bcT().feedNote)}<button type="button" class="goBroadcast">${esc(bcT().go)} →</button></p>`:""}
-    ${feed.length?feed.map(it=>cardHTML("feed",it)).join(""):`<div class="empty">${esc(L.noResult)}</div>`}
+    ${feed.length?feed.slice(0,feedLimit).map(it=>cardHTML("feed",it)).join("")+(feed.length>feedLimit?`<div style="text-align:center;margin:14px 0"><button class="btn" id="feedMore" type="button">${lang==="en"?"Load more":lang==="th"?"โหลดเพิ่มเติม":"加载更多"} ↓ ${Math.min(feedLimit,feed.length)} / ${feed.length}</button></div>`:""):`<div class="empty">${esc(L.noResult)}</div>`}
   </section>`;
 }
 function tickCountdown(){
@@ -990,8 +990,8 @@ function magHTML(){
     ${items.length?`<div class="grid2">${items.map(it=>`
       <div class="magcard"${it.url?` data-open="${esc(it.url)}"`:""}>${starBtn("mag",it)}
         ${it.url
-          ?`<a class="cov ${it.img?"has":""}" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${it.img?`<img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`:esc(pick(it,"title"))}</a>`
-          :`<div class="cov ${it.img?"has":""}">${it.img?`<img loading="lazy" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`:esc(pick(it,"title"))}</div>`}
+          ?`<a class="cov ${it.img?"has":""}" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${it.img?`<img loading="lazy" decoding="async" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`:esc(pick(it,"title"))}</a>`
+          :`<div class="cov ${it.img?"has":""}">${it.img?`<img loading="lazy" decoding="async" src="${esc(it.img)}" alt="${esc(pick(it,"title"))}" onerror="this.parentNode.classList.remove('has');this.parentNode.textContent=this.alt">`:esc(pick(it,"title"))}</div>`}
         <div class="info"><b>${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
           <div class="meta"><span>${esc(it.date||"")}</span>${whoBadge(it.who)}</div>
           ${it.url?`<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source||L.source)} ↗</a>`:""}
@@ -1351,7 +1351,7 @@ function render(){
   $("#foot").innerHTML=`<span class="heart">♡</span> ${esc(L.foot1)} <span class="heart">♡</span><br>${esc(L.foot2)}`;
   const main=$("#main");
   if(!D){main.innerHTML=`<div class="empty">${esc(L.loading)}</div>`;return}
-  main.innerHTML=`<div class="page on">${PAGES[page]()}</div>`;
+  try{main.innerHTML=`<div class="page on">${PAGES[page]()}</div>`}catch(e){main.innerHTML=`<div class="empty">🩷 ${esc(L.loadFail)}<br><button class="btn" type="button" onclick="location.reload()">↻</button></div>`;return}
   bindPage();
   tickCountdown();
 }
@@ -1361,8 +1361,9 @@ function bindFilter(id,fn){
 }
 function bindPage(){
   bindBroadcast();
-  bindFilter("feedFilter",v=>{feedWho=v;render()});
-  bindFilter("feedSrcFilter",v=>{feedSrc=v;render()});
+  bindFilter("feedFilter",v=>{feedWho=v;feedLimit=FEED_PAGE;render()});
+  bindFilter("feedSrcFilter",v=>{feedSrc=v;feedLimit=FEED_PAGE;render()});
+  const fm=$("#feedMore");if(fm)fm.addEventListener("click",()=>{feedLimit+=FEED_PAGE;render()});
   const ga=$("#goArchive");if(ga)ga.addEventListener("click",()=>{page="sched";schedSeg="archive";schedQ="";schedCat="all";render();window.scrollTo(0,0)});
   bindFilter("magWhoFilter",v=>{magWho=v;render()});
   bindFilter("magYearFilter",v=>{magYear=v;render()});
@@ -1502,7 +1503,8 @@ function loadData(first){
         const ae=document.activeElement;
         const typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
         const modalOpen=!$("#installModal").hidden||!$("#merchLightbox").hidden;
-        if(typing||modalOpen||page==="merch"||page==="me")return; /* retry on next tick */
+        const playing=[...document.querySelectorAll("video")].some(v=>!v.paused&&!v.ended);
+        if(typing||modalOpen||playing||page==="merch"||page==="me")return; /* retry on next tick */
       }
       const y=window.scrollY;
       const prevFeed=D?(D.feed||[]):null;
