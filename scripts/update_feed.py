@@ -720,12 +720,13 @@ def main():
     state = data.setdefault("autoState", {})
     now = int(time.time())
     # (name, fn, due interval seconds or None=every run, critical)
+    # 节流（2026-12-24）：Apify 免费额度有限，降低各来源频率撑满一个月
     plan = [
-        ("IG posts", src_ig_posts, None, True),
-        ("IG stories", src_ig_stories, None, False),
-        ("X", src_x, None, False),
-        ("IG mentions", src_ig_mentions, 25 * 60, False),
-        ("TikTok", src_tiktok, 12 * 60, False),
+        ("IG posts", src_ig_posts, 30 * 60, True),
+        ("IG stories", src_ig_stories, 60 * 60, False),
+        ("X", src_x, 120 * 60, False),
+        ("IG mentions", src_ig_mentions, 240 * 60, False),
+        ("TikTok", src_tiktok, 24 * 3600, False),
     ]
     if os.environ.get("FEED_FAST"):
         plan = plan[:2]
