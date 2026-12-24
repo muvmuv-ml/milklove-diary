@@ -6,7 +6,7 @@
       "title": "Muv 帖子：Live House 圣诞夜，祝大家圣诞快乐",
       "titleEn": "Muv post: Live House Christmas night, Merry Christmas",
       "titleTh": "โพสต์ Muv: คืนคริสต์มาส Live House เมอรี่คริสต์มาส",
-      "summary": "Muv 于 2026-12-25 00:09（北京时间）发帖（共 6 个媒体：5 图 + 1 视频）：「大家玩得开心吗？MuvMuv 超级开心，祝大家圣诞快乐 🎄🎊」#GMMTVLiveHouse #MUVMUV。图里 Muv 抱着红白圣诞拐杖糖充气道具大特写、提粉色爱心小包全身照、和吉祥物伙伴合影、站在两位主持人中间合影等，图上无文字。5 张图已放站内可保存。⚠️原帖共6个媒体，已同步5个，还缺1个（第2个视频），正在补抓。",
+      "summary": "Muv 于 2026-12-25 00:09（北京时间）发帖（共 6 个媒体：5 图 + 1 视频）：「大家玩得开心吗？MuvMuv 超级开心，祝大家圣诞快乐 🎄🎊」#GMMTVLiveHouse #MUVMUV。图里 Muv 抱着红白圣诞拐杖糖充气道具大特写、提粉色爱心小包全身照、和吉祥物伙伴合影、站在两位主持人中间合影等，图上无文字。5 张图已放站内可保存。⚠️原帖共6个媒体，已同步5个，还缺1个（第2个视频），正在补抓。 ⚠️原帖共6个媒体，已同步5个，还缺1个，正在补抓。",
       "summaryEn": "Muv posted at 00:09 on Dec 25, 2026 (Beijing time), 6 media (5 photos + 1 video): “Did everyone have fun? MuvMuv is so happy, Merry Christmas 🎄🎊” #GMMTVLiveHouse #MUVMUV. Photos show Muv with a red-and-white candy cane prop, carrying a pink heart bag, and posing with mascot friends and the hosts; no text in the photos. 5 photos in-site. ⚠️6 media in original, 5 synced, 1 missing (video #2), being fetched.",
       "summaryTh": "25 ธ.ค. 2026 เวลา 00:09 (เวลาปักกิ่ง) Muv โพสต์ 6 สื่อ (ภาพ 5 + วิดีโอ 1): ทุกคนสนุกมั้ยค้าเมิฟเมิฟมีความสุขมากๆ เมอรี่คริตส์มาสนะค้า 🎄🎊 #GMMTVLiveHouse #MUVMUV ⚠️ต้นฉบับมี 6 สื่อ ซิงก์แล้ว 5 ยังขาด 1 (วิดีโอที่ 2) กำลังตามเก็บ",
       "url": "https://www.instagram.com/p/DhVmXRtI99D/",
@@ -6276,7 +6276,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-25 00:15:51 北京时间",
+    "lastCheck": "2026-12-25 00:21:23 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6400,6 +6400,11 @@
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/p/DhVmXRtI99D/",
+        "expected": 6,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/p/DhVbC1An6u_/",
         "expected": 2,
