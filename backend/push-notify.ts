@@ -110,6 +110,50 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
     if (body.action === "check") return json(await checkNew(st));
+    if (body.action === "visitStats") {
+      // 只读访问统计（Kim 问时助手代查，不用登录后台/邮箱验证码）
+      // 只返回汇总数字，不返回任何 device_hash；排除测试 hash（64 个 a）
+      const { data: rows, error } = await sb.from("visit_stats")
+        .select("day,device_hash,opens").neq("device_hash", "a".repeat(64));
+      if (error) return json({ ok: false, error: error.message }, 500);
+      const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
+      const byDay: Record<string, { opens: number; devices: Set<string> }> = {};
+      const allDevices = new Set<string>();
+      let opensTotal = 0;
+      for (const r of rows || []) {
+        byDay[r.day] ??= { opens: 0, devices: new Set() };
+        byDay[r.day].opens += r.opens || 0;
+        byDay[r.day].devices.add(r.device_hash);
+        allDevices.add(r.device_hash);
+        opensTotal += r.opens || 0;
+      }
+      const days = Object.entries(byDay).sort().reverse().slice(0, 30)
+        .map(([day, v]) => ({ day, opens: v.opens, devices: v.devices.size }));
+      const t = byDay[today];
+      return json({ ok: true, today, todayOpens: t?.opens || 0, todayDevices: t?.devices.size || 0,
+        devicesTotal: allDevices.size, opensTotal, days });
+    }
+    if (body.action === "broadcast") {
+      const title = String(body.title || "🩷 MilkLove日记更新").slice(0, 120);
+      const text = String(body.body || "").slice(0, 200);
+      if (!text) return json({ ok: false, error: "empty body" }, 400);
+      const { data: subs } = await sb.from("push_subscriptions").select("*");
+      setupVapid(st);
+      let sent = 0;
+      for (const sub of subs || []) {
+        if (await sendTo(sub, { title, body: text, url: SITE, icon: ICON })) sent++;
+      }
+      return json({ ok: true, sent, total: (subs || []).length });
+    }
+    if (body.action === "test") {
+      const { data: subs } = await sb.from("push_subscriptions").select("*");
+      setupVapid(st);
+      let sent = 0;
+      for (const sub of subs || []) {
+        if (await sendTo(sub, { title: "🩷 MilkLove日记测试推送", body: "收到这条就说明手机推送通了，Milk、Love、Muv 有新动态会这样通知你。", url: SITE, icon: ICON })) sent++;
+      }
+      return json({ ok: true, sent, total: (subs || []).length });
+    }
     return json({ ok: false, error: "unknown action" }, 400);
   } catch (e: any) {
     return json({ ok: false, error: String(e?.message || e) }, 500);
