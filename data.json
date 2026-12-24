@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24 23:48 北京时间",
+ "updatedAt": "2026-12-24 23:49 北京时间",
  "feed": [
   {
    "date": "2026-12-24",
@@ -5767,7 +5767,7 @@
   },
   {
    "date": "2023",
-   "title": "Home School《监狱学生》",
+   "title": "Home School《寄宿学校》",
    "who": "Love",
    "summary": "Phleng · 主角 · 已播完",
    "url": "https://MYDRAMALIST.COM/people/54685-milk-pansa-vosbein",
@@ -6181,7 +6181,7 @@
   {
    "date": "2025-09-21",
    "title": "重庆 Love 个见 Whale Alley",
-   "place": "重庆（场馆待核实）",
+   "place": "重庆 · 世纪金源购物中心",
    "who": "Love",
    "url": "https://en.wikipedia.org/wiki/Pattranite_Limpatiyakorn",
    "source": "GMMTV 预告+维基",
@@ -6190,7 +6190,7 @@
   {
    "date": "2025-09-20",
    "title": "重庆 Milk 个见 Whale Dream「鲸梦渝见」",
-   "place": "重庆（场馆待核实）",
+   "place": "重庆 · 世纪金源购物中心",
    "who": "Milk",
    "url": "https://en.wikipedia.org/wiki/Pansa_Vosbein",
    "source": "维基 / 现场帖",
@@ -6376,8 +6376,7 @@
     }
    ],
    "embed": "https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans",
-   "translations": [],
-   "end": "2026-12-24T23:47:00+08:00"
+   "translations": []
   }
  ]
 }
