@@ -86,7 +86,7 @@ img,svg,video{max-width:100%}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.55}}
 .live-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .live-links a{flex:1;min-width:130px;max-width:220px}
-.live-embed{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.live-embed iframe{width:100%;height:100%;border:0;display:block}.live-tr{margin-top:12px;background:rgba(255,255,255,.75);border:1.5px solid #ffd1e8;border-radius:16px;padding:12px;text-align:left}.live-tr h4{margin:0 0 6px;font-size:15px;color:var(--pink-d)}.live-tr-list{max-height:220px;overflow-y:auto;font-size:14px;line-height:1.6;color:#333}.live-tr-list .th{color:#888;font-size:12.5px}.si-btn{margin-top:10px}.si-status{font-size:13px;color:#888;margin-top:8px;line-height:1.55}.si-interim{color:#b25e09;font-size:13.5px}.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
+.live-embed{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative;touch-action:pan-y}.live-embed iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}.embed-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:19px;font-weight:800;touch-action:pan-y;z-index:3}.embed-rail{position:absolute;top:0;bottom:0;width:30px;z-index:2;touch-action:pan-y}.embed-rail.l{left:0}.embed-rail.r{right:0}.live-tr{margin-top:12px;background:rgba(255,255,255,.75);border:1.5px solid #ffd1e8;border-radius:16px;padding:12px;text-align:left}.live-tr h4{margin:0 0 6px;font-size:15px;color:var(--pink-d)}.live-tr-list{max-height:220px;overflow-y:auto;font-size:14px;line-height:1.6;color:#333}.live-tr-list .th{color:#888;font-size:12.5px}.si-btn{margin-top:10px}.si-status{font-size:13px;color:#888;margin-top:8px;line-height:1.55}.si-interim{color:#b25e09;font-size:13.5px}.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
 /* ---------- cards & sections ---------- */
 .sec{margin-top:20px}
 .sec>h2{font-size:17px;margin:0 2px 10px;display:flex;align-items:center;gap:7px}
@@ -790,7 +790,7 @@ function liveHTML(){
   const links=(it.watch||[]).map(w=>`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(watch+w.name)} ↗</a>`).join("");
   const src=it.url?`<p style="font-size:12.5px"><a href="${esc(it.url)}" target="_blank" rel="noopener">${lang==="en"?"Official post":lang==="th"?"โพสต์ทางการ":"官方原帖"} ↗</a></p>`:"";
   const embedSrc=it.embed||"https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";
-  const embed=`<div class="live-embed"><iframe id="liveEmbed" src="${esc(embedSrc)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="live-links"><button class="btn" onclick="testThaiLive()">🧪 先试泰语直播同声翻译</button><button class="btn" onclick="backLive()">↩ 回到 GMMTV 直播</button></div>`;
+  const embed=`<div class="live-embed"><iframe id="liveEmbed" src="${esc(embedSrc)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="embed-rail l"></div><div class="embed-rail r"></div><button class="embed-play" id="embedPlay" onclick="enableEmbed()">▶ 点这里播放直播</button></div><div class="live-links"><button class="btn" onclick="testThaiLive()">🧪 先试泰语直播同声翻译</button><button class="btn" onclick="lockEmbed()">🔓 恢复页面滑动</button><button class="btn" onclick="backLive()">↩ 回到 GMMTV 直播</button></div>`;
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
   const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"开播后这里滚动中文翻译，约每分钟更新。也可以点播放器里的 CC 开自动字幕。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
@@ -812,7 +812,8 @@ function liveHTML(){
 /* ---- simultaneous translation (experimental): mic listens to speaker Thai -> zh ----
    YouTube live auto-captions are English-only and the embedded player audio cannot
    be captured cross-origin, so recognition runs on the device microphone. */
-let siRec=null,siOn=false,siQueue=[],siBusy=false;
+let siRec=null,siOn=false,siQueue=[],siBusy=false,siInterimText="",siFlushTimer=null,siLastSent="";
+function siFlush(){const t=siInterimText.trim();siInterimText="";const ie=document.getElementById("siInterim");if(ie)ie.textContent="";if(t.length>=2&&t!==siLastSent){siLastSent=t;siTranslate(t);}}
 function siSetStatus(t){const e=document.getElementById("siStatus");if(e)e.textContent=t;}
 async function siTranslate(th){
   const list=document.getElementById("siList"); if(!list)return;
@@ -828,32 +829,36 @@ async function siTranslate(th){
   }catch(e){row.children[1].textContent="（翻译失败，网络或免费额度问题）";}
   list.scrollTop=list.scrollHeight;
 }
-function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/guuMF18V1ns?autoplay=1&cc_load_policy=1&hl=zh-Hans"; siSetStatus("已切到泰语新闻直播测试：点播放、外放声音，再点开启同声翻译。");}}
-function backLive(){const f=document.getElementById("liveEmbed"); if(f)f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";}
+function enableEmbed(){const f=document.getElementById("liveEmbed"),b=document.getElementById("embedPlay");if(f)f.style.pointerEvents="auto";if(b)b.style.display="none";siSetStatus("播放器可操作了。滑不动时点下面「恢复页面滑动」。");}
+function lockEmbed(){const f=document.getElementById("liveEmbed"),b=document.getElementById("embedPlay");if(f)f.style.pointerEvents="none";if(b){b.style.display="block";b.textContent="▶ 操作播放器";}document.documentElement.style.overflow="";document.body.style.overflow="";siSetStatus("已恢复滑动。");}
+function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/guuMF18V1ns?autoplay=1&playsinline=1&cc_load_policy=1&hl=zh-Hans";lockEmbed();siSetStatus("已切到泰语新闻直播并自动播放。声音外放开大，再点开启同声翻译。滑不动点恢复页面滑动。");}}
+function backLive(){lockEmbed();const f=document.getElementById("liveEmbed"); if(f)f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";}
 function toggleSI(){
   const btn=document.getElementById("siBtn");
   if(siOn){siOn=false;try{siRec&&siRec.stop()}catch(e){} if(btn)btn.textContent="🎙 开启同声翻译"; siSetStatus("已停止。"); return;}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){siSetStatus("这个浏览器不支持语音识别，换 Safari/Chrome 打开日记再试。");return;}
   siOn=true; if(btn)btn.textContent="⏹ 停止同声翻译";
-  siSetStatus("正在听…请把直播声音外放开大一点，不要戴耳机。");
+  siSetStatus((window.navigator.standalone?"主屏幕版麦克风可能受限，没反应请用 Safari 打开日记。":"")+"正在听…直播声音外放开大，不要戴耳机。先自己说句泰语试试，下面会显示听到了什么。");
   const start=()=>{
     if(!siOn)return;
-    siRec=new SR(); siRec.lang="th-TH"; siRec.continuous=true; siRec.interimResults=true; siRec.maxAlternatives=1;
+    siRec=new SR(); siRec.lang="th-TH"; siRec.continuous=false; siRec.interimResults=true; siRec.maxAlternatives=1;
     siRec.onresult=e=>{
       let interim="";
       for(let i=e.resultIndex;i<e.results.length;i++){
         const t=e.results[i][0].transcript.trim(); if(!t)continue;
         if(e.results[i].isFinal){siTranslate(t);}else interim+=t;
       }
-      const ie=document.getElementById("siInterim"); if(ie)ie.textContent=interim?("…"+interim):"";
+      if(interim){siInterimText=interim;clearTimeout(siFlushTimer);siFlushTimer=setTimeout(siFlush,3500);}
+      const ie=document.getElementById("siInterim"); if(ie)ie.textContent=interim?("听到了："+interim):"";
+      siSetStatus("正在听…已听到泰语，马上出中文。");
     };
     siRec.onerror=e=>{
       if(e.error==="not-allowed"||e.error==="service-not-allowed"){siOn=false;if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("麦克风没允许。点开始后选允许，再试。");}
       else if(e.error==="language-not-supported"){siOn=false;if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("这台手机的语音识别不支持泰语，同声翻译用不了，只能看下面滚动翻译。");}
       else if(e.error!=="no-speech"&&e.error!=="aborted"){siSetStatus("识别中断（"+e.error+"），正在自动重连…");}
     };
-    siRec.onend=()=>{if(siOn)setTimeout(start,600);};
+    siRec.onend=()=>{siFlush();if(siOn)setTimeout(start,350);};
     try{siRec.start();}catch(e){if(siOn)setTimeout(start,1000);}
   };
   start();
