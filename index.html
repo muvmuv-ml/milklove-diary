@@ -414,6 +414,40 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,126,182,.75);
 @media (prefers-reduced-transparency:reduce){
   #pushToggle{background:linear-gradient(120deg,#ffe3ef,#fff,#dff7ea)}
 }
+/* ---------- broadcast archive ---------- */
+.bc-entry{text-align:center}
+.bc-entry .bc-count{font-weight:800;color:var(--pink-d)}
+.bc-feednote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 2px 10px;font-size:13px;color:var(--muted)}
+.bc-feednote button{border:0;background:transparent;color:var(--pink-d);font-weight:800;font-size:13px;padding:2px 0}
+.bc-months{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bc-months::-webkit-scrollbar{display:none}
+.bc-months button{flex:none;border:1px solid var(--glass-edge);background:var(--glass);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;color:var(--ink);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:0 7px 20px rgba(190,90,140,.11),var(--glass-inset);transition:all .22s ease}
+.bc-months button small{opacity:.75;font-size:11.5px;margin-left:4px}
+.bc-months button.on{background:linear-gradient(135deg,rgba(255,126,182,.92),rgba(231,84,143,.86) 46%,rgba(62,207,142,.9));
+  color:#fff;font-weight:700;box-shadow:0 7px 18px rgba(231,84,143,.30),inset 0 1px 0 rgba(255,255,255,.65)}
+.bc-months button:active{transform:scale(.965)}
+.bc-month{margin:22px 2px 2px;font-size:16px;display:flex;align-items:center;gap:8px}
+.bc-month .bar{width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--pink),var(--green));flex:none}
+.bc-month small{color:var(--muted);font-weight:600;font-size:12.5px}
+.bc-text{white-space:pre-wrap;word-break:break-word}
+.bc-orig{margin:6px 0 2px}
+.bc-orig summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:700;padding:4px 0;list-style:none}
+.bc-orig summary::-webkit-details-marker{display:none}
+.bc-orig summary::after{content:" ▾";color:var(--pink-d)}
+.bc-orig[open] summary::after{content:" ▴"}
+.bc-orig p{margin:2px 0 6px}
+.bc-single{display:block;margin:10px 0 4px;border-radius:14px;overflow:hidden;position:relative;
+  background:linear-gradient(120deg,rgba(255,179,209,.5),rgba(143,230,189,.5))}
+.bc-single img{width:100%;max-height:560px;object-fit:contain;display:block}
+.bc-warn{margin:8px 0 2px;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.55;
+  background:rgba(255,240,221,.75);color:#b25e09;border:1px solid rgba(255,255,255,.65)}
+.bc-chan{font-size:13px;color:var(--muted);line-height:1.7;margin:4px 2px}
+.bc-showing{text-align:center;color:var(--muted);font-size:13px;margin:16px 0 8px}
+.bc-more{display:block;margin:6px auto 4px;padding:11px 34px}
+.bc-back{margin:2px 0 12px}
 </style>
 </head>
 <body>
@@ -832,9 +866,11 @@ function homeHTML(){
       <button class="btn" id="goArchive" type="button">${lang==="zh"?"查看往期活动":lang==="en"?"View past events":"ดูงานที่ผ่านมา"} →</button>
     </div></section>
 
+  ${bcEntryHTML()}
   <section class="sec"><h2><span class="bar"></span>${esc(L.latest)}</h2>
     ${filterBar("feedFilter",WHO_OPTS(),feedWho)}
     ${filterBar("feedSrcFilter",SRC_OPTS(),feedSrc)}
+    ${feedSrc==="broadcast"?`<p class="bc-feednote">📣 ${esc(bcT().feedNote)}<button type="button" class="goBroadcast">${esc(bcT().go)} →</button></p>`:""}
     ${feed.length?feed.map(it=>cardHTML("feed",it)).join(""):`<div class="empty">${esc(L.noResult)}</div>`}
   </section>`;
 }
@@ -1146,8 +1182,161 @@ function favsHTML(){
     :`<div class="empty">⭐<br>${esc(L.favEmpty)}</div>`}
   </section>`;
 }
+/* ================= broadcast archive (lazy-loaded broadcast.json) ================= */
+const BC_T={
+zh:{title:"广播往期",desc:"Milk 👽🌍 和 Love Talk talk 的全部往期广播都在这里，按月份慢慢翻，还能搜索。动态页只显示最新，往期请来归档页看。",go:"查看广播往期",totals:"共 {p} 个时段 · {m} 条消息",back:"返回动态",allMonths:"全部月份",searchPh:"搜索中文翻译 / 原文 / 日期…",loading:"正在加载广播往期…",fail:"广播往期加载失败，请检查网络后重试。",retry:"重新加载",loadMore:"加载更多",showing:"显示 {n} / {total} 个时段",msgs:"{n} 条消息",mediaMissing:"这条的图 / 视频暂时没抓到，可点下面的原频道链接查看。",mediaIncomplete:"这条有部分图 / 视频没抓到，可点下面的原频道链接查看。",viewChannel:"查看原频道",noResult:"没有找到相关广播。",feedNote:"这里只显示最新广播，全部往期在「广播往期」归档页。",updated:"更新于 "},
+en:{title:"Broadcast Archive",desc:"All past broadcasts from Milk 👽🌍 and Love Talk talk live here — browse by month or search. The feed only shows the latest; come here for the archive.",go:"View broadcast archive",totals:"{p} sessions · {m} messages",back:"Back to feed",allMonths:"All months",searchPh:"Search translation / original / date…",loading:"Loading broadcast archive…",fail:"Failed to load the broadcast archive. Check your connection and try again.",retry:"Retry",loadMore:"Load more",showing:"Showing {n} / {total} sessions",msgs:"{n} messages",mediaMissing:"Photos / video for this one could not be captured yet — open the original channel below.",mediaIncomplete:"Some photos / video for this one could not be captured — open the original channel below.",viewChannel:"View original channel",noResult:"No matching broadcasts.",feedNote:"Only the latest broadcasts show here; the full archive is on the Broadcast Archive page.",updated:"Updated "},
+th:{title:"บรอดแคสต์ย้อนหลัง",desc:"บรอดแคสต์ย้อนหลังทั้งหมดของ Milk 👽🌍 และ Love Talk talk อยู่ที่นี่ เลื่อนดูตามเดือนหรือค้นหาได้ หน้าอัปเดตแสดงเฉพาะล่าสุด อยากดูย้อนหลังมาที่หน้านี้เลย",go:"ดูบรอดแคสต์ย้อนหลัง",totals:"{p} ช่วง · {m} ข้อความ",back:"กลับไปหน้าอัปเดต",allMonths:"ทุกเดือน",searchPh:"ค้นหาคำแปล / ต้นฉบับ / วันที่…",loading:"กำลังโหลดบรอดแคสต์ย้อนหลัง…",fail:"โหลดบรอดแคสต์ย้อนหลังไม่สำเร็จ โปรดตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง",retry:"โหลดอีกครั้ง",loadMore:"โหลดเพิ่ม",showing:"แสดง {n} / {total} ช่วง",msgs:"{n} ข้อความ",mediaMissing:"รูป / วิดีโอของรายการนี้ยังเก็บมาไม่ได้ เปิดช่องต้นฉบับด้านล่างได้เลย",mediaIncomplete:"รูป / วิดีโอบางส่วนของรายการนี้เก็บมาไม่ได้ เปิดช่องต้นฉบับด้านล่างได้เลย",viewChannel:"ดูช่องต้นฉบับ",noResult:"ไม่พบบรอดแคสต์ที่ตรงกัน",feedNote:"ที่นี่แสดงเฉพาะบรอดแคสต์ล่าสุด ทั้งหมดอยู่ในหน้าบรอดแคสต์ย้อนหลัง",updated:"อัปเดตเมื่อ "}};
+const bcT=()=>BC_T[lang]||BC_T.zh;
+const BC_PAGE=60;
+let bcData=null,bcLoading=false,bcError=false,bcWho="all",bcMonth="all",bcQ="",bcLimit=BC_PAGE,bcHomeY=0;
+const bcTotals=(p,m)=>bcT().totals.replace("{p}",p??0).replace("{m}",m??0);
+const bcSafeUrl=u=>{u=String(u||"").trim();return /^(javascript|data|vbscript):/i.test(u)?"":u};
+const bcHttpUrl=u=>{u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""};
+function bcRange(r){
+  if(!r)return"";
+  if(typeof r==="string")return r;
+  const a=r.from||r.start||r.first||"",b=r.to||r.end||r.last||"";
+  return a&&b?a+" ~ "+b:(a||b||"");
+}
+function bcMonthLabel(ym){
+  const m=/^(\d{4})-(\d{2})/.exec(ym||"");if(!m)return ym||"";
+  const y=m[1],n=+m[2];
+  if(lang==="zh")return y+"年"+n+"月";
+  const names=lang==="th"
+    ?["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."]
+    :["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return (names[n-1]||n)+" "+y;
+}
+function bcEntryHTML(){
+  const B=bcT();
+  return `<section class="sec"><div class="card pink bc-entry">
+    <b class="t">📣 ${esc(B.title)}</b>
+    ${bcData?`<p class="bc-count">${esc(bcTotals(bcData.totalPeriods,bcData.totalMessages))}</p>`:""}
+    <p>${esc(B.desc)}</p>
+    <button class="btn goBroadcast" type="button">${esc(B.go)} →</button>
+  </div></section>`;
+}
+async function loadBroadcast(){
+  if(bcLoading)return;
+  bcLoading=true;bcError=false;
+  try{
+    const r=await fetch("broadcast.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    if(!d||!Array.isArray(d.items))throw new Error("bad broadcast.json");
+    bcData=d;
+  }catch(e){bcError=true}
+  bcLoading=false;
+  if(page==="broadcast"||page==="home")render();
+}
+function bcMediaHTML(it){
+  const L=t(),media=(Array.isArray(it.media)?it.media:[]).filter(m=>m&&typeof m==="object");
+  const vids=media.filter(m=>m.type==="video"),imgs=media.filter(m=>m.type!=="video");
+  const name=(i,ext)=>((it.date||"")+"-"+(it.who||"milklove")+"-"+(i+1)+ext).replace(/\s+/g,"");
+  let h=vids.map((m,i)=>{
+    const src=bcSafeUrl(m.src||m.f),poster=bcSafeUrl(m.poster||m.s);
+    if(src)return `<div class="feed-img"><video controls playsinline preload="none"${poster?` poster="${esc(poster)}"`:""} src="${esc(src)}"></video><span class="feed-vtag">${esc(L.videoLabel)}</span><button type="button" class="feed-save" data-save="${esc(src)}" data-name="${esc(name(i,".mp4"))}">${esc(L.saveVideo)}</button></div>`;
+    return poster?`<span class="bc-single"><img loading="lazy" decoding="async" src="${esc(poster)}" alt="${esc((it.date||"")+" "+(it.who||""))}" onerror="this.remove()"><span class="feed-vtag">${esc(L.videoLabel)}</span></span>`:"";
+  }).join("");
+  const imgList=imgs.map(m=>({s:bcSafeUrl(m.s||m.f),f:bcSafeUrl(m.f||m.s)})).filter(m=>m.s||m.f);
+  if(imgList.length===1){
+    const m=imgList[0];
+    h+=`<span class="bc-single"><a href="${esc(m.f||m.s)}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${esc(m.s||m.f)}" alt="${esc((it.date||"")+" "+(it.who||""))}" onerror="this.remove()"></a><button type="button" class="feed-save" data-save="${esc(m.f||m.s)}" data-name="${esc(name(0,".jpg"))}">${esc(L.saveImg)}</button></span>`;
+  }else if(imgList.length>1){
+    h+=`<div class="feed-gallery">`+imgList.map((m,i)=>
+      `<span class="feed-thumb"><a href="${esc(m.f||m.s)}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${esc(m.s||m.f)}" alt="${esc((it.date||"")+" "+(it.who||"")+" "+(i+1))}" onerror="this.remove()"></a><button type="button" class="feed-save" data-save="${esc(m.f||m.s)}" data-name="${esc(name(i,".jpg"))}">${esc(L.saveImg)}</button></span>`).join("")+`</div>`;
+  }
+  if(imgList.length)h+=`<p class="feed-hint">${esc(L.saveHint)}${imgList.length>1?" · "+imgList.length+" 📷":""}</p>`;
+  return h;
+}
+function bcCardHTML(it){
+  const L=t(),B=bcT();
+  const zh=String(it.zh||"").trim(),orig=String(it.original||"").trim();
+  const main=zh||orig,url=bcHttpUrl(it.url);
+  return `<article class="card ${it.who==="Love"?"pink":""}">
+    <div class="meta"><span><b>${esc(it.date||"")}${it.time?" "+esc(it.time):""}</b></span>${whoBadge(it.who)}${it.channel?`<span class="badge gray">${esc(it.channel)}</span>`:""}${it.msgCount>1?`<span class="badge orange">${esc(B.msgs.replace("{n}",it.msgCount))}</span>`:""}</div>
+    ${main?`<p class="bc-text">${zh&&zh!==orig?`<span class="trans-tag">${esc(L.zhTrans)}</span>`:""}${esc(main)}</p>`:""}
+    ${bcMediaHTML(it)}
+    ${it.mediaMissing?`<p class="bc-warn">⚠️ ${esc(B.mediaMissing)}</p>`:it.mediaIncomplete?`<p class="bc-warn">⚠️ ${esc(B.mediaIncomplete)}</p>`:""}
+    ${zh&&orig&&zh!==orig?`<details class="bc-orig"><summary>${esc(L.origText)}</summary><p class="orig">${esc(orig)}</p></details>`:""}
+    ${url?`<a class="src" href="${esc(url)}" target="_blank" rel="noopener">📣 ${esc(B.viewChannel)}${it.source?" · "+esc(it.source):""} ↗</a>`:""}
+  </article>`;
+}
+function broadcastHTML(){
+  const L=t(),B=bcT();
+  let h=`<section class="sec" style="margin-top:2px">
+    <button class="btn ghost small bc-back" id="bcBack" type="button">← ${esc(B.back)}</button>
+    <h2><span class="bar"></span>📣 ${esc(B.title)}</h2>`;
+  if(!bcData){
+    h+=bcError
+      ?`<div class="empty">📣<br>${esc(B.fail)}<br><br><button class="btn" id="bcRetry" type="button">${esc(B.retry)}</button></div>`
+      :`<div class="empty">📣<br>${esc(B.loading)}</div>`;
+    return h+`</section>`;
+  }
+  const items=bcData.items;
+  const whoItems=items.filter(it=>bcWho==="all"||it.who===bcWho);
+  const monthCounts={};
+  whoItems.forEach(it=>{const k=it.month||String(it.date||"").slice(0,7);if(k)monthCounts[k]=(monthCounts[k]||0)+1});
+  const months=Object.keys(monthCounts).sort().reverse();
+  if(bcMonth!=="all"&&!monthCounts[bcMonth])bcMonth="all";
+  const q=bcQ.trim().toLowerCase();
+  const filtered=whoItems.filter(it=>{
+    if(bcMonth!=="all"&&(it.month||String(it.date||"").slice(0,7))!==bcMonth)return false;
+    if(!q)return true;
+    return ((it.zh||"")+" "+(it.original||"")+" "+(it.date||"")+" "+(it.time||"")+" "+(it.month||"")).toLowerCase().includes(q);
+  });
+  const shown=filtered.slice(0,bcLimit);
+  const groupCounts={};
+  filtered.forEach(it=>{const k=it.month||String(it.date||"").slice(0,7);groupCounts[k]=(groupCounts[k]||0)+1});
+  let list="",lastMonth=null;
+  shown.forEach(it=>{
+    const k=it.month||String(it.date||"").slice(0,7);
+    if(k!==lastMonth){lastMonth=k;
+      list+=`<h3 class="bc-month"><span class="bar"></span>${esc(bcMonthLabel(k))}<small>${groupCounts[k]||0}</small></h3>`}
+    list+=bcCardHTML(it);
+  });
+  const chans=(Array.isArray(bcData.channels)?bcData.channels:[]).map(c=>
+    `<div class="bc-chan">📣 <b>${esc(c.who||"")}</b>${c.channel?" · "+esc(c.channel):""} · ${esc(bcTotals(c.totalPeriods,c.totalMessages))}${bcRange(c.range)?" · "+esc(bcRange(c.range)):""}</div>`).join("");
+  h+=`<p class="bc-chan"><b>${esc(bcTotals(bcData.totalPeriods,bcData.totalMessages))}</b>${bcData.updatedAt?" · "+esc(B.updated)+esc(bcData.updatedAt):""}</p>${chans}
+    ${filterBar("bcWhoFilter",[["all",L.all],["Milk","Milk 👽🌍"],["Love","Love Talk talk"]],bcWho)}
+    <input type="search" id="bcSearch" placeholder="${esc(B.searchPh)}" value="${esc(bcQ)}">
+    <div class="bc-months" id="bcMonths">
+      <button type="button" data-month="all" class="${bcMonth==="all"?"on":""}">${esc(B.allMonths)}<small>${whoItems.length}</small></button>
+      ${months.map(m=>`<button type="button" data-month="${esc(m)}" class="${bcMonth===m?"on":""}">${esc(bcMonthLabel(m))}<small>${monthCounts[m]}</small></button>`).join("")}
+    </div>
+    ${shown.length?list:`<div class="empty">📣<br>${esc(B.noResult)}</div>`}
+    <p class="bc-showing">${esc(B.showing.replace("{n}",shown.length).replace("{total}",filtered.length))}</p>
+    ${shown.length<filtered.length?`<button class="btn bc-more" id="bcMore" type="button">${esc(B.loadMore)} ↓</button>`:""}
+  </section>`;
+  return h;
+}
+function bindBroadcast(){
+  document.querySelectorAll(".goBroadcast").forEach(b=>b.addEventListener("click",()=>{
+    bcHomeY=window.scrollY;
+    if(!bcData)loadBroadcast();
+    page="broadcast";render();window.scrollTo(0,0);
+  }));
+  const back=$("#bcBack");
+  if(back)back.addEventListener("click",()=>{page="home";render();window.scrollTo(0,bcHomeY||0)});
+  const retry=$("#bcRetry");
+  if(retry)retry.addEventListener("click",()=>{loadBroadcast();render()});
+  bindFilter("bcWhoFilter",v=>{bcWho=v;bcLimit=BC_PAGE;render()});
+  const months=$("#bcMonths");
+  if(months)months.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-month]");if(!b)return;
+    bcMonth=b.dataset.month;bcLimit=BC_PAGE;render();
+  });
+  const search=$("#bcSearch");
+  if(search)search.addEventListener("input",()=>{
+    bcQ=search.value;bcLimit=BC_PAGE;const pos=search.selectionStart;render();
+    const s2=$("#bcSearch");if(s2){s2.focus();try{s2.setSelectionRange(pos,pos)}catch(e){}}
+  });
+  const more=$("#bcMore");
+  if(more)more.addEventListener("click",()=>{bcLimit+=BC_PAGE;render()});
+}
 /* ================= render & events ================= */
-const PAGES={home:homeHTML,sched:schedHTML,merch:merchHTML,mag:magHTML,me:meHTML,works:worksHTML,favs:favsHTML};
+const PAGES={home:homeHTML,sched:schedHTML,merch:merchHTML,mag:magHTML,me:meHTML,works:worksHTML,favs:favsHTML,broadcast:broadcastHTML};
 const NAV=[["home","✦"],["sched","🗓"],["merch","🎁"],["mag","📖"],["me","♡"],["works","🎬"],["favs","★"]];
 function render(){
   const L=t();
@@ -1171,6 +1360,7 @@ function bindFilter(id,fn){
   el.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)fn(b.dataset.v)});
 }
 function bindPage(){
+  bindBroadcast();
   bindFilter("feedFilter",v=>{feedWho=v;render()});
   bindFilter("feedSrcFilter",v=>{feedSrc=v;render()});
   const ga=$("#goArchive");if(ga)ga.addEventListener("click",()=>{page="sched";schedSeg="archive";schedQ="";schedCat="all";render();window.scrollTo(0,0)});
