@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 11:46 北京时间",
+  "updatedAt": "2026-12-24 11:57 北京时间",
   "feed": [
     {
       "date": "2026-12-24",
@@ -8,8 +8,8 @@
       "media": [
         {
           "type": "video",
-          "src": "",
-          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-tt-20261224/1-thumb.jpg"
+          "src": "feed-media/8842fa42e5/1.mp4",
+          "poster": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/ocUF8EBPQNRpxJlTBfkCZQIir5rBkDfLLEEgAB~tplv-tiktokx-origin.image?dr=10395&x-expires=1798254000&x-signature=GpKs8SNWMmrFXpih7YD2gtZSgpQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a"
         }
       ],
       "mediaType": "video",
@@ -24,7 +24,13 @@
       "titleTh": "Love โพสต์ TikTok: ลิปซิงก์เบาะหลังรถ",
       "ts": 1798079437,
       "url": "https://www.tiktok.com/@luvrrukk/video/7722692289188990214",
-      "who": "Love"
+      "who": "Love",
+      "videos": [
+        {
+          "src": "feed-media/8842fa42e5/1.mp4",
+          "poster": "https://p16-common-sign.tiktokcdn-eu.com/tos-alisg-p-0037/ocUF8EBPQNRpxJlTBfkCZQIir5rBkDfLLEEgAB~tplv-tiktokx-origin.image?dr=10395&x-expires=1798254000&x-signature=GpKs8SNWMmrFXpih7YD2gtZSgpQ%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a"
+        }
+      ]
     },
     {
       "date": "2026-12-24",
@@ -2902,11 +2908,11 @@
   ],
   "autoState": {
     "ig_posts": 1798084571,
-    "lastCheck": "2026-12-24 11:56:40 北京时间",
-    "lastSource": "X",
+    "lastCheck": "2026-12-24 11:57:16 北京时间",
+    "lastSource": "TikTok",
     "ig_stories": 1798084594,
     "ig_mentions": 1798084337,
-    "tiktok": 1798083712,
+    "tiktok": 1798084636,
     "lastFailures": [
       "X"
     ],
