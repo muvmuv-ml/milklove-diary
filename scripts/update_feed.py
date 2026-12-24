@@ -1053,7 +1053,7 @@ def merge(data, fresh):
         # or push recent items out); cap raised for history backfill.
         def _key(i):
             return i.get("ts") or parse_ts(i.get("date")) or 0
-        data["feed"] = sorted(new + feed, key=_key, reverse=True)[:150]
+        data["feed"] = sorted(new + feed, key=_key, reverse=True)[:200]
         data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
         prune_media(data)
     return new, backfilled
