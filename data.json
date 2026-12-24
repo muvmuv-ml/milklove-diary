@@ -1,6 +1,35 @@
 {
-  "updatedAt": "2026-12-24 22:16 北京时间",
+  "updatedAt": "2026-12-24 22:01 北京时间",
   "feed": [
+    {
+      "date": "2026-12-24",
+      "title": "Muv 快拍：转发 Ullavee 演唱会特别嘉宾海报",
+      "titleEn": "Muv story: resharing the Ullavee concert special-guests poster",
+      "titleTh": "สตอรี่ Muv: แชร์โปสเตอร์แขกรับเชิญพิเศษคอนเสิร์ต Ullavee",
+      "summary": "Muv 于 2026-12-24 21:43（北京时间）转发 GMMTV（@gmmtv）ULLAVEE LOVE BEYOND TIME CONCERT 特别嘉宾海报「SPECIAL GUESTS · SEE YOU ON STAGE!」（特别嘉宾·舞台上见！），海报下方带 @gmmtv 提及。海报上 MUVMUV 饰 HONGKHAM，与 PERMPOON、METAA、MILKSHAKE、FONG NUAN（中间黑色剪影）、TOMAFOX、DOMIIA、POLCASAN、LOOK KHUNNOO 一起站在发光的门前。演唱会 2027 年 2 月 27–28 日 18:00（曼谷时间，北京时间 19:00）在曼谷 BITEC Bangna Hall 98–99 举行，TTM LIVE 全球直播；2026 年 12 月 26 日曼谷时间 10:00（北京时间 11:00）ThaiTicketMajor 线上开票，12 月 27 日起全渠道。快拍图已放站内，可保存。",
+      "summaryEn": "Muv reshared GMMTV's (@gmmtv) ULLAVEE LOVE BEYOND TIME CONCERT special-guests poster 'SPECIAL GUESTS · SEE YOU ON STAGE!' at 21:43 on Dec 24, 2026 (Beijing time), with an @gmmtv mention below the poster. MUVMUV appears as HONGKHAM alongside PERMPOON, METAA, MILKSHAKE, FONG NUAN (black silhouette in the centre), TOMAFOX, DOMIIA, POLCASAN and LOOK KHUNNOO. The concert runs Feb 27–28, 2027 at 18:00 Bangkok time (19:00 Beijing) at BITEC Bangna Hall 98–99 with worldwide TTM LIVE streaming; online tickets via ThaiTicketMajor from Dec 26, 2026 at 10:00 Bangkok time (11:00 Beijing), all channels from Dec 27. Story image in-site.",
+      "summaryTh": "24 ธ.ค. 2026 เวลา 21:43 (เวลาปักกิ่ง) Muv แชร์โปสเตอร์แขกรับเชิญพิเศษ ULLAVEE LOVE BEYOND TIME CONCERT ของ GMMTV (@gmmtv) 'SPECIAL GUESTS · SEE YOU ON STAGE!' MUVMUV เป็น HONGKHAM ร่วมกับ PERMPOON, METAA, MILKSHAKE, FONG NUAN, TOMAFOX, DOMIIA, POLCASAN, LOOK KHUNNOO คอนเสิร์ต 27–28 ก.พ. 2027 เวลา 18:00 น. ที่ BITEC Bangna Hall 98–99 ถ่ายทอดสดทั่วโลกทาง TTM LIVE เปิดขายบัตรออนไลน์ ThaiTicketMajor 26 ธ.ค. 2026 เวลา 10:00 น. ทุกช่องทาง 27 ธ.ค. เป็นต้นไป",
+      "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4059245697194139999",
+      "source": "IG 快拍 @muvmuv.gmmtv",
+      "who": "Muv",
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261224-ullavee-guests/1-thumb.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261224-ullavee-guests/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261224-ullavee-guests/1.jpg"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261224-ullavee-guests/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261224-ullavee-guests/1.jpg"
+        }
+      ],
+      "original": "@gmmtv SPECIAL GUESTS SEE YOU ON STAGE! MUVMUV as HONGKHAM / PERMPOON as FAH HAAM / METAA as MUEANG FAH / MILKSHAKE as SAEN THEP / FONG NUAN / TOMAFOX as PHA WIANG / DOMIIA as KONG TAI / POLCASAN as INDRARAJA / LOOK KHUNNOO as JOM HARN. ULLAVEE LOVE BEYOND TIME CONCERT 27-28 FEBRUARY 2027, SHOWTIME 6 PM, BITEC BANGNA HALL 98-99, WORLDWIDE LIVE STREAMING VIA TTM LIVE.",
+      "ts": 1798119814,
+      "mediaExpected": 1
+    },
     {
       "date": "2026-12-24",
       "title": "GMMTV 公布 Ullavee 演唱会特别嘉宾：MUVMUV 饰 HONGKHAM 登台",
@@ -3077,13 +3106,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v16-ies-music.tiktokcdn-us.com/18b5e6c7d9176149d05acadb81ee25b8/6b3663d3/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=h-53b22xjQM9wwCLVsprU5~OA3Ae_opiD6Cy~YBMEeF&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=2026122414160401A035024575E86044C3&btag=e070b8000&shp=d05b14bd&shcp=-",
+          "src": "https://v19-ies-music.tiktokcdn-us.com/fdef269e638ad6d2a5f8676ba4f3dab8/6b365cce/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=4KUr5M9h8Zmo0livdC4jV0aKinWrKsd.&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=20261224134608662A7B89A87B760E3081&btag=e070b8000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/fde6deece4/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v16-ies-music.tiktokcdn-us.com/18b5e6c7d9176149d05acadb81ee25b8/6b3663d3/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=h-53b22xjQM9wwCLVsprU5~OA3Ae_opiD6Cy~YBMEeF&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=2026122414160401A035024575E86044C3&btag=e070b8000&shp=d05b14bd&shcp=-",
+          "src": "https://v19-ies-music.tiktokcdn-us.com/fdef269e638ad6d2a5f8676ba4f3dab8/6b365cce/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=4KUr5M9h8Zmo0livdC4jV0aKinWrKsd.&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=20261224134608662A7B89A87B760E3081&btag=e070b8000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/fde6deece4/1-poster.jpg"
         }
       ],
@@ -3293,13 +3322,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v16-ies-music.tiktokcdn-us.com/2842362fbe63c77165daf1b027ed73ed/6b3663bc/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=h-53b22xjQM9wwCLVsprU5~OP3Ae_opi6DEH~YBMEeF&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=202612241416082A84FA97D66DEE0FA591&btag=e070b0000&shp=d05b14bd&shcp=-",
+          "src": "https://v16-ies-music.tiktokcdn-us.com/98278d6a8e73ad6c8fa7dd2eb61b5339/6b365cb7/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=kJxKSyt4ZZo0PDWtVCOaQ94aDcC6JE.C~&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=202612241346117B03C1C7AFA7360D002E&btag=e070b0000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/4f8c474212/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v16-ies-music.tiktokcdn-us.com/2842362fbe63c77165daf1b027ed73ed/6b3663bc/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=h-53b22xjQM9wwCLVsprU5~OP3Ae_opi6DEH~YBMEeF&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=202612241416082A84FA97D66DEE0FA591&btag=e070b0000&shp=d05b14bd&shcp=-",
+          "src": "https://v16-ies-music.tiktokcdn-us.com/98278d6a8e73ad6c8fa7dd2eb61b5339/6b365cb7/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=kJxKSyt4ZZo0PDWtVCOaQ94aDcC6JE.C~&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=202612241346117B03C1C7AFA7360D002E&btag=e070b0000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/4f8c474212/1-poster.jpg"
         }
       ],
@@ -3806,13 +3835,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v16-notes.tiktokcdn-us.com/5b7efe486e76c6f4f9b43d80761d3909/6b2d7fb5/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1295&eid=15360&ft=BinzJVY1wyqRft9EOr_hFJ4_A0picWr-njKJapnys.0P3-I&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=20261224141612125473551B9E8A00AAA7&btag=e070a0000",
+          "src": "https://v16-notes.tiktokcdn-us.com/f72c5bb1ed5c19e9b0ffd7afd33def5e/6b2d78b0/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1295&eid=15360&ft=6pInKjju9owxRR5JN3PE5Wsl9cABBbg-NLrPiGXTXmoag3&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=20261224134615F22700B397750E4AB73C&btag=e070a0000",
           "poster": "feed-media/966dda2a8f/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v16-notes.tiktokcdn-us.com/5b7efe486e76c6f4f9b43d80761d3909/6b2d7fb5/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1295&eid=15360&ft=BinzJVY1wyqRft9EOr_hFJ4_A0picWr-njKJapnys.0P3-I&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=20261224141612125473551B9E8A00AAA7&btag=e070a0000",
+          "src": "https://v16-notes.tiktokcdn-us.com/f72c5bb1ed5c19e9b0ffd7afd33def5e/6b2d78b0/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1295&eid=15360&ft=6pInKjju9owxRR5JN3PE5Wsl9cABBbg-NLrPiGXTXmoag3&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=20261224134615F22700B397750E4AB73C&btag=e070a0000",
           "poster": "feed-media/966dda2a8f/1-poster.jpg"
         }
       ],
@@ -6135,7 +6164,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-24 22:26:10 北京时间",
+    "lastCheck": "2026-12-24 21:56:13 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6198,7 +6227,7 @@
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7692793032722238741": 1798094754,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7692318999710895381": 1798094754,
       "https://www.tiktok.com/@panly.v/video/7692308421176986886": 1798094754,
-      "https://www.tiktok.com/@panly.v/video/7691703203863399701": 1798121181,
+      "https://www.tiktok.com/@panly.v/video/7691703203863399701": 1798119662,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7691664342122597653": 1798095056,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7689442731285957909": 1798095056,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7688606019190115604": 1798095655,
@@ -6218,17 +6247,17 @@
       "https://www.tiktok.com/@luvrrukk/video/7661540111456292117": 1798097160,
       "https://www.tiktok.com/@luvrrukk/video/7660940453843406101": 1798097160,
       "https://www.tiktok.com/@panly.v/video/7660540061322071316": 1798097160,
-      "https://www.tiktok.com/@panly.v/video/7656416906118794516": 1798121181,
+      "https://www.tiktok.com/@panly.v/video/7656416906118794516": 1798119662,
       "https://www.tiktok.com/@luvrrukk/video/7654931669522074900": 1798097471,
       "https://www.tiktok.com/@panly.v/video/7654161953106971924": 1798097471,
       "https://www.tiktok.com/@luvrrukk/video/7652693554317413653": 1798097551,
       "https://www.tiktok.com/@panly.v/video/7651678040774167829": 1798097551,
       "https://www.tiktok.com/@panly.v/video/7649351276878122261": 1798097551,
       "https://www.tiktok.com/@panly.v/video/7646049506592640277": 1798097762,
-      "https://www.tiktok.com/@panly.v/video/7644839480070835477": 1798121181,
+      "https://www.tiktok.com/@panly.v/video/7644839480070835477": 1798119662,
       "https://www.tiktok.com/@luvrrukk/video/7639338627222342933": 1798097762,
       "https://www.tiktok.com/@panly.v/video/7637442786085653781": 1798098061,
-      "https://www.tiktok.com/@panly.v/video/7637164117001850132": 1798121763,
+      "https://www.tiktok.com/@panly.v/video/7637164117001850132": 1798119966,
       "https://www.tiktok.com/@panly.v/video/7632757595521944852": 1798101363,
       "https://www.tiktok.com/@panly.v/video/7630103934148840724": 1798098361,
       "https://www.tiktok.com/@panly.v/video/7628112904642088213": 1798098662,
@@ -6236,7 +6265,7 @@
       "https://www.tiktok.com/@panly.v/video/7625122571045915924": 1798098662,
       "https://www.tiktok.com/@luvrrukk/video/7623246226762386709": 1798098959,
       "https://www.tiktok.com/@luvrrukk/video/7623077820557708565": 1798098959,
-      "https://www.tiktok.com/@panly.v/video/7622726725197171989": 1798121763,
+      "https://www.tiktok.com/@panly.v/video/7622726725197171989": 1798119966,
       "https://www.tiktok.com/@panly.v/video/7618962818850819349": 1798099263,
       "https://www.tiktok.com/@panly.v/video/7618207409097559316": 1798099563,
       "https://www.tiktok.com/@luvrrukk/video/7617299849393802517": 1798100163,
@@ -6255,7 +6284,7 @@
       "https://www.tiktok.com/@luvrrukk/video/7584008820746112277": 1798105561,
       "https://www.tiktok.com/@luvrrukk/video/7580626235999489301": 1798105561,
       "https://www.tiktok.com/@luvrrukk/video/7575539265514261780": 1798105561,
-      "https://www.tiktok.com/@panly.v/video/7454036132322381064": 1798121763,
+      "https://www.tiktok.com/@panly.v/video/7454036132322381064": 1798119966,
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
