@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 18:50 北京时间",
+  "updatedAt": "2026-12-24 18:52 北京时间",
   "feed": [
     {
       "date": "2026-12-24",
@@ -57,6 +57,35 @@
       ],
       "original": "#GMMTVLiveHouse\nคืนนี้ TAY กับ JUNIOR พาเด็กๆ \nมาส่งความสุขสิ้นปีพร้อมฉลอง\nMerry Christmas and a Happy New Year 2027 สนุกแน่นอน \nสด 09:30 PM\nทาง YouTube : GMMTV Official\nTikTok : GMMTV\n#GMMTV",
       "ts": 1798108842,
+      "mediaExpected": 1
+    },
+    {
+      "date": "2026-12-24",
+      "title": "GMMTV X：Live House 今晚圣诞直播（MUVMUV 在下排）",
+      "titleEn": "GMMTV on X: Live House Christmas live tonight (MUVMUV in bottom row)",
+      "titleTh": "GMMTV บน X: Live House สดคืนนี้ฉลองคริสต์มาส (MUVMUV แถวล่าง)",
+      "summary": "GMMTV 于 2026-12-24 18:40（北京时间）在 X 发布 GMMTV Live House 海报。今晚周四 2026-12-24 21:30（曼谷时间，北京时间 22:30）直播，TAY 与 JUNIOR 带孩子们庆祝圣诞和 2027 新年；上排 POLCASAN、KING MAN、PERMPOON、DOMIIA，下排 MUVMUV、ANY、BABII、TOMAFOX、WESLEY。YouTube GMMTV 与 TikTok GMMTV 直播，#GMMTVLIVEHOUSE。",
+      "summaryEn": "GMMTV posted the GMMTV Live House poster on X at 18:40 on Dec 24, 2026 (Beijing time). Live tonight, Thursday Dec 24, 2026 at 21:30 Bangkok time (22:30 Beijing time), TAY and JUNIOR bring the kids to celebrate Christmas and New Year 2027; top row POLCASAN, KING MAN, PERMPOON, DOMIIA, bottom row MUVMUV, ANY, BABII, TOMAFOX, WESLEY. Live on YouTube GMMTV and TikTok GMMTV, #GMMTVLIVEHOUSE.",
+      "summaryTh": "24 ธ.ค. 2026 เวลา 18:40 (เวลาปักกิ่ง) GMMTV โพสต์โปสเตอร์ GMMTV Live House บน X คืนนี้วันพฤหัสบดีที่ 24 ธันวาคม 2026 เวลา 21:30 น. (เวลาไทย) TAY กับ JUNIOR พาเด็กๆ ฉลองคริสต์มาสและปีใหม่ 2027 แถวบน POLCASAN, KING MAN, PERMPOON, DOMIIA แถวล่าง MUVMUV, ANY, BABII, TOMAFOX, WESLEY สดทาง YouTube GMMTV และ TikTok GMMTV #GMMTVLIVEHOUSE",
+      "url": "https://x.com/gmmtv/status/2136049278858785240",
+      "source": "X 帖子 @gmmtv",
+      "who": "Muv",
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-livehouse-20261224/1-thumb.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-livehouse-20261224/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-livehouse-20261224/1.jpg"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-livehouse-20261224/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-livehouse-20261224/1.jpg"
+        }
+      ],
+      "original": "",
+      "ts": 1798108808,
       "mediaExpected": 1
     },
     {
