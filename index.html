@@ -797,7 +797,7 @@ function liveHTML(){
   const siHead=lang==="en"?"🎙 Simultaneous translation (experimental)":lang==="th"?"🎙 แปลสดพร้อมกัน (ทดลอง)":"🎙 同声翻译（实验版）";
   const siTip=lang==="en"?"Play the live out loud (no earphones), tap start and allow the microphone. Your phone listens to the Thai and shows Chinese below, a few seconds behind.":lang==="th"?"เปิดเสียงไลฟ์ออกลำโพง (ไม่ใส่หูฟัง) แตะเริ่มและอนุญาตไมโครโฟน โทรศัพท์จะฟังภาษาไทยและแสดงภาษาจีนด้านล่าง ช้ากว่าไม่กี่วินาที":"直播声音外放（不要戴耳机），点开始并允许麦克风。手机听泰语，下面出中文，慢几秒。";
   const siBtn=lang==="en"?"🎙 Start simultaneous translation":lang==="th"?"🎙 เริ่มแปลสด":"🎙 开启同声翻译";
-  const si=`<div class="live-tr"><h4>${siHead}</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">${siTip}</p><button class="btn si-btn" id="siBtn" onclick="toggleSI()">${siBtn}</button> <label style="font-size:13.5px"><input type="checkbox" id="siSpeak"> 🔊朗读中文</label><div class="si-status" id="siStatus"></div><div class="live-tr-list" id="siList"></div><div class="si-interim" id="siInterim"></div></div>`;
+  const si=`<div class="live-tr"><h4>${siHead}</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">${siTip}</p><button class="btn si-btn" id="siBtn" onclick="toggleSI()">${siBtn}</button> <button class="btn si-btn" onclick="siTest()">🧪 测试翻译</button> <label style="font-size:13.5px"><input type="checkbox" id="siSpeak"> 🔊朗读中文</label><div class="si-status" id="siStatus"></div><div class="live-tr-list" id="siList"></div><div class="si-interim" id="siInterim"></div></div>`;
   const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>${si}`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
@@ -812,53 +812,81 @@ function liveHTML(){
 /* ---- simultaneous translation (experimental): mic listens to speaker Thai -> zh ----
    YouTube live auto-captions are English-only and the embedded player audio cannot
    be captured cross-origin, so recognition runs on the device microphone. */
-let siRec=null,siOn=false,siQueue=[],siBusy=false,siInterimText="",siFlushTimer=null,siLastSent="";
+let siRec=null,siOn=false,siInterimText="",siFlushTimer=null,siLastSent="",siGotAudio=false,siGotResult=false,siWatch=null,siRestarts=0;
+function siStandalone(){return !!(window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));}
 function siFlush(){const t=siInterimText.trim();siInterimText="";const ie=document.getElementById("siInterim");if(ie)ie.textContent="";if(t.length>=2&&t!==siLastSent){siLastSent=t;siTranslate(t);}}
 function siSetStatus(t){const e=document.getElementById("siStatus");if(e)e.textContent=t;}
+function siFetch(url,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal}).finally(()=>clearTimeout(id));}
+async function siTranslateText(th){
+  th=th.slice(0,450);
+  /* MyMemory first: reachable from mainland China without VPN; Google is
+     blocked there and used to hang the whole chain with no timeout. */
+  try{const r=await siFetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(th)+"&langpair=th%7Czh-CN",6000);
+    const j=await r.json();let zh=(j&&j.responseData&&j.responseData.translatedText)||"";
+    if(zh&&!/QUERY LENGTH|INVALID|TOO MANY|MYMEMORY WARNING/i.test(zh))return zh;}catch(e){}
+  try{const r=await siFetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=th&tl=zh-CN&dt=t&q="+encodeURIComponent(th),6000);
+    const j=await r.json();const zh=(j&&j[0]||[]).map(x=>x&&x[0]||"").join("");if(zh)return zh;}catch(e){}
+  return "";
+}
 async function siTranslate(th){
   const list=document.getElementById("siList"); if(!list)return;
   const row=document.createElement("div"); row.innerHTML=`<div class="th"></div><div></div>`;
   row.children[0].textContent=th; row.children[1].textContent="翻译中…"; list.appendChild(row); list.scrollTop=list.scrollHeight;
-  try{
-    let zh="";
-    try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=th&tl=zh-CN&dt=t&q="+encodeURIComponent(th.slice(0,450))); const j=await r.json(); zh=(j&&j[0]||[]).map(x=>x&&x[0]||"").join("");}catch(e){}
-    if(!zh){const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(th.slice(0,450))+"&langpair=th%7Czh-CN"); const j=await r.json(); zh=(j&&j.responseData&&j.responseData.translatedText)||""; if(/QUERY LENGTH|INVALID|TOO MANY/i.test(zh))zh="";}
-    row.children[1].textContent=zh||"（没译出来）";
-    const sp=document.getElementById("siSpeak");
-    if(zh&&sp&&sp.checked&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(zh);u.lang="zh-CN";u.rate=1.05;speechSynthesis.speak(u);}
-  }catch(e){row.children[1].textContent="（翻译失败，网络或免费额度问题）";}
+  const zh=await siTranslateText(th);
+  row.children[1].textContent=zh||"（翻译接口没返回，检查网络/VPN后重试）";
+  if(zh)siSetStatus("✅ 已出中文，继续听…");
+  const sp=document.getElementById("siSpeak");
+  if(zh&&sp&&sp.checked&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(zh);u.lang="zh-CN";u.rate=1.05;speechSynthesis.speak(u);}
   list.scrollTop=list.scrollHeight;
 }
+function siTest(){siSetStatus("正在测试翻译接口…");siTranslate("สวัสดีค่ะ นี่คือการทดสอบแปลภาษาไทยเป็นภาษาจีน");}
 function enableEmbed(){const f=document.getElementById("liveEmbed"),b=document.getElementById("embedPlay");if(f)f.style.pointerEvents="auto";if(b)b.style.display="none";siSetStatus("播放器可操作了。滑不动时点下面「恢复页面滑动」。");}
 function lockEmbed(){const f=document.getElementById("liveEmbed"),b=document.getElementById("embedPlay");if(f)f.style.pointerEvents="none";if(b){b.style.display="block";b.textContent="▶ 操作播放器";}document.documentElement.style.overflow="";document.body.style.overflow="";siSetStatus("已恢复滑动。");}
-function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/guuMF18V1ns?autoplay=1&playsinline=1&cc_load_policy=1&hl=zh-Hans";lockEmbed();siSetStatus("已切到泰语新闻直播并自动播放。声音外放开大，再点开启同声翻译。滑不动点恢复页面滑动。");}}
+function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/guuMF18V1ns?autoplay=1&playsinline=1&cc_load_policy=1&hl=zh-Hans";lockEmbed();siSetStatus("已切到泰语新闻直播并自动播放。声音外放开大，再点开启同声翻译。");}}
 function backLive(){lockEmbed();const f=document.getElementById("liveEmbed"); if(f)f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";}
 function toggleSI(){
   const btn=document.getElementById("siBtn");
-  if(siOn){siOn=false;try{siRec&&siRec.stop()}catch(e){} if(btn)btn.textContent="🎙 开启同声翻译"; siSetStatus("已停止。"); return;}
+  if(siOn){siOn=false;clearTimeout(siWatch);try{siRec&&siRec.abort()}catch(e){} if(btn)btn.textContent="🎙 开启同声翻译"; siSetStatus("已停止。"); return;}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){siSetStatus("这个浏览器不支持语音识别，换 Safari/Chrome 打开日记再试。");return;}
-  siOn=true; if(btn)btn.textContent="⏹ 停止同声翻译";
-  siSetStatus((window.navigator.standalone?"主屏幕版麦克风可能受限，没反应请用 Safari 打开日记。":"")+"正在听…直播声音外放开大，不要戴耳机。先自己说句泰语试试，下面会显示听到了什么。");
+  if(!SR){siSetStatus("❌ 这个浏览器不支持语音识别。请用 Safari 打开日记链接再试。");return;}
+  if(siStandalone()){
+    /* iOS home-screen PWA: webkitSpeechRecognition exists but silently
+       returns nothing (Apple limitation). Say so instead of fake-listening. */
+    siSetStatus("⚠️ 你现在是主屏幕版打开的，苹果不给主屏幕版用语音识别，点了也不会出字。请复制日记链接到 Safari 打开，再点开启同声翻译。先点「测试翻译」能出中文，说明翻译没问题，卡的是麦克风识别。");
+  }
+  siOn=true;siGotAudio=false;siGotResult=false;siRestarts=0;
+  if(btn)btn.textContent="⏹ 停止同声翻译";
+  if(!siStandalone())siSetStatus("正在启动麦克风…弹出允许时点允许。直播声音外放开大，不要戴耳机。");
+  clearTimeout(siWatch);
+  siWatch=setTimeout(()=>{
+    if(!siOn)return;
+    if(!siGotAudio)siSetStatus("❌ 麦克风没启动（"+(siStandalone()?"主屏幕版限制，请用 Safari 打开日记":"检查麦克风权限：设置→Safari→麦克风→允许")+"）。");
+    else if(!siGotResult)siSetStatus("🎙 麦克风已开但还没听到泰语：把直播声音外放开到最大、手机别离太远；或先对手机说一句泰语试试。");
+  },12000);
   const start=()=>{
     if(!siOn)return;
-    siRec=new SR(); siRec.lang="th-TH"; siRec.continuous=false; siRec.interimResults=true; siRec.maxAlternatives=1;
+    siRec=new SR(); siRec.lang="th-TH"; siRec.continuous=true; siRec.interimResults=true; siRec.maxAlternatives=1;
+    siRec.onaudiostart=()=>{siGotAudio=true;if(!siGotResult)siSetStatus("🎙 麦克风已开，正在听泰语…声音外放开大。");};
+    siRec.onspeechstart=()=>{siSetStatus("👂 听到说话声了，识别中…");};
     siRec.onresult=e=>{
+      siGotResult=true;
       let interim="";
       for(let i=e.resultIndex;i<e.results.length;i++){
         const t=e.results[i][0].transcript.trim(); if(!t)continue;
-        if(e.results[i].isFinal){siTranslate(t);}else interim+=t;
+        if(e.results[i].isFinal){siInterimText="";clearTimeout(siFlushTimer);if(t!==siLastSent){siLastSent=t;siTranslate(t);}}
+        else interim+=t;
       }
-      if(interim){siInterimText=interim;clearTimeout(siFlushTimer);siFlushTimer=setTimeout(siFlush,3500);}
+      if(interim){siInterimText=interim;clearTimeout(siFlushTimer);siFlushTimer=setTimeout(siFlush,3000);}
       const ie=document.getElementById("siInterim"); if(ie)ie.textContent=interim?("听到了："+interim):"";
-      siSetStatus("正在听…已听到泰语，马上出中文。");
+      siSetStatus("👂 已听到泰语，马上出中文…");
     };
     siRec.onerror=e=>{
-      if(e.error==="not-allowed"||e.error==="service-not-allowed"){siOn=false;if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("麦克风没允许。点开始后选允许，再试。");}
-      else if(e.error==="language-not-supported"){siOn=false;if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("这台手机的语音识别不支持泰语，同声翻译用不了，只能看下面滚动翻译。");}
+      if(e.error==="not-allowed"||e.error==="service-not-allowed"){siOn=false;clearTimeout(siWatch);if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("❌ 麦克风没允许。"+(siStandalone()?"主屏幕版用不了，请用 Safari 打开日记。":"去 设置→Safari→麦克风 选允许，再回来点开启。"));}
+      else if(e.error==="language-not-supported"){siOn=false;clearTimeout(siWatch);if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("❌ 这台手机没装泰语听写：设置→通用→键盘→听写语言，勾选泰语后重试。");}
+      else if(e.error==="audio-capture"){siSetStatus("❌ 麦克风被占用/没启动，关掉其他录音App，锁屏再解锁后重试。");}
       else if(e.error!=="no-speech"&&e.error!=="aborted"){siSetStatus("识别中断（"+e.error+"），正在自动重连…");}
     };
-    siRec.onend=()=>{siFlush();if(siOn)setTimeout(start,350);};
+    siRec.onend=()=>{siFlush();if(siOn&&siRestarts<200){siRestarts++;setTimeout(start,400);}};
     try{siRec.start();}catch(e){if(siOn)setTimeout(start,1000);}
   };
   start();
