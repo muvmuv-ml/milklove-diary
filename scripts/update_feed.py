@@ -43,6 +43,16 @@ Dedup by URL, newest first, cap feed 60, updatedAt Beijing time.
    as .mp4 when <=40MB), the cover is only the poster, and the site plays
    the video inline with a 保存视频 button instead of 保存原图. Mixed
    carousels keep image/video order in item["media"].
+11. MULTI-IMAGE COMPLETENESS (Kim 2026-12-24, after a 4-photo Xiaohongshu
+   post went up with only 1 photo): every post's media count is checked
+   against the source row (childPosts / carousel count / media list).
+   If fewer were fetched than the source has, the item is flagged
+   mediaIncomplete with mediaExpected/mediaMissing, its summary says
+   plainly how many are missing and that backfill continues, and later
+   runs keep retrying (merge upgrades an item when a fuller fetch lands,
+   backfill_media re-resolves incomplete X/TikTok items, audit_feed
+   re-checks the whole feed incl. manual entries). Never silently
+   publish 1 photo of a multi-photo post as if it were complete.
 """
 import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
@@ -185,7 +195,7 @@ def all_imgs(r):
     for k in ("displayUrl", "imageUrl", "dynamicCover", "coverUrl",
               "thumbnailUrl", "media_url_https", "preview_image_url"):
         add(r.get(k))
-    return out[:10]
+    return out[:20]
 
 def _is_url(u):
     return isinstance(u, str) and u.startswith("http")
@@ -258,7 +268,7 @@ def all_media(r):
                 add_vid(v, c.get("displayUrl") or c.get("imageUrl"))
             else:
                 add_img(c.get("displayUrl") or c.get("imageUrl"))
-        return out[:10]
+        return out[:20]
     # X extended entities carry the real mp4 variants.
     ext = r.get("extendedEntities") or r.get("extended_entities") or {}
     if isinstance(ext, dict) and ext.get("media"):
@@ -272,15 +282,112 @@ def all_media(r):
             else:
                 add_img(poster)
         if out:
-            return out[:10]
+            return out[:20]
     v = video_url_of(r)
     if v or is_video_row(r):
         add_vid(v, first_img(r))
         return out
     for u in all_imgs(r):
         add_img(u)
-    return out[:10]
+    return out[:20]
 
+
+
+def expected_media_count(r):
+    """How many media items the SOURCE post has, from its own row fields
+    (childPosts, carousel/media counts, media lists). None if unknown.
+    Used to catch a multi-photo post fetched with only some photos."""
+    if not isinstance(r, dict):
+        return None
+    counts = []
+    for k in ("carouselMediaCount", "carousel_media_count", "mediaCount",
+              "media_count", "childCount", "imageCount", "photoCount",
+              "imagesCount", "media_count_total"):
+        v = r.get(k)
+        if isinstance(v, int) and v > 0:
+            counts.append(v)
+    for k in ("childPosts", "carouselMedia", "carousel_media", "images",
+              "photos"):
+        v = r.get(k)
+        if isinstance(v, list) and v:
+            counts.append(len(v))
+    ext = r.get("extendedEntities") or r.get("extended_entities") or {}
+    if isinstance(ext, dict) and isinstance(ext.get("media"), list) and ext["media"]:
+        counts.append(len(ext["media"]))
+    if isinstance(r.get("mediaDetails"), list) and r["mediaDetails"]:
+        counts.append(len(r["mediaDetails"]))
+    return max(counts) if counts else None
+
+def actual_media_count(it):
+    """Media actually stored on a feed item (images+videos, deduped
+    across media/imgs/videos representations)."""
+    media = it.get("media") or []
+    if media:
+        return len(media)
+    imgs = len(it.get("imgs") or [])
+    vids = len(it.get("videos") or [])
+    if imgs or vids:
+        return imgs + vids
+    return 1 if it.get("img") else 0
+
+_MISSING_NOTE = re.compile(r"\s*⚠️原帖共\d+个媒体，已同步\d+个，还缺\d+个，正在补抓。?")
+
+def mark_media_completeness(it, expected=None):
+    """Flag an item whose fetched media is fewer than the source post's,
+    and say so in its summary. Clears the flag+note once complete.
+    Returns True if the item changed."""
+    if expected is None:
+        expected = it.get("mediaExpected")
+    if not expected:
+        return False
+    actual = actual_media_count(it)
+    changed = False
+    if it.get("mediaExpected") != expected:
+        it["mediaExpected"] = expected; changed = True
+    summary = _MISSING_NOTE.sub("", it.get("summary") or "")
+    if actual < expected:
+        missing = expected - actual
+        if it.get("mediaMissing") != missing or not it.get("mediaIncomplete"):
+            changed = True
+        it["mediaMissing"] = missing
+        it["mediaIncomplete"] = True
+        note = f"⚠️原帖共{expected}个媒体，已同步{actual}个，还缺{missing}个，正在补抓。"
+        new_summary = (summary.rstrip() + " " + note).strip()
+        if new_summary != it.get("summary"):
+            it["summary"] = new_summary; changed = True
+        print(f"MEDIA INCOMPLETE {it.get('url')}: {actual}/{expected}, "
+              f"missing {missing}", file=sys.stderr)
+    else:
+        if it.pop("mediaIncomplete", None) is not None: changed = True
+        if it.pop("mediaMissing", None) is not None: changed = True
+        if summary != it.get("summary"):
+            it["summary"] = summary; changed = True
+    return changed
+
+def audit_feed(data):
+    """Re-check every feed item (incl. manual entries like Xiaohongshu)
+    for multi-media completeness. Expected count comes from the item's
+    mediaExpected, else from a claimed count in its title/summary
+    (e.g. '发 4 张图' / '6 图帖子'). Returns list of incomplete items."""
+    incomplete = []
+    for it in data.get("feed", []):
+        expected = it.get("mediaExpected")
+        if not expected:
+            txt = f"{it.get('title','')} {it.get('summary','')}"
+            claimed = [int(n) for n in re.findall(
+                r"(\d+)\s*(?:张图|图帖|图|个媒体)", txt)]
+            expected = max(claimed) if claimed else None
+        if expected:
+            mark_media_completeness(it, expected)
+        if it.get("mediaIncomplete"):
+            incomplete.append(it)
+    if incomplete:
+        data.setdefault("autoState", {})["mediaIncomplete"] = [
+            {"url": it.get("url"), "expected": it.get("mediaExpected"),
+             "missing": it.get("mediaMissing")} for it in incomplete]
+    elif "autoState" in data:
+        data["autoState"].pop("mediaIncomplete", None)
+    return incomplete
 
 def download_media(url, media):
     """Download media into feed-media/ (Actions only, where git can commit
@@ -331,7 +438,7 @@ def download_media(url, media):
             out.append(m)
     return out
 
-def item(who, platform, handle, text, url, ts=None, img=None, imgs=None, media=None):
+def item(who, platform, handle, text, url, ts=None, img=None, imgs=None, media=None, expected=None):
     text = (text or "").strip()
     epoch = parse_ts(ts)
     date = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d") if epoch \
@@ -366,6 +473,7 @@ def item(who, platform, handle, text, url, ts=None, img=None, imgs=None, media=N
             it["img"] = vids[0]["poster"]  # poster only, never 保存原图
     elif img:
         it["img"] = img
+    mark_media_completeness(it, expected)
     return it
 
 def first_img(r):
@@ -445,7 +553,7 @@ def src_ig_posts(token):
         url = r.get("url") or r.get("permalink")
         if url and h in IG and recent(r.get("timestamp")):
             out.append(item(IG[h], "IG 帖子", h, r.get("caption"), url,
-                            r.get("timestamp"), first_img(r), all_imgs(r), all_media(r)))
+                            r.get("timestamp"), first_img(r), all_imgs(r), all_media(r), expected_media_count(r)))
     return out, len(rows)
 
 def src_ig_stories(token):
@@ -486,7 +594,7 @@ def src_ig_stories(token):
         when = datetime.fromtimestamp(epoch, SH).strftime("%Y-%m-%d %H:%M") \
             if epoch else ""
         who = IG[h]
-        it = item(who, "IG 快拍", h, text, url, ts, first_img(r), all_imgs(r), all_media(r))
+        it = item(who, "IG 快拍", h, text, url, ts, first_img(r), all_imgs(r), all_media(r), expected_media_count(r))
         it["title"] = f"{who} 快拍" + (f"：{text[:40]}" if text else "")
         bits = [f"{who} 于 {when}（北京时间）发布快拍" if when
                 else f"{who} 发布了新快拍"]
@@ -535,7 +643,7 @@ def src_ig_mentions(token):
         who = "MilkLove" if {"panly.v", "loverrukk"} <= set(hit) \
             else targets[hit[0]]
         it = item(who, "IG 帖子", owner, (r.get("caption") or "").strip(),
-                  url, r.get("timestamp"), first_img(r), all_imgs(r), all_media(r))
+                  url, r.get("timestamp"), first_img(r), all_imgs(r), all_media(r), expected_media_count(r))
         text = (r.get("caption") or "").strip()
         it["title"] = f"@{owner} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"IG 帖子 @{owner}（艾特 {'、'.join('@' + h for h in hit)}）"
@@ -696,16 +804,20 @@ def backfill_media(data, token):
         url = it.get("url") or ""
         if x_done >= 5:
             break
-        if "/status/" in url and not it.get("media") and not it.get("imgs"):
+        if "/status/" in url and (not it.get("media") and not it.get("imgs")
+                                  or it.get("mediaIncomplete")):
             if now - int(tried.get(url) or 0) < 6 * 3600:
                 continue
             tried[url] = now
             x_done += 1
-            if _apply_media(it, resolve_x_media(url)):
+            got = resolve_x_media(url)
+            if len(got) > actual_media_count(it) and _apply_media(it, got):
                 filled += 1
+                mark_media_completeness(it)
                 print("backfilled X media:", url)
     tt = [it for it in data.get("feed", [])
-          if "tiktok.com" in (it.get("url") or "") and not _playable(it)
+          if "tiktok.com" in (it.get("url") or "")
+          and (not _playable(it) or it.get("mediaIncomplete"))
           and now - int(tried.get(it["url"]) or 0) >= 25 * 60][:3]
     for it in list(tt):
         tried[it["url"]] = now
@@ -777,7 +889,7 @@ def src_x(token):
                    r.get("content") or "").strip()
         if h in XMAP:
             out.append(item(XMAP[h], "X", h, text, url, ts, first_img(r),
-                            all_imgs(r), all_media(r) or resolve_x_media(url)))
+                            all_imgs(r), all_media(r) or resolve_x_media(url), expected_media_count(r)))
             continue
         if not worthy_tag(r, h):
             continue
@@ -786,7 +898,7 @@ def src_x(token):
             continue
         who = "MilkLove" if {"panlyyy", "loverrukk"} <= set(hit) \
             else XMAP[hit[0]]
-        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r), all_media(r) or resolve_x_media(url))
+        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r), all_media(r) or resolve_x_media(url), expected_media_count(r))
         it["title"] = f"@{h} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"X @{h}（艾特 {'、'.join('@' + x for x in hit)}）"
         out.append(it)
@@ -811,7 +923,7 @@ def src_tiktok(token):
                 media = resolve_tiktok_media(url) or media
             out.append(item(TT[h], "TikTok", h,
                             r.get("text") or r.get("desc"), url, ts,
-                            first_img(r), all_imgs(r), media))
+                            first_img(r), all_imgs(r), media, expected_media_count(r)))
     return out, len(rows)
 
 # ---------------------------------------------------------------- git sync
@@ -859,6 +971,7 @@ def merge(data, fresh):
         if old is None:
             continue
         if i.get("media") and (not old.get("media")
+                               or len(i["media"]) > actual_media_count(old)
                                or (i.get("videos") and not _playable(old))):
             old["media"] = i["media"]
             if i.get("videos"):
@@ -876,6 +989,9 @@ def merge(data, fresh):
             backfilled += 1
         elif i.get("img") and not old.get("img"):
             old["img"] = i["img"]
+            backfilled += 1
+        if mark_media_completeness(old, i.get("mediaExpected")
+                                   or old.get("mediaExpected")):
             backfilled += 1
         # Earlier run stored raw foreign text (translation failed then):
         # now that translation succeeded, swap in Chinese + original.
@@ -983,6 +1099,10 @@ def main():
             commit_push("auto: backfill X/TikTok original media")
     except Exception as e:
         print(f"media backfill FAILED: {e}", file=sys.stderr)
+    incomplete = audit_feed(data)
+    if incomplete:
+        print(f"media incomplete: {len(incomplete)} item(s) still missing "
+              f"media, will keep backfilling", file=sys.stderr)
     state["lastCheck"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M:%S 北京时间")
     state["lastFailures"] = failures
     save(data)
@@ -992,4 +1112,16 @@ def main():
     sys.exit(1 if "IG posts" in failures else 0)
 
 if __name__ == "__main__":
-    main()
+    if "--audit" in sys.argv:
+        with open(DATA, encoding="utf-8") as f:
+            _data = json.load(f)
+        _inc = audit_feed(_data)
+        save(_data)
+        for _it in _inc:
+            print(f"INCOMPLETE {_it.get('date')} {_it.get('title')} "
+                  f"{actual_media_count(_it)}/{_it.get('mediaExpected')} "
+                  f"missing {_it.get('mediaMissing')} {_it.get('url')}")
+        print(f"audit: {len(_data.get('feed', []))} feed items, "
+              f"{len(_inc)} incomplete")
+    else:
+        main()

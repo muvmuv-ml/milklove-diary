@@ -65,7 +65,7 @@
       "title": "Love 小红书新帖：🎄",
       "titleEn": "Love on Xiaohongshu: 🎄",
       "titleTh": "Love โพสต์ Xiaohongshu: 🎄",
-      "summary": "Love 于 2026-12-24 凌晨约 00:51（北京时间）在小红书发 4 张图，文案只有「🎄」。首图是长棕发自拍，黑色露肩毛绒边上衣，戴金戒指。",
+      "summary": "Love 于 2026-12-24 凌晨约 00:51（北京时间）在小红书发 4 张图，文案只有「🎄」。首图是长棕发自拍，黑色露肩毛绒边上衣，戴金戒指。 ⚠️原帖共4个媒体，已同步1个，还缺3个，正在补抓。",
       "summaryEn": "Around 00:51 on Dec 24, 2026 (Beijing time), Love posted 4 photos on Xiaohongshu with only \"🎄\" as the caption. The first photo is a long brown-hair selfie in a black off-shoulder fuzzy-trim top with a gold ring.",
       "summaryTh": "24 ธ.ค. 2026 เวลาประมาณ 00:51 (เวลาปักกิ่ง) Love โพสต์ 4 รูปใน Xiaohongshu แคปชั่นมีแค่ \"🎄\" รูปแรกเป็นเซลฟี่ผมยาวสีน้ำตาล เสื้อเปิดไหล่สีดำแต่งขนฟู แหวนทอง",
       "url": "https://www.xiaohongshu.com/discovery/item/6b2bf6c30000000033035381",
@@ -86,7 +86,10 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/1.jpg"
         }
       ],
-      "ts": 1798044660
+      "ts": 1798044660,
+      "mediaExpected": 4,
+      "mediaMissing": 3,
+      "mediaIncomplete": true
     },
     {
       "date": "2026-12-23",
@@ -819,7 +822,8 @@
           "s": "feed-media/c219093ac3/6.jpg",
           "f": "feed-media/c219093ac3/6.jpg"
         }
-      ]
+      ],
+      "mediaExpected": 6
     },
     {
       "date": "2026-12-23",
@@ -865,7 +869,8 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-ep14-20261223/5-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/gmmtv-ep14-20261223/5.jpg"
         }
-      ]
+      ],
+      "mediaExpected": 5
     },
     {
       "date": "2026-12-23",
@@ -3054,14 +3059,14 @@
     }
   ],
   "autoState": {
-    "ig_posts": 1798089067,
-    "lastCheck": "2026-12-24 13:11:28 北京时间",
+    "ig_posts": 1798088761,
+    "lastCheck": "2026-12-24 13:06:53 北京时间",
     "lastSource": "X",
-    "ig_stories": 1798089080,
+    "ig_stories": 1798088806,
     "ig_mentions": 1798087892,
     "tiktok": 1798088248,
     "lastFailures": [],
-    "x": 1798089088,
+    "x": 1798088811,
     "mediaBackfillTried": {
       "https://x.com/gmmtv/status/2135751383307710522": 1798083714,
       "https://x.com/gmmtv/status/2135745699157553560": 1798083714,
@@ -3078,6 +3083,13 @@
       "https://x.com/muvmuv_gmmtv/status/2135601416383386086": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7722068596616137985": 1798084916,
       "https://www.tiktok.com/@muvmuv.gmmtv/video/7718269265966664981": 1798084916
-    }
+    },
+    "mediaIncomplete": [
+      {
+        "url": "https://www.xiaohongshu.com/discovery/item/6b2bf6c30000000033035381",
+        "expected": 4,
+        "missing": 3
+      }
+    ]
   }
 }
