@@ -682,7 +682,7 @@ def backfill_media(data, token):
                 print("backfilled X media:", url)
     tt = [it for it in data.get("feed", [])
           if "tiktok.com" in (it.get("url") or "") and not _playable(it)
-          and now - int(tried.get(it["url"]) or 0) >= 6 * 3600][:3]
+          and now - int(tried.get(it["url"]) or 0) >= 25 * 60][:3]
     if tt and token:
         for it in tt:
             tried[it["url"]] = now
@@ -691,13 +691,17 @@ def backfill_media(data, token):
                                         "clockworks/tiktok-scraper"),
                          {"postURLs": [it["url"] for it in tt],
                           "shouldDownloadVideos": False}, token)
-            by_url = {}
-            for r in rows:
-                if isinstance(r, dict):
-                    by_url[(r.get("webVideoUrl") or r.get("url") or "")
-                           .split("?")[0].rstrip("/")] = r
+            print(f"tiktok backfill rows: {len(rows)}")
             for it in tt:
-                r = by_url.get(it["url"].split("?")[0].rstrip("/"))
+                vid = re.search(r"/video/(\d+)", it["url"]).group(1)
+                r = next((r for r in rows if isinstance(r, dict) and
+                          vid in str(r.get("webVideoUrl") or r.get("url")
+                                     or r.get("id") or "")), None)
+                if r is None and len(rows) == len(tt):
+                    r = rows[tt.index(it)] if isinstance(rows[tt.index(it)], dict) else None
+                if r:
+                    print("tiktok row keys:", sorted(r.keys())[:30],
+                          "videoMeta:", bool(r.get("videoMeta")))
                 if r and _apply_media(it, all_media(r)):
                     filled += 1
                     print("backfilled TikTok video:", it["url"])
