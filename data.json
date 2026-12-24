@@ -2971,14 +2971,12 @@
   ],
   "autoState": {
     "ig_posts": 1798084571,
-    "lastCheck": "2026-12-24 11:57:16 北京时间",
+    "lastCheck": "2026-12-24 11:57:47 北京时间",
     "lastSource": "TikTok",
     "ig_stories": 1798084594,
     "ig_mentions": 1798084337,
     "tiktok": 1798084636,
-    "lastFailures": [
-      "X"
-    ],
+    "lastFailures": [],
     "x": 1798084600,
     "mediaBackfillTried": {
       "https://x.com/gmmtv/status/2135751383307710522": 1798083714,
