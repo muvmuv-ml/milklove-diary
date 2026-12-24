@@ -200,6 +200,16 @@ def all_imgs(r):
 def _is_url(u):
     return isinstance(u, str) and u.startswith("http")
 
+def pick_variant(variants):
+    """Phone-playable mp4 variant: highest bitrate <=3Mbps (720p-ish).
+    The top variant can be 4K/150MB, which iOS shows as black screen
+    with a slashed play icon and can never be stored in the repo."""
+    vs=[v for v in variants if isinstance(v,dict) and _is_url(v.get("url"))]
+    if not vs: return None
+    vs.sort(key=lambda v: v.get("bitrate") or 0)
+    ok=[v for v in vs if 0 < (v.get("bitrate") or 0) <= 3000000]
+    return (ok[-1] if ok else vs[0])["url"]
+
 def video_url_of(r):
     """Direct mp4 URL of a row/child across IG / X / TikTok shapes."""
     if not isinstance(r, dict):
@@ -224,8 +234,7 @@ def video_url_of(r):
                     and ("mp4" in str(v.get("content_type") or "")
                          or ".mp4" in v["url"])]
         if variants:
-            variants.sort(key=lambda v: v.get("bitrate") or 0, reverse=True)
-            return variants[0]["url"]
+            return pick_variant(variants)
     for k in ("mediaUrls", "media_urls"):
         for u in r.get(k) or []:
             if _is_url(u) and ".mp4" in u.split("?")[0]:
@@ -677,9 +686,8 @@ def _media_from_details(details):
                     and ("mp4" in str(v.get("content_type") or "")
                          or ".mp4" in v["url"])]
         if variants or str(m.get("type") or "").lower() in ("video", "animated_gif"):
-            variants.sort(key=lambda v: v.get("bitrate") or 0, reverse=True)
             out.append({"type": "video",
-                        "src": variants[0]["url"] if variants else "",
+                        "src": pick_variant(variants) or "",
                         "poster": poster or ""})
         elif _is_url(poster):
             # pbs.twimg original size for 保存原图
@@ -720,8 +728,11 @@ def resolve_x_media(url):
             if _is_url(p.get("url")):
                 out.append({"type": "image", "s": p["url"], "f": p["url"]})
         for v in fx.get("videos") or []:
-            if _is_url(v.get("url")):
-                out.append({"type": "video", "src": v["url"],
+            fmts=[f for f in v.get("formats") or []
+                  if isinstance(f,dict) and f.get("container")=="mp4"]
+            src=pick_variant(fmts) or v.get("url")
+            if _is_url(src):
+                out.append({"type": "video", "src": src,
                             "poster": v.get("thumbnail_url") or ""})
         return out
     except Exception as e:
@@ -804,14 +815,18 @@ def backfill_media(data, token):
         url = it.get("url") or ""
         if x_done >= 5:
             break
+        remote_vid=any((m.get("src") or "").startswith("http")
+                       for m in it.get("media") or []
+                       if isinstance(m,dict) and m.get("type")=="video")
         if "/status/" in url and (not it.get("media") and not it.get("imgs")
-                                  or it.get("mediaIncomplete")):
+                                  or it.get("mediaIncomplete") or remote_vid):
             if now - int(tried.get(url) or 0) < 6 * 3600:
                 continue
             tried[url] = now
             x_done += 1
             got = resolve_x_media(url)
-            if len(got) > actual_media_count(it) and _apply_media(it, got):
+            if got and (len(got) > actual_media_count(it) or remote_vid) \
+                    and _apply_media(it, got):
                 filled += 1
                 mark_media_completeness(it)
                 print("backfilled X media:", url)

@@ -1215,6 +1215,7 @@ function bindPage(){
     ["favs","joined","checkins","likeSince","tripPlan","merch","manualTrips","homeCity"].forEach(k=>store.del(k));
     render();toast(t().cleared)});
 }
+document.addEventListener("error",e=>{const v=e.target;if(v&&v.tagName==="VIDEO"&&v.poster&&!v.dataset.fbk){v.dataset.fbk=1;const img=document.createElement("img");img.src=v.poster;img.alt="";img.loading="lazy";img.style.cssText="width:100%;display:block";v.replaceWith(img)}},true);
 /* global clicks: nav, fav, join, merch delete */
 document.addEventListener("click",async e=>{
   const save=e.target.closest("[data-save]");
