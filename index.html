@@ -789,12 +789,16 @@ function liveHTML(){
   const watch=lang==="en"?"Watch on ":lang==="th"?"ดูที่ ":"去看直播 · ";
   const links=(it.watch||[]).map(w=>`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(watch+w.name)} ↗</a>`).join("");
   const src=it.url?`<p style="font-size:12.5px"><a href="${esc(it.url)}" target="_blank" rel="noopener">${lang==="en"?"Official post":lang==="th"?"โพสต์ทางการ":"官方原帖"} ↗</a></p>`:"";
-  const embedSrc=it.embed||"https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";
-  const embed=`<div class="live-embed"><iframe id="liveEmbed" src="${esc(embedSrc)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="embed-rail l"></div><div class="embed-rail r"></div><button class="embed-play" id="embedPlay" onclick="enableEmbed()">▶ 点这里播放直播</button></div><div class="live-links"><button class="btn" onclick="testThaiLive()">🧪 先试泰语直播同声翻译</button><button class="btn" onclick="lockEmbed()">🔓 恢复页面滑动</button><button class="btn" onclick="backLive()">↩ 回到 GMMTV 直播</button></div>`;
+  const gmmtvEmbed=it.embed||"https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";
+  const testEmbed="https://www.youtube.com/embed/SLuouXT1NCk?autoplay=0&playsinline=1&cc_load_policy=1&hl=zh-Hans";
+  const started=Date.now()>=it._start;
+  const embedSrc=started?gmmtvEmbed:testEmbed;
+  const nowLabel=started?"🔴 现在画面：GMMTV 直播，下面翻译就是这个画面的":"🧪 现在画面：Thai PBS 泰语新闻测试直播，下面翻译就是这个画面的。22:30 开播自动切到 GMMTV";
+  const embed=`<p id="liveNowLabel" style="font-weight:800;color:#c2185b;margin:12px 0 0">${nowLabel}</p><div class="live-embed"><iframe id="liveEmbed" src="${esc(embedSrc)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="embed-rail l"></div><div class="embed-rail r"></div><button class="embed-play" id="embedPlay" onclick="enableEmbed()">▶ 点这里播放直播</button></div><div class="live-links"><button class="btn" onclick="testThaiLive()">🧪 先试泰语直播同声翻译</button><button class="btn" onclick="lockEmbed()">🔓 恢复页面滑动</button><button class="btn" onclick="backLive()">↩ 回到 GMMTV 直播</button></div>`;
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
   const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"服务端翻译滚动显示在这里，约每分钟更新，主屏幕版直接看。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
-  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端 v31）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端听直播泰语转中文推到这里滚动显示，约慢 5 秒左右。</p><div class="si-status" id="siStatus"></div></div>`;
+  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端 v32）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端听直播泰语转中文推到这里滚动显示，约慢 5 秒左右。</p><div class="si-status" id="siStatus"></div></div>`;
   const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>${si}`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
@@ -839,8 +843,9 @@ async function siTranslate(th){
 function siTest(){siSetStatus("正在测试翻译接口…");siTranslate("สวัสดีค่ะ นี่คือการทดสอบแปลภาษาไทยเป็นภาษาจีน");}
 function enableEmbed(){const f=document.getElementById("liveEmbed"),b=document.getElementById("embedPlay");if(f)f.style.pointerEvents="auto";if(b)b.style.display="none";siSetStatus("播放器可操作了。滑不动时点下面「恢复页面滑动」。");}
 function lockEmbed(){const f=document.getElementById("liveEmbed"),b=document.getElementById("embedPlay");if(f)f.style.pointerEvents="none";if(b){b.style.display="block";b.textContent="▶ 操作播放器";}document.documentElement.style.overflow="";document.body.style.overflow="";siSetStatus("已恢复滑动。");}
-function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/guuMF18V1ns?autoplay=1&playsinline=1&cc_load_policy=1&hl=zh-Hans";lockEmbed();siSetStatus("已切到泰语新闻直播并自动播放。声音外放开大，再点开启同声翻译。");}}
-function backLive(){lockEmbed();const f=document.getElementById("liveEmbed"); if(f)f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";}
+function setLiveLabel(t){const e=document.getElementById("liveNowLabel");if(e)e.textContent=t;}
+function testThaiLive(){const f=document.getElementById("liveEmbed"); if(f){f.src="https://www.youtube.com/embed/SLuouXT1NCk?autoplay=1&playsinline=1&cc_load_policy=1&hl=zh-Hans";lockEmbed();setLiveLabel("🧪 现在画面：Thai PBS 泰语新闻测试直播，下面翻译就是这个画面的。22:30 开播自动切到 GMMTV");siSetStatus("已切到 Thai PBS 泰语新闻直播，下面翻译就是这个画面的。");}}
+function backLive(){lockEmbed();const f=document.getElementById("liveEmbed"); if(f)f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";setLiveLabel("🔴 现在画面：GMMTV 直播（未开播时可能显示不能观看），下面翻译开播后对应这个画面");}
 function toggleSI(){
   const btn=document.getElementById("siBtn");
   if(siOn){siOn=false;clearTimeout(siWatch);try{siRec&&siRec.abort()}catch(e){} if(btn)btn.textContent="🎙 开启同声翻译"; siSetStatus("已停止。"); return;}
@@ -895,6 +900,8 @@ function tickLive(){
   const el=document.getElementById("liveCount"), badge=document.getElementById("liveBadge");
   if(!el)return;
   if(diff<=0){
+    const f=document.getElementById("liveEmbed");
+    if(f&&f.src.indexOf("SLuouXT1NCk")>=0){f.src="https://www.youtube.com/embed/live_stream?channel=UC8BzJM6_VbZTdiNLD4R1jxQ&autoplay=1&playsinline=1&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-Hans";setLiveLabel("🔴 现在画面：GMMTV 直播，下面翻译就是这个画面的");}
     el.textContent=lang==="en"?"🔴 Live now! Watch above":lang==="th"?"🔴 กำลังไลฟ์! ดูด้านบนเลย":"🔴 正在直播！就在上面看";
     if(badge)badge.textContent="🔴 LIVE NOW";
     return;
@@ -1704,7 +1711,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(f
     window.addEventListener("load",async()=>{
       try{
         /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
-        const reg=await navigator.serviceWorker.register("sw.js?v=31",{updateViaCache:"none"});
+        const reg=await navigator.serviceWorker.register("sw.js?v=32",{updateViaCache:"none"});
         const check=()=>reg.update().catch(()=>{});
         check();
         document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
@@ -1755,7 +1762,7 @@ async function pushReg(){
      yet (or failed), .ready never resolves and the button looks dead on Android.
      Register explicitly, with a timeout so we can surface a real error. */
   let reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=31",{updateViaCache:"none"});
+  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=32",{updateViaCache:"none"});
   if(!reg.active){
     await Promise.race([
       navigator.serviceWorker.ready,
