@@ -1,7 +1,7 @@
-/* MilkLove日记 PWA service worker v11: always fetch fresh (bypass HTTP cache), cache only as offline fallback.
+/* MilkLove日记 PWA service worker v12: always fetch fresh (bypass HTTP cache), cache only as offline fallback.
    GitHub Pages serves max-age=600, so a plain fetch(req) can return a 10-minute-old page;
    cache:"no-store" forces a real network request so UI updates appear without reinstalling. */
-const CACHE="milklove-v11";
+const CACHE="milklove-v12";
 const SHELL=["./","index.html","manifest.webmanifest","icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(
@@ -33,9 +33,12 @@ self.addEventListener("push",e=>{
   let d={};
   try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():""}}
   const title=d.title||"MilkLove日记";
+  /* Android Chrome needs PNG icon/badge (SVG is ignored / can suppress the
+     notification), so never fall back to icon.svg here. */
+  const ICON_PNG="https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/icon-192.png";
   e.waitUntil(self.registration.showNotification(title,{
-    body:d.body||"", icon:d.icon||"icon.svg", badge:d.icon||"icon.svg",
-    tag:"milklove-feed", renotify:true,
+    body:d.body||"", icon:d.icon||ICON_PNG, badge:ICON_PNG,
+    tag:"milklove-feed", renotify:true, vibrate:[120,60,120],
     data:{url:d.url||"./"}
   }));
 });
@@ -49,9 +52,19 @@ self.addEventListener("notificationclick",e=>{
 });
 self.addEventListener("pushsubscriptionchange",e=>{
   /* Browser rotated the subscription: resubscribe with the same key and tell the server. */
-  const key=e.oldSubscription&&e.oldSubscription.options&&e.oldSubscription.options.applicationServerKey;
+  let key=e.oldSubscription&&e.oldSubscription.options&&e.oldSubscription.options.applicationServerKey;
   e.waitUntil((async()=>{
     try{
+      if(!key){
+        /* Some Android browsers rotate without handing back the old key:
+           fetch the server's current VAPID public key instead of giving up. */
+        const r=await fetch(PUSH_FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:PUSH_KEY,Authorization:"Bearer "+PUSH_KEY},
+          body:JSON.stringify({action:"publicKey"})});
+        const j=await r.json();
+        const s=j.publicKey,pad="=".repeat((4-s.length%4)%4);
+        const b=atob((s+pad).replace(/-/g,"+").replace(/_/g,"/"));
+        key=new Uint8Array(b.length);for(let i=0;i<b.length;i++)key[i]=b.charCodeAt(i);
+      }
       const sub=await self.registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
       await fetch(PUSH_FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:PUSH_KEY,Authorization:"Bearer "+PUSH_KEY},
         body:JSON.stringify({action:"subscribe",subscription:sub.toJSON(),lang:"zh"})});
