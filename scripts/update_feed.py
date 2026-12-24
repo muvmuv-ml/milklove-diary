@@ -589,7 +589,7 @@ def resolve_x_media(url):
         data = http_json(
             f"https://cdn.syndication.twimg.com/tweet-result?id={tid}"
             f"&lang=en&token={_x_token(tid)}",
-            {"User-Agent": "Mozilla/5.0"}, timeout=20)
+            {"User-Agent": "Mozilla/5.0"}, timeout=8)
         media = _media_from_details(data.get("mediaDetails"))
         if media:
             return media
@@ -603,7 +603,7 @@ def resolve_x_media(url):
     try:
         handle = re.search(r"x\.com/([^/]+)/status/", url).group(1)
         data = http_json(f"https://api.fxtwitter.com/{handle}/status/{tid}",
-                         {"User-Agent": "Mozilla/5.0"}, timeout=20)
+                         {"User-Agent": "Mozilla/5.0"}, timeout=8)
         fx = (data.get("tweet") or {}).get("media") or {}
         out = []
         for p in fx.get("photos") or []:
@@ -619,7 +619,7 @@ def resolve_x_media(url):
     try:
         handle = re.search(r"x\.com/([^/]+)/status/", url).group(1)
         data = http_json(f"https://api.vxtwitter.com/{handle}/status/{tid}",
-                         {"User-Agent": "Mozilla/5.0"}, timeout=20)
+                         {"User-Agent": "Mozilla/5.0"}, timeout=8)
         out = []
         for m in data.get("media_extended") or []:
             if not isinstance(m, dict) or not _is_url(m.get("url")):
@@ -667,12 +667,16 @@ def backfill_media(data, token):
     tried = state.setdefault("mediaBackfillTried", {})
     now = int(time.time())
     filled = 0
+    x_done = 0
     for it in data.get("feed", []):
         url = it.get("url") or ""
+        if x_done >= 5:
+            break
         if "/status/" in url and not it.get("media") and not it.get("imgs"):
             if now - int(tried.get(url) or 0) < 6 * 3600:
                 continue
             tried[url] = now
+            x_done += 1
             if _apply_media(it, resolve_x_media(url)):
                 filled += 1
                 print("backfilled X media:", url)
