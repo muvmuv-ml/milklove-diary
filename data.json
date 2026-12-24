@@ -6,7 +6,7 @@
       "title": "Muv 快拍：转发 GMMTV Live House 今晚直播 Reel",
       "titleEn": "Muv story: resharing GMMTV Live House tonight Reel",
       "titleTh": "สตอรี่ Muv: แชร์ Reel GMMTV Live House คืนนี้",
-      "summary": "Muv 于 2026-12-24 22:25（北京时间）转发 GMMTV（@gmmtv）22:22 发布的 Reel：Tay 与 Junior 带 Polcasan、Babii、King Man、Any、Muvmuv、Permpoon、Tomafox、Wesley、Domiia 一排吉祥物给大家送年末祝福，喊大家多来见面。Muv 戴红色尖顶帽站在主持人身后。GMMTV Live House 每周二、周四曼谷时间 21:30（北京时间 22:30）在 YouTube 和 TikTok : GMMTV 直播，今晚这场已开播。封面已放站内。⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
+      "summary": "Muv 于 2026-12-24 22:25（北京时间）转发 GMMTV（@gmmtv）22:22 发布的 Reel：Tay 与 Junior 带 Polcasan、Babii、King Man、Any、Muvmuv、Permpoon、Tomafox、Wesley、Domiia 一排吉祥物给大家送年末祝福，喊大家多来见面。Muv 戴红色尖顶帽站在主持人身后。GMMTV Live House 每周二、周四曼谷时间 21:30（北京时间 22:30）在 YouTube 和 TikTok : GMMTV 直播，今晚这场已开播。封面已放站内。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
       "summaryEn": "Muv reshared GMMTV's (@gmmtv) Reel at 22:25 on Dec 24, 2026 (Beijing time): Tay and Junior with mascots Polcasan, Babii, King Man, Any, Muvmuv, Permpoon, Tomafox, Wesley and Domiia sending year-end wishes. GMMTV Live House streams Tuesdays and Thursdays 21:30 Bangkok time (22:30 Beijing) on YouTube and TikTok: GMMTV; tonight's show is live. Cover in-site; original video being fetched.",
       "summaryTh": "24 ธ.ค. 2026 เวลา 22:25 (เวลาปักกิ่ง) Muv แชร์ Reel ของ GMMTV (@gmmtv) เตและจูเนียร์พาหลานๆ Polcasan, Babii, King Man, Any, Muvmuv, Permpoon, Tomafox, Wesley และ Domiia มามอบความสุขส่งท้ายปี GMMTV Live House ทุกวันอังคารและพฤหัสบดี เวลา 21:30 น. ทาง YouTube และ TikTok : GMMTV",
       "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4059266935715197266",
@@ -6184,7 +6184,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-24 22:41:04 北京时间",
+    "lastCheck": "2026-12-24 22:56:20 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6308,6 +6308,11 @@
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4059266935715197266",
+        "expected": 1,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
         "expected": 1,
