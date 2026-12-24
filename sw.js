@@ -1,7 +1,7 @@
-/* MilkLove日记 PWA service worker v12: always fetch fresh (bypass HTTP cache), cache only as offline fallback.
+/* MilkLove日记 PWA service worker v13: always fetch fresh (bypass HTTP cache), cache only as offline fallback.
    GitHub Pages serves max-age=600, so a plain fetch(req) can return a 10-minute-old page;
    cache:"no-store" forces a real network request so UI updates appear without reinstalling. */
-const CACHE="milklove-v12";
+const CACHE="milklove-v13";
 const SHELL=["./","index.html","manifest.webmanifest","icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(
@@ -71,3 +71,26 @@ self.addEventListener("pushsubscriptionchange",e=>{
     }catch(_){}
   })());
 });
+
+/* ---------- periodic check (Android backup, no FCM needed) ---------- */
+/* Installed PWAs on Chromium Android get woken by the OS at most ~daily.
+   Compare data.json updatedAt with the last one we stored; notify locally. */
+async function periodicCheck(){
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)return;
+    const d=await r.json();
+    const cache=await caches.open("milklove-meta");
+    const prev=await cache.match("last-updated").then(x=>x?x.text():"").catch(()=>"");
+    await cache.put("last-updated",new Response(d.updatedAt||""));
+    if(prev&&d.updatedAt&&d.updatedAt!==prev){
+      const top=(d.feed&&d.feed[0])||{};
+      await self.registration.showNotification("🩷 MilkLove日记有新动态",{
+        body:top.title||"打开日记看看最新动态",
+        icon:"https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/pwa/icon-192.png",
+        tag:"milklove-feed",renotify:true,vibrate:[120,60,120],data:{url:"./"}});
+    }
+  }catch(_){}
+}
+self.addEventListener("periodicsync",e=>{if(e.tag==="milklove-check")e.waitUntil(periodicCheck())});
+self.addEventListener("sync",e=>{if(e.tag==="milklove-check")e.waitUntil(periodicCheck())});
