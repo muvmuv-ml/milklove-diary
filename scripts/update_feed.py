@@ -307,7 +307,10 @@ def download_media(url, media):
             out.append({**m, "src": rel} if is_vid else {"type": "image", "s": rel, "f": rel})
             continue
         try:
-            req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
+            hdrs = {"User-Agent": "Mozilla/5.0"}
+            if "tiktok" in src: hdrs["Referer"] = "https://www.tiktok.com/"
+            if "twimg" in src: hdrs["Referer"] = "https://x.com/"
+            req = urllib.request.Request(src, headers=hdrs)
             with urllib.request.urlopen(req, timeout=60) as resp:
                 ctype = resp.headers.get_content_type()
                 data = resp.read(cap + 1)
@@ -537,6 +540,170 @@ def src_ig_mentions(token):
         out.append(it)
     return out, len(rows)
 
+
+# ------------------------------------------------- X / TikTok media resolve
+def _x_token(tid):
+    """Syndication token: ((id/1e15)*pi) in base36, dots/zeros stripped."""
+    import math
+    x = (int(tid) / 1e15) * math.pi
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    ip, frac, out = int(x), x - int(x), ""
+    while ip:
+        out = digits[ip % 36] + out; ip //= 36
+    out = (out or "0") + "."
+    for _ in range(20):
+        frac *= 36; d = int(frac); out += digits[d]; frac -= d
+    return re.sub(r"(0+|\.)", "", out)
+
+def _media_from_details(details):
+    out = []
+    for m in details or []:
+        if not isinstance(m, dict):
+            continue
+        poster = m.get("media_url_https") or m.get("media_url") or m.get("url")
+        vi = m.get("video_info") or {}
+        variants = [v for v in vi.get("variants") or []
+                    if isinstance(v, dict) and _is_url(v.get("url"))
+                    and ("mp4" in str(v.get("content_type") or "")
+                         or ".mp4" in v["url"])]
+        if variants or str(m.get("type") or "").lower() in ("video", "animated_gif"):
+            variants.sort(key=lambda v: v.get("bitrate") or 0, reverse=True)
+            out.append({"type": "video",
+                        "src": variants[0]["url"] if variants else "",
+                        "poster": poster or ""})
+        elif _is_url(poster):
+            # pbs.twimg original size for 保存原图
+            full = poster + ("&" if "?" in poster else "?") + "name=orig" \
+                if "pbs.twimg.com" in poster and "name=" not in poster else poster
+            out.append({"type": "image", "s": poster, "f": full})
+    return out
+
+def resolve_x_media(url):
+    """Original photos/videos of an X post. The Apify X actor returns no
+    media fields, so resolve free via syndication, then FxTwitter."""
+    m = re.search(r"/status/(\d+)", url or "")
+    if not m:
+        return []
+    tid = m.group(1)
+    try:
+        data = http_json(
+            f"https://cdn.syndication.twimg.com/tweet-result?id={tid}"
+            f"&lang=en&token={_x_token(tid)}",
+            {"User-Agent": "Mozilla/5.0"}, timeout=20)
+        media = _media_from_details(data.get("mediaDetails"))
+        if media:
+            return media
+        photos = [{"type": "image", "s": p["url"], "f": p["url"]}
+                  for p in data.get("photos") or []
+                  if isinstance(p, dict) and _is_url(p.get("url"))]
+        if photos:
+            return photos
+    except Exception as e:
+        print(f"x syndication failed {tid}: {e}", file=sys.stderr)
+    try:
+        handle = re.search(r"x\.com/([^/]+)/status/", url).group(1)
+        data = http_json(f"https://api.fxtwitter.com/{handle}/status/{tid}",
+                         {"User-Agent": "Mozilla/5.0"}, timeout=20)
+        fx = (data.get("tweet") or {}).get("media") or {}
+        out = []
+        for p in fx.get("photos") or []:
+            if _is_url(p.get("url")):
+                out.append({"type": "image", "s": p["url"], "f": p["url"]})
+        for v in fx.get("videos") or []:
+            if _is_url(v.get("url")):
+                out.append({"type": "video", "src": v["url"],
+                            "poster": v.get("thumbnail_url") or ""})
+        return out
+    except Exception as e:
+        print(f"x fxtwitter failed {tid}: {e}", file=sys.stderr)
+    try:
+        handle = re.search(r"x\.com/([^/]+)/status/", url).group(1)
+        data = http_json(f"https://api.vxtwitter.com/{handle}/status/{tid}",
+                         {"User-Agent": "Mozilla/5.0"}, timeout=20)
+        out = []
+        for m in data.get("media_extended") or []:
+            if not isinstance(m, dict) or not _is_url(m.get("url")):
+                continue
+            if str(m.get("type") or "").lower() in ("video", "gif"):
+                out.append({"type": "video", "src": m["url"],
+                            "poster": m.get("thumbnail_url") or ""})
+            else:
+                out.append({"type": "image", "s": m["url"], "f": m["url"]})
+        return out
+    except Exception as e:
+        print(f"x vxtwitter failed {tid}: {e}", file=sys.stderr)
+    return []
+
+
+def _playable(it):
+    return any((m.get("src") or "") for m in it.get("media") or []
+               if isinstance(m, dict) and m.get("type") == "video")
+
+def _apply_media(it, media):
+    media = download_media(it["url"], media)
+    if not media:
+        return False
+    it["media"] = media
+    vids = [m for m in media if m.get("type") == "video"]
+    pics = [m for m in media if m.get("type") == "image"]
+    if vids:
+        it["videos"] = [{"src": m.get("src", ""), "poster": m.get("poster", "")}
+                        for m in vids]
+        it["isVideo"] = not pics
+        it["mediaType"] = "video"
+        if vids[0].get("poster"):
+            it["poster"] = vids[0]["poster"]
+            it["img"] = vids[0]["poster"]
+    if pics:
+        it["imgs"] = [{"s": m["s"], "f": m["f"]} for m in pics]
+        it["img"] = pics[0]["s"]
+    return True
+
+def backfill_media(data, token):
+    """Fill original X photos/videos + TikTok mp4 for feed items that
+    lack them (manual entries, older actor rows). X resolve is free;
+    TikTok goes through Apify postURLs, capped, retry after 6h."""
+    state = data.setdefault("autoState", {})
+    tried = state.setdefault("mediaBackfillTried", {})
+    now = int(time.time())
+    filled = 0
+    for it in data.get("feed", []):
+        url = it.get("url") or ""
+        if "/status/" in url and not it.get("media") and not it.get("imgs"):
+            if now - int(tried.get(url) or 0) < 6 * 3600:
+                continue
+            tried[url] = now
+            if _apply_media(it, resolve_x_media(url)):
+                filled += 1
+                print("backfilled X media:", url)
+    tt = [it for it in data.get("feed", [])
+          if "tiktok.com" in (it.get("url") or "") and not _playable(it)
+          and now - int(tried.get(it["url"]) or 0) >= 6 * 3600][:3]
+    if tt and token:
+        for it in tt:
+            tried[it["url"]] = now
+        try:
+            rows = apify(os.environ.get("APIFY_TIKTOK_ACTOR",
+                                        "clockworks/tiktok-scraper"),
+                         {"postURLs": [it["url"] for it in tt],
+                          "shouldDownloadVideos": False}, token)
+            by_url = {}
+            for r in rows:
+                if isinstance(r, dict):
+                    by_url[(r.get("webVideoUrl") or r.get("url") or "")
+                           .split("?")[0].rstrip("/")] = r
+            for it in tt:
+                r = by_url.get(it["url"].split("?")[0].rstrip("/"))
+                if r and _apply_media(it, all_media(r)):
+                    filled += 1
+                    print("backfilled TikTok video:", it["url"])
+        except Exception as e:
+            print(f"tiktok backfill FAILED: {e}", file=sys.stderr)
+    if filled:
+        data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
+        prune_media(data)
+    return filled
+
 def src_x(token):
     """danek/twitter-scraper: {query, search_type, max_posts}; rows carry
     tweet_id / screen_name / text / created_at / favorites / user_info."""
@@ -572,7 +739,7 @@ def src_x(token):
                    r.get("content") or "").strip()
         if h in XMAP:
             out.append(item(XMAP[h], "X", h, text, url, ts, first_img(r),
-                            all_imgs(r), all_media(r)))
+                            all_imgs(r), all_media(r) or resolve_x_media(url)))
             continue
         if not worthy_tag(r, h):
             continue
@@ -581,7 +748,7 @@ def src_x(token):
             continue
         who = "MilkLove" if {"panlyyy", "loverrukk"} <= set(hit) \
             else XMAP[hit[0]]
-        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r), all_media(r))
+        it = item(who, "X", h, text, url, ts, first_img(r), all_imgs(r), all_media(r) or resolve_x_media(url))
         it["title"] = f"@{h} 艾特 {who}" + (f"：{text[:40]}" if text else "")
         it["source"] = f"X @{h}（艾特 {'、'.join('@' + x for x in hit)}）"
         out.append(it)
@@ -649,7 +816,7 @@ def merge(data, fresh):
         if old is None:
             continue
         if i.get("media") and (not old.get("media")
-                               or (i.get("videos") and not old.get("videos"))):
+                               or (i.get("videos") and not _playable(old))):
             old["media"] = i["media"]
             if i.get("videos"):
                 old["videos"] = i["videos"]
@@ -720,13 +887,12 @@ def main():
     state = data.setdefault("autoState", {})
     now = int(time.time())
     # (name, fn, due interval seconds or None=every run, critical)
-    # 节流（2026-12-24）：Apify 免费额度有限，降低各来源频率撑满一个月
     plan = [
-        ("IG posts", src_ig_posts, 60 * 60, True),
-        ("IG stories", src_ig_stories, 30 * 60, False),
-        ("X", src_x, 120 * 60, False),
-        ("IG mentions", src_ig_mentions, 240 * 60, False),
-        ("TikTok", src_tiktok, 24 * 3600, False),
+        ("IG posts", src_ig_posts, None, True),
+        ("IG stories", src_ig_stories, None, False),
+        ("X", src_x, None, False),
+        ("IG mentions", src_ig_mentions, 25 * 60, False),
+        ("TikTok", src_tiktok, 12 * 60, False),
     ]
     if os.environ.get("FEED_FAST"):
         plan = plan[:2]
@@ -766,6 +932,14 @@ def main():
     # Final heartbeat so a run with every source skipped/failed still leaves
     # evidence; failure exit code AFTER pushes so the run turns red as alarm
     # without discarding fetched items.
+    try:
+        filled = backfill_media(data, token)
+        print(f"media backfill: {filled} items filled")
+        if filled:
+            save(data)
+            commit_push("auto: backfill X/TikTok original media")
+    except Exception as e:
+        print(f"media backfill FAILED: {e}", file=sys.stderr)
     state["lastCheck"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M:%S 北京时间")
     state["lastFailures"] = failures
     save(data)
