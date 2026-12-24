@@ -24,7 +24,7 @@ Bugs fixed 2026-12-23 (why auto-fetch kept missing new posts):
    quota ~$5/mo would otherwise burn in about a day of real 5-min runs).
 7. Apify token sent as Authorization header, not in the URL (log leakage);
    HTTP error bodies included in log messages.
-Dedup by URL, newest first, cap feed 60, updatedAt Beijing time.
+Dedup by URL, newest first, cap feed 160, updatedAt Beijing time.
 
 2026-12-23 (Kim: 同步时直接中文翻译 + 图片下载下来放上去方便保存):
 8. Captions are machine-translated to Chinese at fetch time (Google gtx,
@@ -36,7 +36,7 @@ Dedup by URL, newest first, cap feed 60, updatedAt Beijing time.
    item["imgs"]=[{s:display,f:full}] so fans can save originals from the
    site instead of hotlinked CDN URLs that expire. Outside GitHub Actions
    remote URLs are kept (local binary files cannot be pushed by hand).
-   Media folders of items that fall out of the 60-item feed are pruned.
+   Media folders of items that fall out of the 160-item feed are pruned.
 10. Videos are NOT images (Kim 2026-12-23: 有的原图是视频，不能把视频
    变成一张图): Reels/video stories/TikTok/X videos keep their mp4 in
    item["media"]=[{type:"video",src,poster}] (downloaded to feed-media/
