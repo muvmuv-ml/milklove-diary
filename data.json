@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 13:32 北京时间",
+  "updatedAt": "2026-12-24 13:38 北京时间",
   "feed": [
     {
       "date": "2026-12-24",
@@ -585,13 +585,16 @@
     {
       "date": "2026-12-23",
       "title": "Love 快拍（视频）",
-      "summary": "Love 于 2026-12-23 21:43（北京时间）发布视频快拍。",
+      "summary": "Love 于 2026-12-23 21:43（北京时间）发布视频快拍。 ⚠️原视频正在补抓，先点「看原视频」看原快拍。",
       "url": "https://www.instagram.com/stories/loverrukk/4058521062063277158",
       "source": "IG 快拍 @loverrukk",
       "who": "Love",
       "isVideo": true,
       "mediaType": "video",
-      "ts": 1798033380
+      "ts": 1798033380,
+      "mediaIncomplete": true,
+      "mediaExpected": 1,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-23",
@@ -642,13 +645,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://video.twimg.com/amplify_video/2135623218895675392/vid/avc1/3840x2160/8I17jkLQ3GBhN1Jd.mp4?tag=29",
+          "src": "feed-media/d33f42c3aa/1.mp4",
           "poster": "https://pbs.twimg.com/amplify_video_thumb/2135623218895675392/img/deK8dgEDfkRqPnRV.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://video.twimg.com/amplify_video/2135623218895675392/vid/avc1/3840x2160/8I17jkLQ3GBhN1Jd.mp4?tag=29",
+          "src": "feed-media/d33f42c3aa/1.mp4",
           "poster": "https://pbs.twimg.com/amplify_video_thumb/2135623218895675392/img/deK8dgEDfkRqPnRV.jpg"
         }
       ],
@@ -696,13 +699,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://video.twimg.com/amplify_video/2135623218895675392/vid/avc1/3840x2160/8I17jkLQ3GBhN1Jd.mp4?tag=29",
+          "src": "feed-media/d33f42c3aa/1.mp4",
           "poster": "https://pbs.twimg.com/amplify_video_thumb/2135623218895675392/img/deK8dgEDfkRqPnRV.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://video.twimg.com/amplify_video/2135623218895675392/vid/avc1/3840x2160/8I17jkLQ3GBhN1Jd.mp4?tag=29",
+          "src": "feed-media/d33f42c3aa/1.mp4",
           "poster": "https://pbs.twimg.com/amplify_video_thumb/2135623218895675392/img/deK8dgEDfkRqPnRV.jpg"
         }
       ],
@@ -1002,7 +1005,20 @@
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg",
       "isVideo": true,
       "mediaType": "video",
-      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg"
+      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "feed-media/d33f42c3aa/1.mp4",
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg"
+        }
+      ],
+      "videos": [
+        {
+          "src": "feed-media/d33f42c3aa/1.mp4",
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-ink-story-20261223/1-thumb.jpg"
+        }
+      ]
     },
     {
       "date": "2026-12-23",
@@ -1022,12 +1038,15 @@
     {
       "date": "2026-12-23",
       "title": "Love 转发 thanitaelle 视频快拍",
-      "summary": "Love 于 2026-12-23 12:35（北京时间）转发 thanitaelle 视频快拍，暗色剧场红幕布前一排白衣儿童谢幕。",
+      "summary": "Love 于 2026-12-23 12:35（北京时间）转发 thanitaelle 视频快拍，暗色剧场红幕布前一排白衣儿童谢幕。 ⚠️原视频正在补抓，先点「看原视频」看原快拍。",
       "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
       "source": "IG 快拍 @loverrukk",
       "who": "Love",
       "isVideo": true,
-      "mediaType": "video"
+      "mediaType": "video",
+      "mediaIncomplete": true,
+      "mediaExpected": 1,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-23",
@@ -1172,12 +1191,17 @@
     {
       "date": "2026-12-15",
       "title": "MilkLove TikTok 马德里旅行合集：那你呢？喜欢 MilkLove 吗？",
-      "summary": "TikTok 旅行合集记录马德里之行：机场、旋转木马、圣诞市集与双人自拍，文案问「那你呢？喜欢 MilkLove 吗？」。",
+      "summary": "TikTok 旅行合集记录马德里之行：机场、旋转木马、圣诞市集与双人自拍，文案问「那你呢？喜欢 MilkLove 吗？」。 ⚠️原视频正在补抓，先点「看原视频」看原帖。",
       "url": "https://www.threads.com/@monsterhome1102/post/Dg9vpG3Alfl",
       "source": "TikTok @panly.v / @luvrrukk（粉丝转载核实）",
       "who": "MilkLove",
       "isVideo": true,
-      "mediaType": "video"
+      "mediaType": "video",
+      "poster": "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/958756513_4618549615061152_3526405613698874514_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qF7KzAUP_J8Q7kNvwHu7kJs&_nc_oc=AdruMtcRnpY7Dwn84N6lum-d8ihlbzXPIODlEQ0RkyKLOsDUUwHXlbh9KXKdNdd9sR6iuIi2PdP09UtvXOGv7Skq&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=L6t2HqMMvJQVdck5djV2zA&_nc_ss=7930f&_nc_ct=FQQlAhUKLDwVChUKAAAA&oh=00_AQUvf3blQiOda8Rau3tK3ovT2pf0nyp3Z6V4yc3hEcDFoA&oe=6B326D1E",
+      "img": "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/958756513_4618549615061152_3526405613698874514_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=qF7KzAUP_J8Q7kNvwHu7kJs&_nc_oc=AdruMtcRnpY7Dwn84N6lum-d8ihlbzXPIODlEQ0RkyKLOsDUUwHXlbh9KXKdNdd9sR6iuIi2PdP09UtvXOGv7Skq&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=L6t2HqMMvJQVdck5djV2zA&_nc_ss=7930f&_nc_ct=FQQlAhUKLDwVChUKAAAA&oh=00_AQUvf3blQiOda8Rau3tK3ovT2pf0nyp3Z6V4yc3hEcDFoA&oe=6B326D1E",
+      "mediaIncomplete": true,
+      "mediaExpected": 1,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-14",
