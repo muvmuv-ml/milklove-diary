@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 13:16 北京时间",
+  "updatedAt": "2026-12-24 13:15 北京时间",
   "feed": [
     {
       "date": "2026-12-24",
@@ -65,7 +65,7 @@
       "title": "Love 小红书新帖：🎄",
       "titleEn": "Love on Xiaohongshu: 🎄",
       "titleTh": "Love โพสต์ Xiaohongshu: 🎄",
-      "summary": "Love 于 2026-12-24 凌晨约 00:51（北京时间）在小红书发 4 张图，文案只有「🎄」。首图是长棕发自拍，黑色露肩毛绒边上衣，戴金戒指。 ⚠️原帖共4个媒体，已同步1个，还缺3个，正在补抓。",
+      "summary": "Love 于 2026-12-24 凌晨约 00:51（北京时间）在小红书发 4 张图，文案只有「🎄」。首图是长棕发自拍，黑色露肩毛绒边上衣，戴金戒指。",
       "summaryEn": "Around 00:51 on Dec 24, 2026 (Beijing time), Love posted 4 photos on Xiaohongshu with only \"🎄\" as the caption. The first photo is a long brown-hair selfie in a black off-shoulder fuzzy-trim top with a gold ring.",
       "summaryTh": "24 ธ.ค. 2026 เวลาประมาณ 00:51 (เวลาปักกิ่ง) Love โพสต์ 4 รูปใน Xiaohongshu แคปชั่นมีแค่ \"🎄\" รูปแรกเป็นเซลฟี่ผมยาวสีน้ำตาล เสื้อเปิดไหล่สีดำแต่งขนฟู แหวนทอง",
       "url": "https://www.xiaohongshu.com/discovery/item/6b2bf6c30000000033035381",
@@ -76,6 +76,18 @@
         {
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/1.jpg"
+        },
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/2-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/2.jpg"
+        },
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/3-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/3.jpg"
+        },
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/4-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/4.jpg"
         }
       ],
       "original": "🎄",
@@ -84,12 +96,24 @@
           "type": "image",
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/1.jpg"
+        },
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/2-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/2.jpg"
+        },
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/3-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/3.jpg"
+        },
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/4-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-xhs-20261224/4.jpg"
         }
       ],
-      "ts": 1798044660,
-      "mediaExpected": 4,
-      "mediaMissing": 3,
-      "mediaIncomplete": true
+      "ts": 1798044660
     },
     {
       "date": "2026-12-23",
@@ -681,8 +705,7 @@
           "poster": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958473815_18093872600534948_6363552770161309327_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA1ODMwNjUwMzE1MTgzMTMxMzE4MDkzODcyNTk0NTM0OTQ4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMDYuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYkNRcEFOV2ZvVyJ9&_nc_ohc=0oli6dm3T1oQ7kNvwGSOyno&_nc_oc=AdoLXIE9Z6wN2tNpOVRVktTFZUtAfqQReKV9f6Le9GsM9EjiS5nPvNlZY0RVdU3-PD4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=9gRqdH18TY1HN7l586z1mg&_nc_ss=70b8c&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQURfGel9mveCZINiM7HswV4L1EDwEbUnaVBHSPWqedi0w&oe=6B31C1C2"
         }
       ],
-      "isVideo": true,
-      "mediaExpected": 1
+      "isVideo": true
     },
     {
       "date": "2026-12-23",
@@ -3060,16 +3083,13 @@
     }
   ],
   "autoState": {
-    "ig_posts": 1798089673,
-    "lastCheck": "2026-12-24 13:21:42 北京时间",
-    "lastSource": "IG mentions",
-    "ig_stories": 1798089684,
-    "ig_mentions": 1798089701,
+    "ig_posts": 1798088761,
+    "lastCheck": "2026-12-24 13:06:53 北京时间",
+    "lastSource": "X",
+    "ig_stories": 1798088806,
+    "ig_mentions": 1798087892,
     "tiktok": 1798088248,
-    "lastFailures": [
-      "X",
-      "TikTok"
-    ],
+    "lastFailures": [],
     "x": 1798088811,
     "mediaBackfillTried": {
       "https://x.com/gmmtv/status/2135751383307710522": 1798083714,
