@@ -86,7 +86,7 @@ img,svg,video{max-width:100%}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.55}}
 .live-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .live-links a{flex:1;min-width:130px;max-width:220px}
-.live-embed{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.live-embed iframe{width:100%;height:100%;border:0;display:block}.live-tr{margin-top:12px;background:rgba(255,255,255,.75);border:1.5px solid #ffd1e8;border-radius:16px;padding:12px;text-align:left}.live-tr h4{margin:0 0 6px;font-size:15px;color:var(--pink-d)}.live-tr-list{max-height:220px;overflow-y:auto;font-size:14px;line-height:1.6;color:#333}.live-tr-list .th{color:#888;font-size:12.5px}.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
+.live-embed{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.live-embed iframe{width:100%;height:100%;border:0;display:block}.live-tr{margin-top:12px;background:rgba(255,255,255,.75);border:1.5px solid #ffd1e8;border-radius:16px;padding:12px;text-align:left}.live-tr h4{margin:0 0 6px;font-size:15px;color:var(--pink-d)}.live-tr-list{max-height:220px;overflow-y:auto;font-size:14px;line-height:1.6;color:#333}.live-tr-list .th{color:#888;font-size:12.5px}.si-btn{margin-top:10px}.si-status{font-size:13px;color:#888;margin-top:8px;line-height:1.55}.si-interim{color:#b25e09;font-size:13.5px}.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
 /* ---------- cards & sections ---------- */
 .sec{margin-top:20px}
 .sec>h2{font-size:17px;margin:0 2px 10px;display:flex;align-items:center;gap:7px}
@@ -793,7 +793,11 @@ function liveHTML(){
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
   const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"开播后这里滚动中文翻译，约每分钟更新。也可以点播放器里的 CC 开自动字幕。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
-  const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>`;
+  const siHead=lang==="en"?"🎙 Simultaneous translation (experimental)":lang==="th"?"🎙 แปลสดพร้อมกัน (ทดลอง)":"🎙 同声翻译（实验版）";
+  const siTip=lang==="en"?"Play the live out loud (no earphones), tap start and allow the microphone. Your phone listens to the Thai and shows Chinese below, a few seconds behind.":lang==="th"?"เปิดเสียงไลฟ์ออกลำโพง (ไม่ใส่หูฟัง) แตะเริ่มและอนุญาตไมโครโฟน โทรศัพท์จะฟังภาษาไทยและแสดงภาษาจีนด้านล่าง ช้ากว่าไม่กี่วินาที":"直播声音外放（不要戴耳机），点开始并允许麦克风。手机听泰语，下面出中文，慢几秒。";
+  const siBtn=lang==="en"?"🎙 Start simultaneous translation":lang==="th"?"🎙 เริ่มแปลสด":"🎙 开启同声翻译";
+  const si=`<div class="live-tr"><h4>${siHead}</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">${siTip}</p><button class="btn si-btn" id="siBtn" onclick="toggleSI()">${siBtn}</button> <label style="font-size:13.5px"><input type="checkbox" id="siSpeak"> 🔊朗读中文</label><div class="si-status" id="siStatus"></div><div class="live-tr-list" id="siList"></div><div class="si-interim" id="siInterim"></div></div>`;
+  const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>${si}`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
     <h3>${esc(head)} · ${esc(title)}</h3>
@@ -802,6 +806,53 @@ function liveHTML(){
     ${embed}${tr}
     <div class="live-links">${links}</div>${src}
   </section>`;
+}
+
+/* ---- simultaneous translation (experimental): mic listens to speaker Thai -> zh ----
+   YouTube live auto-captions are English-only and the embedded player audio cannot
+   be captured cross-origin, so recognition runs on the device microphone. */
+let siRec=null,siOn=false,siQueue=[],siBusy=false;
+function siSetStatus(t){const e=document.getElementById("siStatus");if(e)e.textContent=t;}
+async function siTranslate(th){
+  const list=document.getElementById("siList"); if(!list)return;
+  const row=document.createElement("div"); row.innerHTML=`<div class="th"></div><div></div>`;
+  row.children[0].textContent=th; row.children[1].textContent="翻译中…"; list.appendChild(row); list.scrollTop=list.scrollHeight;
+  try{
+    const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(th.slice(0,450))+"&langpair=th%7Czh-CN");
+    const j=await r.json(); const zh=(j&&j.responseData&&j.responseData.translatedText)||"";
+    row.children[1].textContent=zh||"（没译出来）";
+    const sp=document.getElementById("siSpeak");
+    if(zh&&sp&&sp.checked&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(zh);u.lang="zh-CN";u.rate=1.05;speechSynthesis.speak(u);}
+  }catch(e){row.children[1].textContent="（翻译失败，网络或免费额度问题）";}
+  list.scrollTop=list.scrollHeight;
+}
+function toggleSI(){
+  const btn=document.getElementById("siBtn");
+  if(siOn){siOn=false;try{siRec&&siRec.stop()}catch(e){} if(btn)btn.textContent="🎙 开启同声翻译"; siSetStatus("已停止。"); return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){siSetStatus("这个浏览器不支持语音识别，换 Safari/Chrome 打开日记再试。");return;}
+  siOn=true; if(btn)btn.textContent="⏹ 停止同声翻译";
+  siSetStatus("正在听…请把直播声音外放开大一点，不要戴耳机。");
+  const start=()=>{
+    if(!siOn)return;
+    siRec=new SR(); siRec.lang="th-TH"; siRec.continuous=true; siRec.interimResults=true; siRec.maxAlternatives=1;
+    siRec.onresult=e=>{
+      let interim="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const t=e.results[i][0].transcript.trim(); if(!t)continue;
+        if(e.results[i].isFinal){siTranslate(t);}else interim+=t;
+      }
+      const ie=document.getElementById("siInterim"); if(ie)ie.textContent=interim?("…"+interim):"";
+    };
+    siRec.onerror=e=>{
+      if(e.error==="not-allowed"||e.error==="service-not-allowed"){siOn=false;if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("麦克风没允许。点开始后选允许，再试。");}
+      else if(e.error==="language-not-supported"){siOn=false;if(btn)btn.textContent="🎙 开启同声翻译";siSetStatus("这台手机的语音识别不支持泰语，同声翻译用不了，只能看下面滚动翻译。");}
+      else if(e.error!=="no-speech"&&e.error!=="aborted"){siSetStatus("识别中断（"+e.error+"），正在自动重连…");}
+    };
+    siRec.onend=()=>{if(siOn)setTimeout(start,600);};
+    try{siRec.start();}catch(e){if(siOn)setTimeout(start,1000);}
+  };
+  start();
 }
 function tickLive(){
   const card=document.getElementById("liveCard"); if(!card)return;
