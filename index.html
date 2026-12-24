@@ -608,8 +608,8 @@ function parseFan(m){let fan=(m.fan_name||"").trim(),note=m.note||"";
  const mm=/^【粉丝：([^】]{1,30})】\s*/.exec(note);if(mm){if(!fan)fan=mm[1].trim();note=note.slice(mm[0].length)}
  return{fan,note}}
 async function loadSharedMerch(){if(!sbOn()||sharedLoading)return;sharedLoading=true;
- try{let r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,fan_name,image_path,created_at&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
- if(!r.ok)r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,image_path,created_at&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
+ try{let r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,fan_name,image_path,created_at&name=neq.live-tr&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
+ if(!r.ok)r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=id,name,note,image_path,created_at&name=neq.live-tr&order=created_at.desc&limit=100",{headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
  if(r.ok){sharedMerch=(await r.json()).filter(m=>m.name!=="live-tr").map(m=>{const pf=parseFan(m);return{id:m.id,img:SUPABASE.url+"/storage/v1/object/public/"+SUPABASE.bucket+"/"+m.image_path,name:m.name,fan:pf.fan,note:pf.note,date:(m.created_at||"").slice(0,10),shared:true}});if(page==="merch")render()}}catch(e){}
  sharedLoading=false}
 async function uploadSharedMerch(name,note,fan){
@@ -1733,7 +1733,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(f
     window.addEventListener("load",async()=>{
       try{
         /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
-        const reg=await navigator.serviceWorker.register("sw.js?v=40",{updateViaCache:"none"});
+        const reg=await navigator.serviceWorker.register("sw.js?v=41",{updateViaCache:"none"});
         const check=()=>reg.update().catch(()=>{});
         check();
         document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
@@ -1784,7 +1784,7 @@ async function pushReg(){
      yet (or failed), .ready never resolves and the button looks dead on Android.
      Register explicitly, with a timeout so we can surface a real error. */
   let reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=40",{updateViaCache:"none"});
+  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=41",{updateViaCache:"none"});
   if(!reg.active){
     await Promise.race([
       navigator.serviceWorker.ready,
