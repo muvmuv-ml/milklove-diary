@@ -319,7 +319,7 @@ def download_media(url, media):
             want = "video/" if is_vid else "image/"
             if len(data) > cap:
                 raise ValueError(f"too large: {len(data)}B")
-            if not ctype.startswith(want) or len(data) < 1000:
+            if not (ctype.startswith(want) or ctype == "application/octet-stream") or len(data) < 1000:
                 raise ValueError(f"not {'a video' if is_vid else 'an image'}: {ctype} {len(data)}B")
             os.makedirs(folder, exist_ok=True)
             with open(dest, "wb") as f:
@@ -637,6 +637,28 @@ def resolve_x_media(url):
     return []
 
 
+
+def resolve_tiktok_media(url):
+    """Original TikTok mp4 via tikwm (free); Apify downloadAddr is a
+    charged add-on and often absent."""
+    try:
+        data = http_json("https://www.tikwm.com/api/?hd=1&url=" +
+                         urllib.parse.quote(url, safe=""),
+                         {"User-Agent": "Mozilla/5.0"}, timeout=25)
+        d = data.get("data") or {}
+        src = d.get("hdplay") or d.get("play") or d.get("wmplay")
+        if _is_url(src):
+            if src.startswith("/"):
+                src = "https://www.tikwm.com" + src
+            return [{"type": "video", "src": src,
+                     "poster": d.get("origin_cover") or d.get("cover") or ""}]
+        imgs = [{"type": "image", "s": u, "f": u}
+                for u in d.get("images") or [] if _is_url(u)]
+        return imgs
+    except Exception as e:
+        print(f"tiktok resolve failed {url}: {e}", file=sys.stderr)
+    return []
+
 def _playable(it):
     return any((m.get("src") or "") for m in it.get("media") or []
                if isinstance(m, dict) and m.get("type") == "video")
@@ -685,6 +707,12 @@ def backfill_media(data, token):
     tt = [it for it in data.get("feed", [])
           if "tiktok.com" in (it.get("url") or "") and not _playable(it)
           and now - int(tried.get(it["url"]) or 0) >= 25 * 60][:3]
+    for it in list(tt):
+        tried[it["url"]] = now
+        if _apply_media(it, resolve_tiktok_media(it["url"])):
+            filled += 1
+            tt.remove(it)
+            print("backfilled TikTok video (tikwm):", it["url"])
     if tt and token:
         for it in tt:
             tried[it["url"]] = now
@@ -778,9 +806,12 @@ def src_tiktok(token):
         url = r.get("webVideoUrl") or r.get("url")
         ts = r.get("createTimeISO") or r.get("createTime")
         if url and h in TT and recent(ts):
+            media = all_media(r)
+            if not any(m.get("src") for m in media if m.get("type") == "video"):
+                media = resolve_tiktok_media(url) or media
             out.append(item(TT[h], "TikTok", h,
                             r.get("text") or r.get("desc"), url, ts,
-                            first_img(r), all_imgs(r), all_media(r)))
+                            first_img(r), all_imgs(r), media))
     return out, len(rows)
 
 # ---------------------------------------------------------------- git sync
