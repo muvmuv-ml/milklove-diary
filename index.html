@@ -794,7 +794,7 @@ function liveHTML(){
   const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
   const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"服务端翻译滚动显示在这里，约每分钟更新，主屏幕版直接看。";
   const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
-  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端抓直播泰语字幕翻译后推到这里滚动显示，约慢 1 分钟。</p><div class="si-status" id="siStatus"></div></div>`;
+  const si=`<div class="live-tr"><h4>🎙 同声翻译（服务端 v29）</h4><p style="margin:0;font-size:13.5px;color:#4a6b5a;line-height:1.55">不用开麦克风、不用去 Safari，主屏幕版直接看：服务端听直播泰语转中文推到这里滚动显示，约慢 30 秒。</p><div class="si-status" id="siStatus"></div></div>`;
   const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>${si}`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
@@ -1659,7 +1659,7 @@ async function deviceTranslate(th){
   const q=encodeURIComponent(th.slice(0,450));
   for(const u of ["https://api.mymemory.translated.net/get?q="+q+"&langpair=th|zh-CN",
                   "https://translate.googleapis.com/translate_a/single?client=gtx&sl=th&tl=zh-CN&dt=t&q="+q]){
-    try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();
+    try{const r=await siFetch(u,4000);if(!r.ok)continue;const d=await r.json();
       const zh=d.responseData?d.responseData.translatedText:(d[0]||[]).map(x=>x&&x[0]||"").join("");
       if(zh&&zh.trim()&&zh.trim().toLowerCase()!==th.trim().toLowerCase()){liveTrCache[th]=zh.trim();return liveTrCache[th];}}catch(e){}
   }
@@ -1668,24 +1668,23 @@ async function deviceTranslate(th){
 async function pollLiveTr(){
   const box=document.getElementById("liveTrList"); if(!box||document.hidden)return;
   try{
-    const r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=note,created_at&name=eq.live-tr&order=created_at.desc&limit=40",{cache:"no-store",headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
+    const r=await fetch(SUPABASE.url+"/rest/v1/merch_posts?select=note,created_at&name=eq.live-tr&order=created_at.desc&limit=12",{cache:"no-store",headers:{apikey:SUPABASE.anonKey,Authorization:"Bearer "+SUPABASE.anonKey}});
     if(!r.ok)return; const rows=await r.json(); if(!rows.length)return;
     const d={updatedAt:rows[0].created_at};
-    const items=rows.slice().reverse().filter((x,i,a)=>i===0||x.note!==a[i-1].note).map(x=>({t:new Date(x.created_at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"}),th:x.note,zh:""}));
+    const items=rows.slice().reverse().filter((x,i,a)=>i===0||x.note!==a[i-1].note).map(x=>({t:new Date(x.created_at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"}),th:x.note,zh:liveTrCache[x.note]||""}));
     if(!items.length)return;
-    const html=[];
-    for(const x of items){
-      let zh=x.zh||"";
-      if(!zh&&x.th)zh=await deviceTranslate(x.th);
-      html.push(`<div><b>${esc(x.t||"")}</b> ${esc(zh||"翻译中…")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`);
-    }
-    const joined=html.join("");
+    /* render instantly (cached zh or Thai), translate new lines in parallel */
+    const renderItems=()=>items.map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"翻译中…")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
+    let joined=renderItems();
+    if(box.dataset.h!==joined){box.innerHTML=joined;box.dataset.h=joined;box.scrollTop=box.scrollHeight;}
+    await Promise.all(items.filter(x=>!x.zh&&x.th).map(async x=>{x.zh=await deviceTranslate(x.th);}));
+    joined=renderItems();
     if(box.dataset.h!==joined){box.innerHTML=joined;box.dataset.h=joined;box.scrollTop=box.scrollHeight;}
     const st=document.getElementById("siStatus");
     if(st&&d.updatedAt)st.textContent="服务端翻译更新于 "+new Date(d.updatedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"})+"（北京时间）";
   }catch(e){}
 }
-setInterval(pollLiveTr,15000); setTimeout(pollLiveTr,2000);
+setInterval(pollLiveTr,5000); setTimeout(pollLiveTr,500);
 loadData(true);
 /* Auto-refresh dynamics: every 60s and whenever the app returns to the foreground */
 setInterval(()=>{if(!document.hidden)loadData(false)},60*1000);
@@ -1705,12 +1704,12 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(f
     window.addEventListener("load",async()=>{
       try{
         /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
-        const reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+        const reg=await navigator.serviceWorker.register("sw.js?v=29",{updateViaCache:"none"});
         const check=()=>reg.update().catch(()=>{});
         check();
         document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
         window.addEventListener("pageshow",check);
-        setInterval(check,15*60*1000);
+        setInterval(check,60*1000);
       }catch(e){}
     });
   }
@@ -1756,7 +1755,7 @@ async function pushReg(){
      yet (or failed), .ready never resolves and the button looks dead on Android.
      Register explicitly, with a timeout so we can surface a real error. */
   let reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(!reg)reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=29",{updateViaCache:"none"});
   if(!reg.active){
     await Promise.race([
       navigator.serviceWorker.ready,
