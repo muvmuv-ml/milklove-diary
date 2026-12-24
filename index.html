@@ -86,7 +86,7 @@ img,svg,video{max-width:100%}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.55}}
 .live-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .live-links a{flex:1;min-width:130px;max-width:220px}
-.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
+.live-embed{margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.live-embed iframe{width:100%;height:100%;border:0;display:block}.live-tr{margin-top:12px;background:rgba(255,255,255,.75);border:1.5px solid #ffd1e8;border-radius:16px;padding:12px;text-align:left}.live-tr h4{margin:0 0 6px;font-size:15px;color:var(--pink-d)}.live-tr-list{max-height:220px;overflow-y:auto;font-size:14px;line-height:1.6;color:#333}.live-tr-list .th{color:#888;font-size:12.5px}.live-count{font-size:22px;font-weight:800;color:var(--pink-d);margin-top:8px;font-variant-numeric:tabular-nums}
 /* ---------- cards & sections ---------- */
 .sec{margin-top:20px}
 .sec>h2{font-size:17px;margin:0 2px 10px;display:flex;align-items:center;gap:7px}
@@ -789,11 +789,17 @@ function liveHTML(){
   const watch=lang==="en"?"Watch on ":lang==="th"?"ดูที่ ":"去看直播 · ";
   const links=(it.watch||[]).map(w=>`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(watch+w.name)} ↗</a>`).join("");
   const src=it.url?`<p style="font-size:12.5px"><a href="${esc(it.url)}" target="_blank" rel="noopener">${lang==="en"?"Official post":lang==="th"?"โพสต์ทางการ":"官方原帖"} ↗</a></p>`:"";
+  const embed=it.embed?`<div class="live-embed"><iframe id="liveEmbed" src="${esc(it.embed)}" title="live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:"";
+  const trHead=lang==="en"?"💬 Live Chinese translation (near real-time)":lang==="th"?"💬 แปลจีนสด (ใกล้เคียงเรียลไทม์)":"💬 实时中文翻译（准实时）";
+  const trWait=lang==="en"?"Translation will scroll here after the live starts (updated about every minute). You can also tap CC in the player for auto captions.":lang==="th"?"คำแปลจะเลื่อนที่นี่หลังเริ่มไลฟ์ (อัปเดตประมาณทุกนาที) แตะ CC ในเครื่องเล่นเพื่อเปิดคำบรรยายอัตโนมัติได้":"开播后这里滚动中文翻译，约每分钟更新。也可以点播放器里的 CC 开自动字幕。";
+  const trList=(it.translations||[]).map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");
+  const tr=`<div class="live-tr"><h4>${trHead}</h4><div class="live-tr-list" id="liveTrList">${trList||esc(trWait)}</div></div>`;
   return `<section class="live-card" id="liveCard" data-start="${it._start}" data-end="${it._end}">
     <span class="live-badge" id="liveBadge">🔴 LIVE</span>
     <h3>${esc(head)} · ${esc(title)}</h3>
     <p>${esc(desc)}</p>
     <div class="live-count" id="liveCount">--:--:--</div>
+    ${embed}${tr}
     <div class="live-links">${links}</div>${src}
   </section>`;
 }
@@ -804,7 +810,7 @@ function tickLive(){
   const el=document.getElementById("liveCount"), badge=document.getElementById("liveBadge");
   if(!el)return;
   if(diff<=0){
-    el.textContent=lang==="en"?"🔴 Live now! Tap a platform above to watch":lang==="th"?"🔴 กำลังไลฟ์! แตะแพลตฟอร์มด้านบนเพื่อดู":"🔴 正在直播！点上面平台直接看";
+    el.textContent=lang==="en"?"🔴 Live now! Watch above":lang==="th"?"🔴 กำลังไลฟ์! ดูด้านบนเลย":"🔴 正在直播！就在上面看";
     if(badge)badge.textContent="🔴 LIVE NOW";
     return;
   }
@@ -1538,6 +1544,11 @@ function loadData(first){
   return fetch("data.json?t="+Date.now(),{cache:"no-store"})
     .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
     .then(d=>{
+      if(document.getElementById("liveEmbed")&&D){ /* watching live: update translation in place, never rerender/kill player */
+        const lv=(d.lives||[])[0],box=document.getElementById("liveTrList");
+        if(lv&&box&&(lv.translations||[]).length){box.innerHTML=lv.translations.map(x=>`<div><b>${esc(x.t||"")}</b> ${esc(x.zh||"")}${x.th?`<div class="th">${esc(x.th)}</div>`:""}</div>`).join("");box.scrollTop=box.scrollHeight;}
+        D={...D,...d};return;
+      }
       if(!first&&D&&d.updatedAt===D.updatedAt)return; /* nothing new: don't disturb the page */
       if(!first){
         const ae=document.activeElement;
@@ -1558,6 +1569,7 @@ function loadData(first){
 loadData(true);
 /* Auto-refresh dynamics: every 60s and whenever the app returns to the foreground */
 setInterval(()=>{if(!document.hidden)loadData(false)},60*1000);
+setInterval(()=>{if(!document.hidden&&document.getElementById("liveEmbed"))loadData(false)},30*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(false)});
 
 /* ================= PWA install ================= */
