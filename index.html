@@ -68,16 +68,6 @@ img,svg,video{max-width:100%}
   color:var(--pink-d);background:linear-gradient(90deg,var(--pink-soft),#fff,var(--green-soft));
   border:1.5px dashed var(--pink)}
 
-/* ---------- christmas muv tree (seasonal) ---------- */
-.xmas{margin:12px 0 0;border-radius:24px;padding:14px 16px;position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#fff0f6,#eafff3);border:1.5px dashed var(--pink)}
-.xmas .tree{flex:0 0 auto;animation:xmasSway 3s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 0 6px rgba(57,255,136,.95)) drop-shadow(0 0 14px rgba(57,255,136,.55))}
-@keyframes xmasSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
-.xmas .tw{animation:xmasTw 1.6s ease-in-out infinite;filter:drop-shadow(0 0 4px #ff5da2) drop-shadow(0 0 8px rgba(255,93,162,.8))}
-@keyframes xmasTw{0%,100%{opacity:.35}50%{opacity:1}}
-.xmas h3{margin:0;font-size:18px;color:var(--pink-d)}
-.xmas p{margin:4px 0 0;font-size:13.5px;color:#4a6b5a;line-height:1.5}
-.xmas .off{position:absolute;right:8px;top:8px;border:0;background:rgba(255,255,255,.7);border-radius:999px;width:26px;height:26px;font-size:14px;color:#999;cursor:pointer}
-.xmas .snow{position:absolute;inset:0;pointer-events:none;color:#fff;font-size:12px;text-shadow:0 0 4px #bfe9d2}
 /* live reminder */
 .live-card{margin:12px 0 0;border-radius:24px;padding:16px;position:relative;overflow:hidden;background:linear-gradient(120deg,#fff0f6,#eafff3);border:2px solid var(--pink);box-shadow:var(--shadow);text-align:center}
 .live-card h3{margin:0;font-size:19px;color:var(--pink-d)}
@@ -933,26 +923,6 @@ function homeHTML(){
     <p class="upd">${esc(L.upd)}${esc(D.updatedAt||"")}</p>
   </section>
   <div class="banner">💚 ${esc(L.banner)} 🩷</div>
-
-  ${store.get("xmasOff2026",false)?"":`<div class="xmas" id="xmasCard">
-    <span class="snow">❄&nbsp;&nbsp;&nbsp;❄&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;❄&nbsp;&nbsp;&nbsp;❄&nbsp;&nbsp;&nbsp;&nbsp;❄</span>
-    <svg class="tree" width="92" height="118" viewBox="0 0 92 118" aria-label="Muv Christmas tree">
-      <polygon points="46,14 66,48 26,48" fill="#39ff88" stroke="#b6ffd6" stroke-width="1.5"/>
-      <polygon points="46,34 74,74 18,74" fill="#00e676" stroke="#8dffbe" stroke-width="1.5"/>
-      <polygon points="46,56 82,100 10,100" fill="#00c853" stroke="#69f0ae" stroke-width="1.5"/>
-      <rect x="41" y="100" width="10" height="12" rx="2" fill="#a9744f"/>
-      <text x="46" y="16" text-anchor="middle" font-size="18">⭐</text>
-      <circle class="tw" cx="38" cy="44" r="4" fill="#ff8fbf"/><circle class="tw" cx="56" cy="52" r="4" fill="#ff5da2"/>
-      <circle class="tw" cx="30" cy="70" r="4.5" fill="#ff6fa5"/><circle class="tw" cx="62" cy="72" r="4.5" fill="#ffb3d1"/>
-      <circle class="tw" cx="46" cy="86" r="5" fill="#ff8fbf"/><circle class="tw" cx="24" cy="92" r="4" fill="#ff8fbf"/>
-      <circle class="tw" cx="68" cy="92" r="4" fill="#ff6fa5"/>
-      <path d="M32 40 Q46 50 60 40 M24 64 Q46 76 68 64 M16 90 Q46 102 76 90" fill="none" stroke="#ff5da2" stroke-width="2" stroke-linecap="round" opacity=".85"/><circle class="tw" cx="46" cy="36" r="3.5" fill="#ffd1e8"/><circle class="tw" cx="38" cy="60" r="3.5" fill="#ff5da2"/><circle class="tw" cx="56" cy="84" r="3.5" fill="#ffb3d1"/><text x="46" y="66" text-anchor="middle" font-size="12">🩷</text>
-    </svg>
-    <img src="data:image/jpeg;base64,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" alt="Muv" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #ffb3d1;flex:0 0 auto">
-    <div><h3>${lang==="en"?"🎄 Merry Christmas!":lang==="th"?"🎄 สุขสันต์วันคริสต์มาส!":"🎄 圣诞快乐！"}</h3>
-    <p>${lang==="en"?"Muv decorated a neon-green Christmas tree with pink lights for MilkLove. Wishing everyone a warm holiday!":lang==="th"?"Muv แต่งต้นคริสต์มาสสีเขียวนีออนไฟสีชมพูให้ MilkLove ขอให้ทุกคนอบอุ่นในวันหยุด!":"Muv 给 MilkLove 装饰了一棵绿色荧光圣诞树，挂满粉色彩灯，祝大家圣诞温暖、长长久久！"}</p></div>
-    <button class="off" aria-label="close" onclick="store.set('xmasOff2026',true);document.getElementById('xmasCard').remove()">✕</button>
-  </div>`}
 
   ${liveHTML()}
   <section class="sec"><h2><span class="bar"></span>${esc(L.cdTitle)}</h2>
@@ -1810,7 +1780,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(f
     window.addEventListener("load",async()=>{
       try{
         /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
-        const reg=await navigator.serviceWorker.register("sw.js?v=42",{updateViaCache:"none"});
+        const reg=await navigator.serviceWorker.register("sw.js?v=43",{updateViaCache:"none"});
         const check=()=>reg.update().catch(()=>{});
         check();
         document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
@@ -1861,7 +1831,7 @@ async function pushReg(){
      yet (or failed), .ready never resolves and the button looks dead on Android.
      Register explicitly, with a timeout so we can surface a real error. */
   let reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=42",{updateViaCache:"none"});
+  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=43",{updateViaCache:"none"});
   if(!reg.active){
     await Promise.race([
       navigator.serviceWorker.ready,
