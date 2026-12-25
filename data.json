@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 14:01 北京时间",
+  "updatedAt": "2026-12-25 13:58 北京时间",
   "feed": [
     {
       "date": "2026-12-25",
@@ -10,15 +10,28 @@
       "title": "Love 快拍：转发 TWENTYWENDY 圣诞动画 Reel",
       "titleEn": "Love story: TWENTYWENDY Christmas Reel",
       "titleTh": "สตอรี่ Love: รีลคริสต์มาส TWENTYWENDY",
-      "summary": "Love 于 2026-12-25 13:05（北京时间）转发 twentywendy 13:00 圣诞动画 Reel：粉色圣诞微缩动画，封面文字「Christmas wishlist / Little things to celebrate the holiday season」，配乐 Roman Dudchyk《A Christmas Dream》。",
+      "summary": "Love 于 2026-12-25 13:05（北京时间）转发 TWENTYWENDY 圣诞动画 Reel：粉色圣诞微缩动画，封面文字「Christmas wishlist / Little things to celebrate the holiday season」。原帖文案译文：「圣诞快乐！用小事庆祝这个节日季🎄 愿你的日子柔软、明亮，满是甜蜜的时刻。」",
       "summaryEn": "Love reposted TWENTYWENDY’s Christmas animation Reel at 13:05 on Dec 25, 2026 (Beijing time).",
       "summaryTh": "25 ธ.ค. 2026 เวลา 13:05 (เวลาปักกิ่ง) Love แชร์รีลคริสต์มาส TWENTYWENDY",
-      "original": "Christmas wishlist / Little things to celebrate the holiday season · twentywendy https://www.instagram.com/reel/DhW-jqlzlqo/",
+      "original": "Merry Christmas! Little things to celebrate the holiday season 🎄 May your days be soft, bright, and full of sweet moments. #TWENTYWENDY #christmas · https://www.instagram.com/reel/DhW-jqlzlqo/",
       "mediaExpected": 1,
-      "mediaMissing": 1,
-      "mediaIncomplete": true,
       "isVideo": true,
-      "mediaType": "video"
+      "mediaType": "video",
+      "media": [
+        {
+          "type": "video",
+          "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1305/1.jpg",
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1305/1-poster.jpg"
+        }
+      ],
+      "videos": [
+        {
+          "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1305/1.jpg",
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1305/1-poster.jpg"
+        }
+      ],
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1305/1-poster.jpg",
+      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1305/1-poster.jpg"
     },
     {
       "date": "2026-12-25",
@@ -3604,13 +3617,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v16-ies-music.tiktokcdn-us.com/c4d33cc28bd5299fc458e6bc78fb6a99/6b374154/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=7g~atDDwNj6VQQdGntpisd8kgrJqYlkYXctMhWLrK&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=2026122506010963246A61447BD90CE896&btag=e070b8000&shp=d05b14bd&shcp=-",
+          "src": "https://v16-ies-music.tiktokcdn-us.com/c7cb11b3067149224adbc048dfd69bd5/6b373b6a/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=kJxKSyt4ZZo0PDk1iCOaQ9vzLKA6JE.C~&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=2026122505355638DBCDA8375CA14DCDCA&btag=e070b8000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/fde6deece4/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v16-ies-music.tiktokcdn-us.com/c4d33cc28bd5299fc458e6bc78fb6a99/6b374154/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=7g~atDDwNj6VQQdGntpisd8kgrJqYlkYXctMhWLrK&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=2026122506010963246A61447BD90CE896&btag=e070b8000&shp=d05b14bd&shcp=-",
+          "src": "https://v16-ies-music.tiktokcdn-us.com/c7cb11b3067149224adbc048dfd69bd5/6b373b6a/video/tos/alisg/tos-alisg-v-27dcd7/okkExeigmtjDYRoJKT1cEpwIBPB8iAFE5Aw0IM/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=kJxKSyt4ZZo0PDk1iCOaQ9vzLKA6JE.C~&mime_type=audio_mpeg&rc=ZGZoODg2ZTc8aDxpaDdlaEBpMzd1bms5cnY2OjMzODU8NEBjLTYyLzJhXzExLmFhMy4uYSNmZnBlMmQ0XmVhLS1kMS1zcw%3D%3D&vvpl=1&l=2026122505355638DBCDA8375CA14DCDCA&btag=e070b8000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/fde6deece4/1-poster.jpg"
         }
       ],
@@ -3820,13 +3833,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v19-ies-music.tiktokcdn-us.com/36a1581bee0fe3d19a6f873c13e97572/6b37413d/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=kJxKSyt4ZZo0PDwAiCOaQ9aFzCpKJE.C~&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=20261225060112C2D6AAD2AD77004BB1EB&btag=e070b0000&shp=d05b14bd&shcp=-",
+          "src": "https://v16-ies-music.tiktokcdn-us.com/e940bc75ca89955e03184a04ac75f01d/6b373b54/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=aERJYqq2mroPD12UTtOS3wULoqzdaeF~O5&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=20261225053559B2D239975EEEC60AB390&btag=e070b0000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/4f8c474212/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v19-ies-music.tiktokcdn-us.com/36a1581bee0fe3d19a6f873c13e97572/6b37413d/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=125&ft=kJxKSyt4ZZo0PDwAiCOaQ9aFzCpKJE.C~&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=20261225060112C2D6AAD2AD77004BB1EB&btag=e070b0000&shp=d05b14bd&shcp=-",
+          "src": "https://v16-ies-music.tiktokcdn-us.com/e940bc75ca89955e03184a04ac75f01d/6b373b54/video/tos/alisg/tos-alisg-v-27dcd7/o8IVMCAcEViKB1zytf6GtN4jipCKghgwo0ohAY/?a=583965&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=125&ft=aERJYqq2mroPD12UTtOS3wULoqzdaeF~O5&mime_type=audio_mpeg&rc=N2U5ZTw5Omg7NTc3Zmg4aEBpM2dlcjU6ZmprazMzODU8NEBgLjBeMDEyNTMxMi81NTFeYSNlNXBqcjRfNl5gLS1kMS1zcw%3D%3D&vvpl=1&l=20261225053559B2D239975EEEC60AB390&btag=e070b0000&shp=d05b14bd&shcp=-",
           "poster": "feed-media/4f8c474212/1-poster.jpg"
         }
       ],
@@ -4333,13 +4346,13 @@
       "media": [
         {
           "type": "video",
-          "src": "https://v16-notes.tiktokcdn-us.com/fc91d5ae803deb9a552480725b147013/6b2e5d36/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1295&eid=15360&ft=asKJYqq2mKKPD12uitOS3wUymV7daeF~O5&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=20261225060117283F6A5DF3AF990C9FAE&btag=e070a0000",
+          "src": "https://v16-notes.tiktokcdn-us.com/c0a1c711d3ec67927adf1197639919a6/6b2e574d/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=1295&eid=15360&ft=nO_4i0sq1lFvjSDXYSxRGZ_tb6~OapGpZ1nzXtG&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=2026122505360404D6215DA12C2D0A5FDD&btag=e070a0000",
           "poster": "feed-media/966dda2a8f/1-poster.jpg"
         }
       ],
       "videos": [
         {
-          "src": "https://v16-notes.tiktokcdn-us.com/fc91d5ae803deb9a552480725b147013/6b2e5d36/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OTg7QGo5QHM6OjZALTAzYCMvcCMxNDNg&&bt=1295&eid=15360&ft=asKJYqq2mKKPD12uitOS3wUymV7daeF~O5&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=20261225060117283F6A5DF3AF990C9FAE&btag=e070a0000",
+          "src": "https://v16-notes.tiktokcdn-us.com/c0a1c711d3ec67927adf1197639919a6/6b2e574d/video/tos/alisg/tos-alisg-pve-0037c001/oseIeeBkXAyjGnvIi9uIArCoRD5LQFswOqXMIj/?a=0&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&&bt=1295&eid=15360&ft=nO_4i0sq1lFvjSDXYSxRGZ_tb6~OapGpZ1nzXtG&mime_type=video_mp4&rc=aTg4Nzw1OzZmNWc8aGQ6N0BpanR3bXU5cnczdzMzODczNEBhLzJfXjE1Xy8xM2FhNGFjYSNrXy5lMmRjaW1gLS1kMTFzcw%3D%3D&vvpl=1&l=2026122505360404D6215DA12C2D0A5FDD&btag=e070a0000",
           "poster": "feed-media/966dda2a8f/1-poster.jpg"
         }
       ],
@@ -6654,7 +6667,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-25 14:01:24 北京时间",
+    "lastCheck": "2026-12-25 13:56:06 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6747,7 +6760,7 @@
       "https://www.tiktok.com/@panly.v/video/7644839480070835477": 1798178154,
       "https://www.tiktok.com/@luvrrukk/video/7639338627222342933": 1798097762,
       "https://www.tiktok.com/@panly.v/video/7637442786085653781": 1798098061,
-      "https://www.tiktok.com/@panly.v/video/7637164117001850132": 1798178468,
+      "https://www.tiktok.com/@panly.v/video/7637164117001850132": 1798176955,
       "https://www.tiktok.com/@panly.v/video/7632757595521944852": 1798101363,
       "https://www.tiktok.com/@panly.v/video/7630103934148840724": 1798098361,
       "https://www.tiktok.com/@panly.v/video/7628112904642088213": 1798098662,
@@ -6755,7 +6768,7 @@
       "https://www.tiktok.com/@panly.v/video/7625122571045915924": 1798098662,
       "https://www.tiktok.com/@luvrrukk/video/7623246226762386709": 1798098959,
       "https://www.tiktok.com/@luvrrukk/video/7623077820557708565": 1798098959,
-      "https://www.tiktok.com/@panly.v/video/7622726725197171989": 1798178468,
+      "https://www.tiktok.com/@panly.v/video/7622726725197171989": 1798176955,
       "https://www.tiktok.com/@panly.v/video/7618962818850819349": 1798099263,
       "https://www.tiktok.com/@panly.v/video/7618207409097559316": 1798099563,
       "https://www.tiktok.com/@luvrrukk/video/7617299849393802517": 1798100163,
@@ -6774,15 +6787,10 @@
       "https://www.tiktok.com/@luvrrukk/video/7584008820746112277": 1798105561,
       "https://www.tiktok.com/@luvrrukk/video/7580626235999489301": 1798105561,
       "https://www.tiktok.com/@luvrrukk/video/7575539265514261780": 1798105561,
-      "https://www.tiktok.com/@panly.v/video/7454036132322381064": 1798178468,
+      "https://www.tiktok.com/@panly.v/video/7454036132322381064": 1798176955,
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4059709535919532207",
-        "expected": 1,
-        "missing": 1
-      },
       {
         "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
         "expected": 1,

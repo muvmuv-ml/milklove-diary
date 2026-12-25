@@ -119,6 +119,7 @@ img,svg,video{max-width:100%}
 .feed-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .feed-thumb .feed-save{left:6px;bottom:6px;padding:4px 9px;font-size:12px}
 .feed-hint{font-size:12px;color:var(--muted);margin:2px 0 0}
+.feed-missing{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(255,179,209,.18);border:1px dashed rgba(214,90,140,.45);color:var(--text);font-size:13px;font-weight:700;text-decoration:none}.feed-missing span:last-child{white-space:nowrap;color:var(--muted)}
 .orig{font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
 .trans-tag{display:inline-block;background:var(--pink-soft,#ffe3ef);color:#c2185b;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;margin-right:6px}
 .card[data-open]{cursor:pointer}
@@ -510,7 +511,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  worksTitle:"🎬 作品",watched:"已看 ✓",markWatched:"标记已看",watchedCount:"已看 {n} / {total}",cpTitle:"💗 CP 时间轴",cpDesc:"Milk 与 Love 一起走过的作品之路。",
  favTitle:"⭐ 我的收藏",favEmpty:"还没有收藏，点动态或杂志上的 ☆ 就能收藏到这里。",
  favKind:{feed:"动态",events:"行程",archive:"往期",works:"作品",mag:"杂志",book:"书展",solo:"个见"},
- birthday:"生日",none:"暂无",source:"来源",viewOrig:"查看原帖",saveImg:"⬇ 保存原图",saveVideo:"⬇ 保存视频",videoLabel:"▶ 视频",watchOrig:"看原视频",saveHint:"点「保存原图」下载，或长按图片保存",saveVideoHint:"视频可直接播放，点「保存视频」下载",origText:"原文",zhTrans:"中文翻译",saving:"正在下载原图…",saveFail:"下载失败，已打开原图，长按保存",
+ birthday:"生日",none:"暂无",source:"来源",viewOrig:"查看原帖",saveImg:"⬇ 保存原图",saveVideo:"⬇ 保存视频",videoLabel:"▶ 视频",watchOrig:"看原视频",saveHint:"点「保存原图」下载，或长按图片保存",saveVideoHint:"视频可直接播放，点「保存视频」下载",missingMediaHint:"⚠️ 图 / 视频还在补抓，先点原帖查看",origText:"原文",zhTrans:"中文翻译",saving:"正在下载原图…",saveFail:"下载失败，已打开原图，长按保存",
  installBtn:"安装到主屏幕",installGo:"安装",installTitle:"📲 把 MilkLove日记 装到手机",installDesc:"装好后桌面有图标，点开就是全屏 App，不用每次找链接。",installIOS:"iPhone：用 Safari 打开本页 → 点下方「分享」按钮 → 选「添加到主屏幕」→ 点「添加」。",installAndroid:"安卓：用 Chrome 打开本页 → 点右上角「⋮」菜单 → 选「安装应用」或「添加到主屏幕」。",installOk:"知道了",foot1:"和Milklove长长久久",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With MilkLove, forever and always",
  nav:{home:"Feed",sched:"Schedule",merch:"Moments",mag:"Magazines",me:"Me",works:"Works",favs:"Saved"},
@@ -543,7 +544,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  worksTitle:"🎬 Works",watched:"Watched ✓",markWatched:"Mark watched",watchedCount:"Watched {n} / {total}",cpTitle:"💗 CP Timeline",cpDesc:"The works Milk and Love have shared together.",
  favTitle:"⭐ My Saved Items",favEmpty:"Nothing saved yet. Tap ☆ on updates or magazines to save them here.",
  favKind:{feed:"Update",events:"Schedule",archive:"Past",works:"Work",mag:"Magazine",book:"Book fair",solo:"Solo meet"},
- birthday:"Birthday",none:"None",source:"Source",viewOrig:"View original",saveImg:"⬇ Save image",saveVideo:"⬇ Save video",videoLabel:"▶ Video",watchOrig:"Watch original",saveHint:"Tap Save image to download, or long-press the image",saveVideoHint:"Play the video here, or tap Save video to download",origText:"Original",zhTrans:"Chinese translation",saving:"Downloading…",saveFail:"Download failed; image opened, long-press to save",
+ birthday:"Birthday",none:"None",source:"Source",viewOrig:"View original",saveImg:"⬇ Save image",saveVideo:"⬇ Save video",videoLabel:"▶ Video",watchOrig:"Watch original",saveHint:"Tap Save image to download, or long-press the image",saveVideoHint:"Play the video here, or tap Save video to download",missingMediaHint:"⚠️ Photo / video is still being captured — open the original for now",origText:"Original",zhTrans:"Chinese translation",saving:"Downloading…",saveFail:"Download failed; image opened, long-press to save",
  installBtn:"Add to Home Screen",installGo:"Install",installTitle:"📲 Install MilkLove Diary",installDesc:"Get an icon on your home screen and open it full-screen like an app.",installIOS:"iPhone: open this page in Safari → tap Share → Add to Home Screen → Add.",installAndroid:"Android: open this page in Chrome → tap the ⋮ menu → Install app / Add to Home screen.",installOk:"Got it",foot1:"With MilkLove, forever and always",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไป",banner:"อยู่กับ MilkLove ตลอดไป",
  nav:{home:"อัปเดต",sched:"ตารางงาน",merch:"โมเมนต์",mag:"นิตยสาร",me:"ของฉัน",works:"ผลงาน",favs:"บันทึก"},
@@ -576,7 +577,7 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  worksTitle:"🎬 ผลงาน",watched:"ดูแล้ว ✓",markWatched:"ทำเครื่องหมายว่าดูแล้ว",watchedCount:"ดูแล้ว {n} / {total}",cpTitle:"💗 ไทม์ไลน์ CP",cpDesc:"ผลงานที่ Milk และ Love เดินทางมาด้วยกัน",
  favTitle:"⭐ รายการที่บันทึก",favEmpty:"ยังไม่มีรายการที่บันทึก แตะ ☆ ที่อัปเดตหรือนิตยสารเพื่อบันทึกไว้ที่นี่",
  favKind:{feed:"อัปเดต",events:"ตารางงาน",archive:"งานที่ผ่านมา",works:"ผลงาน",mag:"นิตยสาร",book:"งานหนังสือ",solo:"แฟนมีตเดี่ยว"},
- birthday:"วันเกิด",none:"ไม่มี",source:"แหล่งที่มา",viewOrig:"ดูต้นฉบับ",saveImg:"⬇ บันทึกรูป",saveVideo:"⬇ บันทึกวิดีโอ",videoLabel:"▶ วิดีโอ",watchOrig:"ดูวิดีโอต้นฉบับ",saveHint:"แตะบันทึกรูปเพื่อดาวน์โหลด หรือกดค้างที่รูป",saveVideoHint:"เล่นวิดีโอได้ที่นี่ หรือแตะบันทึกวิดีโอเพื่อดาวน์โหลด",origText:"ต้นฉบับ",zhTrans:"คำแปลภาษาจีน",saving:"กำลังดาวน์โหลด…",saveFail:"ดาวน์โหลดไม่สำเร็จ เปิดรูปแล้ว กดค้างเพื่อบันทึก",
+ birthday:"วันเกิด",none:"ไม่มี",source:"แหล่งที่มา",viewOrig:"ดูต้นฉบับ",saveImg:"⬇ บันทึกรูป",saveVideo:"⬇ บันทึกวิดีโอ",videoLabel:"▶ วิดีโอ",watchOrig:"ดูวิดีโอต้นฉบับ",saveHint:"แตะบันทึกรูปเพื่อดาวน์โหลด หรือกดค้างที่รูป",saveVideoHint:"เล่นวิดีโอได้ที่นี่ หรือแตะบันทึกวิดีโอเพื่อดาวน์โหลด",missingMediaHint:"⚠️ รูป / วิดีโอยังเก็บมาไม่ได้ เปิดต้นฉบับดูก่อนได้เลย",origText:"ต้นฉบับ",zhTrans:"คำแปลภาษาจีน",saving:"กำลังดาวน์โหลด…",saveFail:"ดาวน์โหลดไม่สำเร็จ เปิดรูปแล้ว กดค้างเพื่อบันทึก",
  installBtn:"เพิ่มไปยังหน้าจอหลัก",installGo:"ติดตั้ง",installTitle:"📲 ติดตั้ง MilkLove Diary",installDesc:"มีไอคอนบนหน้าจอหลัก เปิดเต็มจอเหมือนแอป ไม่ต้องหา ลิงก์ทุกครั้ง",installIOS:"iPhone: เปิดหน้านี้ใน Safari → แตะปุ่มแชร์ → เพิ่มไปยังหน้าจอหลัก → เพิ่ม",installAndroid:"Android: เปิดหน้านี้ใน Chrome → แตะเมนู ⋮ → ติดตั้งแอป / เพิ่มไปยังหน้าจอหลัก",installOk:"เข้าใจแล้ว",foot1:"อยู่กับ MilkLove ตลอดไป",foot2:"由@huuuyiiii03和@peekaboo_977共创"}
 };
 /* ================= state ================= */
@@ -732,7 +733,8 @@ function cardHTML(kind,it,opts={}){
   const mainMedia=m=>{
     if(m.type==="video"){
       if(m.src)return `<div class="feed-img"><video controls playsinline preload="none"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video><span class="feed-vtag">${esc(L.videoLabel)}</span>${saveBtn(m,0)}</div>`;
-      return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}">${m.poster?`<img loading="lazy" decoding="async" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'">`:`<span class="feed-ph">🩷 MilkLove 💚</span>`}<span class="feed-vtag">${esc(L.videoLabel)}</span><span class="feed-play">▶</span><span class="feed-go">${esc(L.watchOrig)} ↗</span></a></div>`;
+      if(!m.poster)return `<a class="feed-missing" href="${esc(it.url)}" target="_blank" rel="noopener"><span>▶ ${esc(L.missingMediaHint)}</span><span>${esc(L.watchOrig)} ↗</span></a>`;
+      return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" decoding="async" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'"><span class="feed-vtag">${esc(L.videoLabel)}</span><span class="feed-play">▶</span><span class="feed-go">${esc(L.watchOrig)} ↗</span></a></div>`;
     }
     return `<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><img loading="lazy" decoding="async" src="${esc(m.s)}" alt="${esc(pick(it,"title"))}" onerror="this.outerHTML='<span class=feed-ph>🩷 MilkLove 💚</span>'"><span class="feed-go">${esc(L.viewOrig)} ↗</span></a>${saveBtn(m,0)}</div>`;
   };
@@ -740,12 +742,13 @@ function cardHTML(kind,it,opts={}){
     ?(m.src?`<span class="feed-thumb"><video controls playsinline preload="none"${m.poster?` poster="${esc(m.poster)}"`:""} src="${esc(m.src)}"></video>${saveBtn(m,i)}</span>`
       :`<span class="feed-thumb"><a href="${esc(it.url)}" target="_blank" rel="noopener">${m.poster?`<img loading="lazy" decoding="async" src="${esc(m.poster)}" alt="${esc(pick(it,"title"))} ${i+1}">`:""}<span class="feed-play">▶</span></a></span>`)
     :`<span class="feed-thumb"><a href="${esc(m.f)}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${esc(m.s)}" alt="${esc(pick(it,"title"))} ${i+1}"></a>${saveBtn(m,i)}</span>`;
-  const nImg=feedMediaList.filter(m=>m.type==="image").length,nVid=feedMediaList.filter(m=>m.type==="video").length;
+  const nImg=feedMediaList.filter(m=>m.type==="image").length,nVid=feedMediaList.filter(m=>m.type==="video").length,nPlayVid=feedMediaList.filter(m=>m.type==="video"&&m.src).length;
+  const feedHint=kind==="feed"?(it.mediaIncomplete?`<p class="feed-hint">${esc(L.missingMediaHint)}</p>`:(nPlayVid?`<p class="feed-hint">${esc(L.saveVideoHint)}${feedMediaList.length>1?" · "+(nImg?nImg+" 📷 ":"")+(nVid?nVid+" 🎬":""):""}</p>`:nImg?`<p class="feed-hint">${esc(L.saveHint)}${feedMediaList.length>1?" · "+nImg+" 📷":""}</p>`:"")):"";
   const feedMedia=kind==="feed"&&it.url?(feedMediaList.length
     ?mainMedia(feedMediaList[0])
       +(feedMediaList.length>1?`<div class="feed-gallery">${feedMediaList.slice(1).map((m,i)=>thumbMedia(m,i+1)).join("")}</div>`:"")
-      +`<p class="feed-hint">${esc(nVid?L.saveVideoHint:L.saveHint)}${feedMediaList.length>1?" · "+(nImg?nImg+" 📷 ":"")+(nVid?nVid+" 🎬":""):""}</p>`
-    :`<div class="feed-img"><a href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(pick(it,"title"))}"><span class="feed-ph">🩷 MilkLove 💚</span><span class="feed-go">${esc(L.viewOrig)} ↗</span></a></div>`):"";
+      +feedHint
+    :`<a class="feed-missing" href="${esc(it.url)}" target="_blank" rel="noopener"><span>${esc(L.missingMediaHint)}</span><span>${esc(L.viewOrig)} ↗</span></a>`):"";
   return `<article class="card ${it.who&&it.who.includes("Love")&&!it.who.includes("Milk")?"pink":""}"${kind==="feed"&&it.url?` data-open="${esc(it.url)}"`:""}>
     ${starBtn(kind,it)}
     <b class="t">${kind==="feed"&&it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
