@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25 22:28 北京时间",
+ "updatedAt": "2026-12-25 22:42 北京时间",
  "feed": [
   {
    "date": "2026-12-25",
@@ -83,7 +83,7 @@
     {
      "type": "video",
      "src": "feed-media/DhXxUcLgYQ9/1.mp4.b64",
-     "poster": "feed-media/DhXxUcLgYQ9/1-poster.svg"
+     "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-reel-20261225-2025/1-poster.jpg"
     }
    ],
    "videos": [
@@ -96,8 +96,8 @@
    "img": "feed-media/DhXxUcLgYQ9/1-poster.svg",
    "imgs": [
     {
-     "s": "feed-media/DhXxUcLgYQ9/1-poster.svg",
-     "f": "feed-media/DhXxUcLgYQ9/1-poster.svg"
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-reel-20261225-2025/1-poster-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-reel-20261225-2025/1-poster.jpg"
     }
    ]
   },
