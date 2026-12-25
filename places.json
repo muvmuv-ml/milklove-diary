@@ -14,7 +14,10 @@
       "status": "2026-12-25 核查时显示营业中；地点资料列每日 11:00–22:00。",
       "tip": "这是正式清单里少数能直接复刻“同款消费”的地点；可拍门头和面包柜，点单后在不影响其他顾客的位置拍照。",
       "id": "th-01",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-01.jpg",
+      "imageSource": "https://www.instagram.com/p/DMuvYRLzWft/",
+      "imageCredit": "Love 本人 Instagram @loverrukk"
     },
     {
       "name": "Dog In Town Ari 狗狗咖啡馆",
@@ -30,7 +33,10 @@
       "status": "2026-12-25 核查时显示营业中；公开资料多列每日 11:00–20:00，入场规则和费用可能调整。",
       "tip": "工作日上午相对安静；遵守店内与狗狗互动规则，不要带自己的狗进入咖啡馆区域。",
       "id": "th-02",
-      "area": "Ari"
+      "area": "Ari",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-02.jpg",
+      "imageSource": "https://www.instagram.com/p/DGzGakQBLZC/",
+      "imageCredit": "Dog In Town 店铺官方 Instagram @dog_in_town"
     },
     {
       "name": "Matin Kim，Central Chidlom 2 楼",
@@ -46,7 +52,10 @@
       "status": "永久门店；2026 年 11 月零售报道仍列出 Central Chidlom 分店。注意不要与后来开设的 Central Embassy 旗舰店混淆，Milk、Love 出席的是 Central Chidlom 2 楼。",
       "tip": "优先拍 2 楼门店招牌和橱窗；这是少数有明确证据证明两人同到一家长期门店的地点。",
       "id": "th-03",
-      "area": "Chidlom"
+      "area": "Chidlom",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-03.jpg",
+      "imageSource": "https://www.instagram.com/p/DQtgBo4kpns/",
+      "imageCredit": "Matin Kim 品牌官方 Instagram @matinkim_magazine"
     },
     {
       "name": "Lyn around，centralwOrld 2 楼 Eden 区",
@@ -62,7 +71,10 @@
       "status": "商场内长期品牌店；2026-02-09 centralwOrld 官方内容仍将 Lyn around 列在 2 楼 Eden 区。Winter 2025 活动陈列已经结束。",
       "tip": "拍门店和当季包袋/服饰即可，不要向粉丝承诺还能看到 2025 年冬季活动布景。",
       "id": "th-04",
-      "area": "centralwOrld"
+      "area": "centralwOrld",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-04.jpg",
+      "imageSource": "https://www.instagram.com/reel/DOvbg7wEn-6/",
+      "imageCredit": "centralwOrld 商场官方 Instagram @centralworld"
     },
     {
       "name": "maison KEEPS 旗舰店，Siam Center 1 楼",
@@ -79,7 +91,10 @@
       "status": "永久旗舰店；品牌门店页列每日 10:00–22:00。",
       "tip": "店面本身较适合拍照；进入试衣或近距离拍摄前先询问店员。",
       "id": "th-05",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-05.jpg",
+      "imageSource": "https://www.instagram.com/p/DdTMvl8EuRr/",
+      "imageCredit": "maison KEEPS 品牌官方 Instagram @maisonkeeps"
     },
     {
       "name": "Coach Play Siam Square",
@@ -96,7 +111,10 @@
       "status": "Coach Thailand 官方页面仍列出该店；公开资料列每日 11:00–20:00。",
       "tip": "独立街店比商场专柜更容易拍全门头；可与 Standard Bun 安排在同一条 Siam Square 路线，但两家店的证据和到访者不同，应分别标注。",
       "id": "th-06",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-06.jpg",
+      "imageSource": "https://www.instagram.com/p/DcVwm4CGEmt/",
+      "imageCredit": "Pacifica Group（@pacificagroup）Instagram 开幕回顾帖首图"
     },
     {
       "name": "G-SHOCK CASIO 旗舰店，centralwOrld 3 楼",
@@ -112,7 +130,10 @@
       "status": "永久旗舰店；2026-12-25 核查时显示营业中，地点资料列每日 10:00–22:00。个别目录对区域名称写法不同，现场以 3 楼品牌招牌为准。",
       "tip": "适合拍旗舰店门头和手表墙；不要只写 centralwOrld，必须标明 3 楼具体门店。",
       "id": "th-07",
-      "area": "centralwOrld"
+      "area": "centralwOrld",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-07.jpg",
+      "imageSource": "https://www.centralretail.com/en/newsroom/news-and-activities/1272/central-marketing-group-cmg-in-collaboration-with-casio-thailand-reinforces-its-position-as-a-global-watch-leader-with-the-opening-of-new-g-shock-casio-flagship-store-at-centralworld-elevating-the-complete-g-shock-experience-for-consumers-in-thailand",
+      "imageCredit": "Central Retail 官方新闻稿配图（CMG × CASIO Thailand 旗舰店开幕）"
     },
     {
       "name": "Chow Tai Fook 周大福，Siam Paragon 1 楼",
@@ -129,7 +150,10 @@
       "status": "永久精品店；Siam Paragon 目录列 1 楼、每日 10:00–20:00。",
       "tip": "珠宝店安保较严格，建议只在商场公共走道拍门头，不隔着柜台近拍顾客或商品。",
       "id": "th-08",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-08.jpg",
+      "imageSource": "https://www.instagram.com/p/DXy6iw0k97i/",
+      "imageCredit": "Siam Paragon 官方（@siamparagonshopping）Instagram 开幕帖首图"
     },
     {
       "name": "Saint Laurent，EmQuartier",
@@ -146,7 +170,10 @@
       "status": "品牌官方门店定位仍列出该店；2026-12-25 核查时显示营业中。不要与 Siam Paragon 的 Saint Laurent 分店混淆。",
       "tip": "从商场走道拍黑色门头即可；正式文案只写 Milk 到访，不把粉丝站对 Love 的记录升级为品牌官方确认。",
       "id": "th-09",
-      "area": "Sukhumvit"
+      "area": "Sukhumvit",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-09.jpg",
+      "imageSource": "https://www.instagram.com/p/DJtT36izE9c/",
+      "imageCredit": "BURO Malaysia（@buromalaysia）Instagram 新店开幕帖首图"
     },
     {
       "name": "Balenciaga，Siam Paragon M 楼 M08",
@@ -162,7 +189,10 @@
       "status": "品牌官方门店定位和 Siam Paragon 目录均仍列出该店；营业时间以品牌页当日显示为准。",
       "tip": "M 楼靠近 BTS 出口，适合与 Siam Pavalai、周大福组成同一商场路线；三处证据不同，不要合并成“她们逛了整个商场”。",
       "id": "th-10",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-10.jpg",
+      "imageSource": "https://ellementhailand.com/belenciaga-siam-paragon-grand-opening/",
+      "imageCredit": "ELLE Thailand 报道配图（Balenciaga Siam Paragon 新形象门店）"
     },
     {
       "name": "Siam Square Walking Street",
@@ -178,7 +208,10 @@
       "status": "步行街仍为公共区域；2026-01-31 的 Eucerin 临时活动装置已经结束。",
       "tip": "文案应写“活动曾在这里举行”，不要写成 Eucerin 永久门店；周末人流大，拍街景时注意避开摊位和行人。",
       "id": "th-11",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-11.jpg",
+      "imageSource": "https://www.instagram.com/p/DUVPRYtCRkD/",
+      "imageCredit": "MuvMuv 官方 Instagram（@muvmuv.gmmtv）"
     },
     {
       "name": "Banthat Thong Walking Street，Chula Soi 5",
@@ -195,7 +228,10 @@
       "status": "步行街和美食街区域仍可到访；GREEN HUG 临时市集已经结束。",
       "tip": "傍晚拍街道和 Chula Soi 5 标识；不要把整条街写成 Muv 固定打卡装置，也不要与同街具体餐厅混为一谈。",
       "id": "th-12",
-      "area": "Banthat Thong"
+      "area": "Banthat Thong",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-12.jpg",
+      "imageSource": "https://www.facebook.com/gmmtvofficial/posts/pfbid0FLe7ShDjPx8FpYx3RQpD9j5mDFC3otcmG9BCZ4r6JiKrPpE8UKVsQNjzzCXAyTEKl",
+      "imageCredit": "GMMTV 官方 Facebook"
     },
     {
       "name": "Benchasiri Park",
@@ -212,7 +248,10 @@
       "status": "公园仍开放；曼谷市公园页面列每日 04:30–22:00、免费入园。2026-12-21 的运动活动已经结束。",
       "tip": "拍公园入口、湖边和 BTS Phrom Phong 方向街景；注意不要与 Benjakitti Park（สวนเบญจกิติ）混淆。",
       "id": "th-13",
-      "area": "Sukhumvit"
+      "area": "Sukhumvit",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-13.jpg",
+      "imageSource": "https://www.thairath.plus/lifestyle/life/2979660",
+      "imageCredit": "Thairath 报道配图（MAMA OK ROSE' 活动现场）"
     },
     {
       "name": "Union Hall，Union Mall 6 楼",
@@ -227,7 +266,10 @@
       "status": "商场和场馆仍在使用；Union Hall 内部通常只在活动期间凭票进入。",
       "tip": "非活动日拍 6 楼场馆入口和 Union Mall 外立面；不要承诺可以进入空场馆。",
       "id": "th-14",
-      "area": "Lat Phrao"
+      "area": "Lat Phrao",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-14.jpg",
+      "imageSource": "https://www.motorist.co.th/en/article/2358/union-hall-union-co-event-mall-a-new-event-venue-perfect-for-party-enthusiasts",
+      "imageCredit": "unionhallthailand（场馆官方图，Motorist Thailand 文章标注 Photo Credit: unionhallthailand）"
     },
     {
       "name": "Siam Pavalai Royal Grand Theatre，Siam Paragon 6 楼",
@@ -243,7 +285,10 @@
       "status": "Siam Paragon 和 Paragon Cineplex 仍营业；影厅内部需要电影票或活动票。",
       "tip": "在 6 楼公共区域拍 Siam Pavalai 名称和影院大堂；与 Balenciaga、周大福同商场但楼层不同。",
       "id": "th-15",
-      "area": "Siam"
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-15.jpg",
+      "imageSource": "https://www.sanook.com/movie/185027/",
+      "imageCredit": "Sanook 报道配图（《Whale Store xoxo》Final EP. Fan Meeting 现场）"
     },
     {
       "name": "SF World Cinema，centralwOrld Cinema 15",
@@ -276,7 +321,10 @@
       "status": "商场和活动厅仍在使用；活动厅内部通常只在活动期间开放。",
       "tip": "拍 3 楼 MCC Hall 入口；该地点离市中心较远，适合与 Union Mall 分开安排，不要写成步行可达。",
       "id": "th-17",
-      "area": "Bangkapi"
+      "area": "Bangkapi",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-17.jpg",
+      "imageSource": "https://www.thaiticketmajor.com/variety/exclusive/16050/",
+      "imageCredit": "ThaiTicketMajor"
     },
     {
       "name": "ICONSIAM Hall，ICONSIAM 7 楼",
@@ -292,7 +340,10 @@
       "status": "ICONSIAM 和活动厅仍在使用；活动厅内部通常需要活动票。",
       "tip": "拍 7 楼活动厅前厅和湄南河一侧商场外景；不要把河滨公共区域误写成活动厅内部。",
       "id": "th-18",
-      "area": "ICONSIAM"
+      "area": "ICONSIAM",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-18.jpg",
+      "imageSource": "https://www.iconsiamhall.com/images/inspire-03.jpg",
+      "imageCredit": "ICONSIAM Hall 官方网站"
     },
     {
       "name": "Queen Sirikit National Convention Center，Exhibition Hall 3–4",
@@ -309,7 +360,10 @@
       "status": "会议中心仍在使用；Exhibition Hall 内部开放情况取决于当期展会。",
       "tip": "拍主入口、MRT QSNCC 标识和 Exhibition Hall 3–4 指示；不要与 Queen Sirikit Park 混淆，两者不是同一地点。",
       "id": "th-19",
-      "area": "QSNCC"
+      "area": "QSNCC",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-19.jpg",
+      "imageSource": "https://www.qsncc.com/images/about/glance/content-media-02.jpg",
+      "imageCredit": "QSNCC 官方网站"
     },
     {
       "name": "IMPACT Arena，Muang Thong Thani",
@@ -325,7 +379,10 @@
       "status": "IMPACT 综合体和竞技场仍在使用；场馆内部通常需要活动票。",
       "tip": "只建议活动日或顺路去 Muang Thong Thani 时安排；从曼谷市中心前往需预留充足交通时间。",
       "id": "th-20",
-      "area": "Muang Thong Thani"
+      "area": "Muang Thong Thani",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-20.jpg",
+      "imageSource": "https://www.impact.co.th/th/organizers/venues/impact-arena",
+      "imageCredit": "IMPACT 官方网站"
     }
   ]
 }

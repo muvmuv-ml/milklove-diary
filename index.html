@@ -1368,7 +1368,7 @@ function placesHTML(){
   h+=items.map(x=>{
     const done=visited.includes(x.id);
     const ev=(x.evidence||[]).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${lang==="en"?"Source":lang==="th"?"หลักฐาน":"出处"} ${i+1} ↗</a>`).join(" · ");
-    return `<article class="card ${done?"place-visited":""}"><b class="t">${esc(x.name)}</b>
+    return `<article class="card ${done?"place-visited":""}">${x.image?`<div class="feed-img"><img loading="lazy" decoding="async" src="${esc(x.image)}" alt="${esc(x.name)}" onerror="this.parentElement.remove()"></div>${x.imageCredit?`<p class="meta">📷 ${esc(x.imageCredit)}${x.imageSource?` · <a href="${esc(x.imageSource)}" target="_blank" rel="noopener">${lang==="en"?"Photo source":lang==="th"?"แหล่งภาพ":"照片出处"} ↗</a>`:""}</p>`:""}`:""}<b class="t">${esc(x.name)}</b>
     <div class="place-meta"><span class="badge">${esc(x.who)}</span><span class="badge gray">${esc(x.area)}</span><span class="badge orange">${esc(x.category)}</span></div>
     <p>${esc(x.evidenceDate)}</p><p class="meta">📍 ${esc(x.address)}</p>
     <p>${esc(x.status)}</p><p>💡 ${esc(x.tip)}</p>
