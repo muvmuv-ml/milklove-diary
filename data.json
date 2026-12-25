@@ -6673,7 +6673,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-25 13:40:51 北京时间",
+    "lastCheck": "2026-12-25 14:21:05 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6797,11 +6797,6 @@
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4059709535919532207",
-        "expected": 1,
-        "missing": 1
-      },
       {
         "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
         "expected": 1,
