@@ -1009,6 +1009,8 @@ def _merge_data(remote, local):
         old = by_url.get(key)
         if old is None:
             feed.append(copy.deepcopy(it)); by_url[key] = feed[-1]; continue
+        if old.get("mediaLocked"):
+            continue
         local_media = actual_media_count(it); remote_media = actual_media_count(old)
         if local_media > remote_media or (old.get("mediaIncomplete")
                                           and not it.get("mediaIncomplete")
