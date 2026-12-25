@@ -54,7 +54,7 @@ Dedup by URL, newest first, cap feed 160, updatedAt Beijing time.
    re-checks the whole feed incl. manual entries). Never silently
    publish 1 photo of a multi-photo post as if it were complete.
 """
-import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.parse, urllib.error
+import copy, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -987,35 +987,117 @@ def git(*args):
     return subprocess.run(["git", "-C", ROOT, *args],
                           capture_output=True, text=True)
 
+def _url_key(it):
+    return (it.get("url") or "").split("?")[0].rstrip("/")
+
+def _merge_data(remote, local):
+    """Semantic union for concurrent manual syncs.
+
+    A plain git rebase of data.json can silently drop a manual entry or
+    its media when an auto run started from an older checkout (observed
+    2026-12-25: Love 14:03 story and 13:05 video were overwritten by
+    heartbeat commits). Remote (newer manual) text wins; local auto items
+    are unioned in by URL and may only upgrade media completeness.
+    """
+    out = copy.deepcopy(remote)
+    feed = out.get("feed", [])
+    by_url = {_url_key(i): i for i in feed if _url_key(i)}
+    for it in local.get("feed", []):
+        key = _url_key(it)
+        if not key:
+            continue
+        old = by_url.get(key)
+        if old is None:
+            feed.append(copy.deepcopy(it)); by_url[key] = feed[-1]; continue
+        local_media = actual_media_count(it); remote_media = actual_media_count(old)
+        if local_media > remote_media or (old.get("mediaIncomplete")
+                                          and not it.get("mediaIncomplete")
+                                          and local_media >= remote_media):
+            for field in ("media", "imgs", "videos", "img", "isVideo",
+                          "mediaExpected"):
+                if field in it:
+                    old[field] = copy.deepcopy(it[field])
+            if not it.get("mediaIncomplete"):
+                old.pop("mediaIncomplete", None); old.pop("mediaMissing", None)
+    def _key(i):
+        return i.get("ts") or parse_ts(i.get("date")) or 0
+    out["feed"] = sorted(feed, key=_key, reverse=True)[:200]
+    for k, v in local.items():
+        if k not in out and k not in ("feed", "autoState", "updatedAt"):
+            out[k] = copy.deepcopy(v)
+    state = out.setdefault("autoState", {})
+    state.update(copy.deepcopy(local.get("autoState", {})))
+    incomplete = [{"url": i.get("url"), "expected": i.get("mediaExpected"),
+                   "missing": i.get("mediaMissing")}
+                  for i in out["feed"] if i.get("mediaIncomplete")]
+    if incomplete:
+        state["mediaIncomplete"] = incomplete
+    else:
+        state.pop("mediaIncomplete", None)
+    out["updatedAt"] = max(str(remote.get("updatedAt") or ""),
+                           str(local.get("updatedAt") or ""))
+    return out
+
+def _is_ancestor(a, b):
+    return git("merge-base", "--is-ancestor", a, b).returncode == 0
+
 def commit_push(message):
-    """Commit data.json and push. Only inside GitHub Actions; the checkout
-    token persists, so this works even with the old workflow whose commit
-    step is skipped when the script step fails."""
+    """Commit data.json and push. Only inside GitHub Actions.
+
+    If a manual sync landed while this run was fetching, semantically
+    merge with origin/main instead of rebasing data.json as text, so
+    manual entries/media are never overwritten by a stale heartbeat.
+    Returns the merged data dict when a merge happened (caller must
+    adopt it), else None.
+    """
     if not os.environ.get("GITHUB_ACTIONS"):
-        return
+        return None
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com")
-    if not git("status", "--porcelain", "--", "data.json",
-               "feed-media").stdout.strip():
-        return
-    git("add", "-A", "--", "data.json", "feed-media")
-    if git("commit", "-m", message).returncode != 0:
-        print("git commit failed", file=sys.stderr)
-        return
-    if git("push").returncode == 0:
-        print("pushed:", message)
-        return
-    # Someone (manual sync) pushed meanwhile: rebase and retry once.
-    if git("pull", "--rebase", "origin", "main").returncode != 0:
-        git("rebase", "--abort")
-        print("git rebase conflict; leaving commit for workflow step",
+    merged = None
+    for attempt in range(3):
+        git("fetch", "origin", "main")
+        head = git("rev-parse", "HEAD").stdout.strip()
+        origin = git("rev-parse", "origin/main").stdout.strip()
+        if origin and head and origin != head and not _is_ancestor(origin, head):
+            try:
+                local = json.load(open(DATA, encoding="utf-8"))
+            except Exception:
+                local = {}
+            shown = git("show", "origin/main:data.json")
+            try:
+                remote = json.loads(shown.stdout)
+            except Exception:
+                remote = {}
+            merged = _merge_data(remote, local)
+            media_dir = os.path.join(ROOT, "feed-media")
+            stash = None
+            if os.path.isdir(media_dir):
+                stash = tempfile.mkdtemp(prefix="feed-media-")
+                shutil.copytree(media_dir, os.path.join(stash, "feed-media"))
+            git("reset", "--hard", "origin/main")
+            if stash:
+                shutil.copytree(os.path.join(stash, "feed-media"), media_dir,
+                                dirs_exist_ok=True)
+                shutil.rmtree(stash, ignore_errors=True)
+            prune_media(merged)
+            save(merged)
+            print("merged with newer origin/main before push", file=sys.stderr)
+        if not git("status", "--porcelain", "--", "data.json",
+                   "feed-media").stdout.strip():
+            return merged
+        git("add", "-A", "--", "data.json", "feed-media")
+        if git("commit", "-m", message).returncode != 0:
+            print("git commit failed", file=sys.stderr)
+            return merged
+        if git("push").returncode == 0:
+            print("pushed:", message)
+            return merged
+        print(f"push rejected (attempt {attempt + 1}); merging origin",
               file=sys.stderr)
-        return
-    if git("push").returncode == 0:
-        print("pushed after rebase:", message)
-    else:
-        print("git push failed", file=sys.stderr)
+    print("git push failed after semantic merge retries", file=sys.stderr)
+    return merged
 
 # ---------------------------------------------------------------- main
 def merge(data, fresh):
@@ -1149,8 +1231,10 @@ def main():
         for i in new:
             print("NEW:", i["source"], i["url"])
         save(data)
-        commit_push(f"auto: update feed ({name})" if new
-                    else "auto: heartbeat")
+        merged = commit_push(f"auto: update feed ({name})" if new
+                             else "auto: heartbeat")
+        if merged is not None:
+            data = merged; state = data.setdefault("autoState", {})
     # Final heartbeat so a run with every source skipped/failed still leaves
     # evidence; failure exit code AFTER pushes so the run turns red as alarm
     # without discarding fetched items.
@@ -1159,7 +1243,9 @@ def main():
         print(f"media backfill: {filled} items filled")
         if filled:
             save(data)
-            commit_push("auto: backfill X/TikTok original media")
+            merged = commit_push("auto: backfill X/TikTok original media")
+            if merged is not None:
+                data = merged; state = data.setdefault("autoState", {})
     except Exception as e:
         print(f"media backfill FAILED: {e}", file=sys.stderr)
     incomplete = audit_feed(data)
@@ -1169,7 +1255,9 @@ def main():
     state["lastCheck"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M:%S 北京时间")
     state["lastFailures"] = failures
     save(data)
-    commit_push("auto: heartbeat")
+    merged = commit_push("auto: heartbeat")
+    if merged is not None:
+        data = merged; state = data.setdefault("autoState", {})
     if failures:
         print("failed sources:", ", ".join(failures), file=sys.stderr)
     sys.exit(1 if "IG posts" in failures else 0)
