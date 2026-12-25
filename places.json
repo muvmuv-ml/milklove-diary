@@ -674,6 +674,170 @@
    "imageSource": "https://www.instagram.com/p/DRzDByok_PO/",
    "imageCredit": "Milk 本人 Instagram @panly.v",
    "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-54.jpg"
+  },
+  {
+   "address": "25 Ari 4 Fang Nua Alley, Samsen Nai, Phaya Thai, Bangkok 10400（GUMP's Ari 内）",
+   "area": "Ari",
+   "category": "美式汉堡/奶昔店（历史店）",
+   "evidence": [
+    "https://www.youtube.com/watch?v=5Rxh7YKGlo4"
+   ],
+   "evidenceDate": "2022-07-27 Milk 本人 Panly 视频「3 家美式咖啡馆」到访，画面招牌 fats & angry 直证。",
+   "id": "th-55",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-55.jpg",
+   "imageCredit": "Milk 本人 Panly YouTube 视频画面",
+   "imageSource": "https://www.youtube.com/watch?v=5Rxh7YKGlo4",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Fats+and+Angry+Ari+Bangkok",
+   "name": "Fats and Angry（Ari 分店，GUMP's Ari）",
+   "status": "历史店：核查日期 2026-12-25，分店疑已永久停业，不能当现可打卡。",
+   "tip": "Milk 视频同款美式 diner，红白卡座棋盘格；已停业，只作历史记录，别白跑。",
+   "who": "Milk"
+  },
+  {
+   "address": "254 Phaya Thai Road, Wang Mai, Pathum Wan, Bangkok（朱拉隆功大学体育场一带，Soi Chulalongkorn 9）",
+   "area": "Chulalongkorn",
+   "category": "1950s 美式-泰式 diner（历史店）",
+   "evidence": [
+    "https://www.youtube.com/watch?v=5Rxh7YKGlo4"
+   ],
+   "evidenceDate": "2022-07-27 Milk 本人 Panly 视频到访，粉色霓虹招牌 Queen's 直证。",
+   "id": "th-56",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-56.jpg",
+   "imageCredit": "Milk 本人 Panly YouTube 视频画面",
+   "imageSource": "https://www.youtube.com/watch?v=5Rxh7YKGlo4",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Queen%27s+Chula+Cafe+Bangkok",
+   "name": "Queen's Chula Cafe（ควีนส์ จุฬา คาเฟ่，历史店）",
+   "status": "历史店：核查日期 2026-12-25，疑已永久停业，不能当现可打卡。",
+   "tip": "Milk 视频同款 1950s diner；已停业，只作历史记录，别白跑。",
+   "who": "Milk"
+  },
+  {
+   "address": "1/F Beacon Zone, CentralWorld, 999/9 Rama I Road, Pathum Wan, Bangkok",
+   "area": "Siam / CentralWorld",
+   "category": "品牌咖啡馆/甜品",
+   "evidence": [
+    "https://www.instagram.com/p/DLMjgFXzxrT/"
+   ],
+   "evidenceDate": "2025-06-22 Milk 本人 Instagram 帖拍蛋糕柜（红丝绒蛋糕 ฿265、RALPH'S 标识），无推广文案，私人到访；泰国首店当时仅 CentralWorld 一家，分店坐实。",
+   "id": "th-57",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-57.jpg",
+   "imageCredit": "Milk 本人 Instagram @panly.v",
+   "imageSource": "https://www.instagram.com/p/DLMjgFXzxrT/",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Ralph%27s+Coffee+CentralWorld+Bangkok",
+   "name": "Ralph's Coffee，CentralWorld",
+   "status": "核查日期 2026-12-25：仍有公开营业信息，出发前再确认当日时间。",
+   "tip": "同款机位是蛋糕柜，红丝绒蛋糕切片；品牌咖啡馆，Milk 是私人到访非站台。",
+   "who": "Milk"
+  },
+  {
+   "address": "55 Moo 2, Soi Thesaban Bangpu 72, Sukhumvit Road, Thai Ban, Mueang Samut Prakan, Samut Prakan 10280",
+   "area": "Bang Pu, Samut Prakan",
+   "category": "海边餐厅/陶瓷咖啡馆",
+   "evidence": [
+    "https://www.instagram.com/p/C5fcbd7riyc/"
+   ],
+   "evidenceDate": "【粉丝识别·待核实】2024-04-07 Milk 本人 Instagram 帖：黄色香蕉形陶瓷盘香蕉可丽饼+陶器店+竹天花+砖吧台悬挂马克杯，与该店招牌组合强匹配，无招牌直证。",
+   "id": "th-58",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-58.jpg",
+   "imageCredit": "Milk 本人 Instagram @panly.v",
+   "imageSource": "https://www.instagram.com/p/C5fcbd7riyc/",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Sailom+Bangpu+Samut+Prakan",
+   "name": "Sailom Bangpu（สายลม บางปู，Ceramic Coffee / Banana Crepe Bangpu 区）",
+   "status": "待核实·粉丝识别；核查日期 2026-12-25：Sailom Bangpu 复合体仍有营业信息，Ceramic Coffee 子单元当前状态未坐实，出发前确认。",
+   "tip": "粉丝识别·待核实：地点由画面餐具/内景比对识别，非本人地点标签或官方确认。点招牌香蕉可丽饼（香蕉形陶瓷盘），顺逛陶器店。",
+   "who": "Milk"
+  },
+  {
+   "address": "RCB Galleria 2, 2nd Floor, River City Bangkok, 23 Charoen Krung Soi 24, Talard Noi, Sampantawong, Bangkok 10100",
+   "area": "Charoen Krung / River City",
+   "category": "画廊/展览（已结束）",
+   "evidence": [
+    "https://www.instagram.com/p/C4kvAzwBR1L/",
+    "https://trendygallery.co.th/exhibition/chalottes-castle/"
+   ],
+   "evidenceDate": "【粉丝识别·待核实】2024-03-16 Milk 本人 Instagram 帖 Mackcha/Chalotte 作品与装置，落在展期 2024-03-02 至 04-28 内，作品+日期窗匹配。",
+   "id": "th-59",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-59.jpg",
+   "imageCredit": "Milk 本人 Instagram @panly.v",
+   "imageSource": "https://www.instagram.com/p/C4kvAzwBR1L/",
+   "maps": "https://www.google.com/maps/search/?api=1&query=River+City+Bangkok",
+   "name": "Chalotte's Castle 展 / Trendy Gallery，River City Bangkok（历史展览）",
+   "status": "历史展览：已于 2024-04-28 结束；River City Bangkok 场地仍在，看当期展览。",
+   "tip": "粉丝识别·待核实。Milk 看 Chalotte 画作/鲸鱼投影；展已结束，别按展名找。",
+   "who": "Milk"
+  },
+  {
+   "address": "50 Sukhumvit 51 Alley, Khlong Tan Nuea, Watthana, Bangkok 10110",
+   "area": "Thonglor / Sukhumvit 51",
+   "category": "Barre 健身工作室",
+   "evidence": [
+    "https://www.youtube.com/watch?v=B6HSbCrzAbU"
+   ],
+   "evidenceDate": "2026-10-14 GMMTV《ARM SHARE EP.215》发布，Milk、Love 在此上 Barre Workout 课，画面招牌+官方字幕点名 Sukhumvit 51 分店。",
+   "id": "th-60",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-60.jpg",
+   "imageCredit": "GMMTV 官方视频画面",
+   "imageSource": "https://www.youtube.com/watch?v=B6HSbCrzAbU",
+   "maps": "https://www.google.com/maps/search/?api=1&query=CURVE+BKK+Sukhumvit+51+Bangkok",
+   "name": "CURVE BKK（Sukhumvit 51 分店）",
+   "status": "核查日期 2026-12-25：仍在营业，课程须预约，出发前确认。",
+   "tip": "节目体验课同款，不是 Milk 日常健身房；想同款先预约 barre 课。",
+   "who": "Milk、Love"
+  },
+  {
+   "address": "现址：Nakniwat 45 一带, Lat Phrao, Bangkok（搬迁后地址；旧址 Nawamin City Avenue, 299 Prasert-Manukit Road）",
+   "area": "Lat Phrao / Nakniwat 45（现址）",
+   "category": "花店/插花",
+   "evidence": [
+    "https://www.youtube.com/watch?v=hPTImBPFAzE"
+   ],
+   "evidenceDate": "2024-02-14 GMMTV《ARM SHARE EP.146》发布，官方简介与字幕点名，Milk、Love 在店学插花做情人节花桶；拍摄时店址未核实。",
+   "id": "th-61",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-61.jpg",
+   "imageCredit": "GMMTV 官方视频封面",
+   "imageSource": "https://www.youtube.com/watch?v=hPTImBPFAzE",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Morning+Glory+by+Four+Bangkok",
+   "name": "Morning Glory by Four（花店）",
+   "status": "核查日期 2026-12-25：现址为搬迁后地址，拍摄时在旧址还是现址未坐实，出发前确认。",
+   "tip": "同款是学插花/花桶；别把现址当拍摄原址。",
+   "who": "Milk、Love"
+  },
+  {
+   "address": "928 Sukhumvit Road, Phra Khanong, Khlong Toei, Bangkok 10110（BTS Ekkamai 步行可达）",
+   "area": "Ekkamai",
+   "category": "天文馆/科学教育中心",
+   "evidence": [
+    "https://www.youtube.com/watch?v=z9ILgh5Wca8"
+   ],
+   "evidenceDate": "2024-05-18 GMMTV《School Rangers EP.15》发布，官方简介点名 23.5 剧组（含 Milk、Love）去曼谷天文馆游玩。",
+   "id": "th-62",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-62.jpg",
+   "imageCredit": "GMMTV 官方视频封面",
+   "imageSource": "https://www.youtube.com/watch?v=z9ILgh5Wca8",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Bangkok+Planetarium",
+   "name": "Bangkok Planetarium（ท้องฟ้าจำลองกรุงเทพ，曼谷天文馆）",
+   "status": "核查日期 2026-12-25：2026-12-22 翻新重开，场次以官方当日公告为准。",
+   "tip": "剧组节目同款，公众可购票；先查当日穹顶场次。",
+   "who": "Milk、Love"
+  },
+  {
+   "address": "Bangkok Cooperative Building 9F, 1221/39 Sukhumvit Road, Khlong Tan Nuea, Watthana, Bangkok 10110（Major Cineplex Sukhumvit，近 BTS Ekkamai）",
+   "area": "Ekkamai",
+   "category": "室内滑冰场",
+   "evidence": [
+    "https://thestandard.co/life/4-hours-life-milk-pansa/",
+    "https://www.instagram.com/p/DfHCJRoiFlH/"
+   ],
+   "evidenceDate": "2026-10-30 THE STANDARD LIFE《4 HOURS LIFE with Milk Pansa》实地跟拍，Milk 在此第一次滑冰（媒体专题）。",
+   "id": "th-63",
+   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-63.jpg",
+   "imageCredit": "THE STANDARD LIFE 官方文章图",
+   "imageSource": "https://thestandard.co/life/4-hours-life-milk-pansa/",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Sub-Zero+Ice+Skate+Club+Ekkamai+Bangkok",
+   "name": "Sub-Zero Ice Skate Club（Sukhumvit–Ekkamai）",
+   "status": "核查日期 2026-12-25：仍有公开营业信息，出发前确认场次。",
+   "tip": "媒体专题同款滑冰；新手可租鞋，查公众场次。",
+   "who": "Milk"
   }
  ]
 }
