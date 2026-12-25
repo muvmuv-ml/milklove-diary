@@ -6,7 +6,7 @@
       "title": "Muv 快拍：视频快拍",
       "titleEn": "Muv story: video story",
       "titleTh": "สตอรี่ Muv: สตอรี่วิดีโอ",
-      "summary": "Muv 于 2026-12-25 11:51（北京时间）发视频快拍，无文字。⚠️原帖共1个媒体，已同步0个，还缺1个原视频，正在补抓，先点原链接看。",
+      "summary": "Muv 于 2026-12-25 11:51（北京时间）发视频快拍，无文字。⚠️原帖共1个媒体，已同步0个，还缺1个原视频，正在补抓，先点原链接看。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
       "summaryEn": "Muv posted a video story at 11:51 on Dec 25, 2026 (Beijing time), no text. ⚠️1 media in original, 0 synced, 1 original video missing, being fetched; tap the original link for now.",
       "summaryTh": "25 ธ.ค. 2026 เวลา 11:51 (เวลาปักกิ่ง) Muv ลงสตอรี่วิดีโอ ไม่มีข้อความ ⚠️ต้นฉบับมี 1 สื่อ ซิงก์แล้ว 0 ยังขาดวิดีโอต้นฉบับ 1 กำลังตามเก็บ กดลิงก์ต้นฉบับดูก่อน",
       "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4059672547606931660",
@@ -40,7 +40,7 @@
       "title": "GMMTV 艾特 Muv：《I'm Your MUVMUV》YouTube 播放量破 100 万致谢",
       "titleEn": "GMMTV tags Muv: thank you for 1M+ YouTube views on I'm Your MUVMUV",
       "titleTh": "GMMTV แท็ก Muv: ขอบคุณยอดวิว YouTube I'm Your MUVMUV เกิน 1 ล้าน",
-      "summary": "GMMTV 于 2026-12-25 11:03（北京时间）发 Reel 并艾特 Muv：「感谢 YouTube 播放量破 100 万🎉 I'm Your MUVMUV - MUVMUV 🧡💌✨」#ImYourMUVMUVmv1M #ImYourMUVMUV #MUVMUV #GMMTV。⚠️原帖共1个媒体，已同步0个，还缺1个原视频，正在补抓，先点原链接看。",
+      "summary": "GMMTV 于 2026-12-25 11:03（北京时间）发 Reel 并艾特 Muv：「感谢 YouTube 播放量破 100 万🎉 I'm Your MUVMUV - MUVMUV 🧡💌✨」#ImYourMUVMUVmv1M #ImYourMUVMUV #MUVMUV #GMMTV。⚠️原帖共1个媒体，已同步0个，还缺1个原视频，正在补抓，先点原链接看。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
       "summaryEn": "GMMTV posted a Reel tagging Muv at 11:03 on Dec 25, 2026 (Beijing time): “Thank you for 1M+ views on YouTube🎉 I'm Your MUVMUV - MUVMUV 🧡💌✨” #ImYourMUVMUVmv1M #ImYourMUVMUV #MUVMUV #GMMTV. ⚠️1 media in original, 0 synced, 1 original video missing, being fetched; tap the original link for now.",
       "summaryTh": "25 ธ.ค. 2026 เวลา 11:03 (เวลาปักกิ่ง) GMMTV โพสต์ Reel แท็ก Muv: Thank you for 1M+ views on YouTube🎉 I'm Your MUVMUV - MUVMUV 🧡💌✨ #ImYourMUVMUVmv1M #ImYourMUVMUV #MUVMUV #GMMTV ⚠️ต้นฉบับมี 1 สื่อ ซิงก์แล้ว 0 ยังขาดวิดีโอต้นฉบับ 1 กำลังตามเก็บ กดลิงก์ต้นฉบับดูก่อน",
       "url": "https://www.instagram.com/reel/DhWxJFcMbFS/",
@@ -6327,7 +6327,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-25 11:55:57 北京时间",
+    "lastCheck": "2026-12-25 12:26:04 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6452,7 +6452,17 @@
     },
     "mediaIncomplete": [
       {
+        "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4059672547606931660",
+        "expected": 1,
+        "missing": 1
+      },
+      {
         "url": "https://www.instagram.com/stories/loverrukk/4059654767205732008",
+        "expected": 1,
+        "missing": 1
+      },
+      {
+        "url": "https://www.instagram.com/reel/DhWxJFcMbFS/",
         "expected": 1,
         "missing": 1
       },
