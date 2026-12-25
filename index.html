@@ -471,7 +471,7 @@ box-shadow:var(--glass-shadow),var(--glass-inset)}
   <button class="btn" id="installOk" type="button"></button></div>
 </div>
 <div class="toast" id="toast"></div>
-<div class="lightbox" id="merchLightbox" hidden role="dialog" aria-modal="true" aria-label="周边大图">
+<div class="lightbox" id="merchLightbox" hidden role="dialog" aria-modal="true" aria-label="瞬间大图">
   <button class="lightbox-close" id="merchLightboxClose" type="button" aria-label="关闭大图">×</button>
   <figure><img id="merchLightboxImg" alt=""><figcaption id="merchLightboxCaption"></figcaption></figure>
 </div>
@@ -480,7 +480,7 @@ box-shadow:var(--glass-shadow),var(--glass-inset)}
 /* ================= i18n ================= */
 const T={
 zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklove长长久久",
- nav:{home:"动态",sched:"行程",merch:"周边",mag:"杂志墙",me:"我的",works:"作品",favs:"收藏"},
+ nav:{home:"动态",sched:"行程",merch:"瞬间",mag:"杂志墙",me:"我的",works:"作品",favs:"收藏"},
  upd:"数据更新于 ",loading:"加载中…",loadFail:"数据加载失败，请稍后刷新重试。",
  bellTitle:"🔔 最新提醒",bellNone:"暂无新动态",bellUpd:"数据更新于 ",pushEnable:"🔔 开启手机推送",pushDisable:"关闭手机推送",pushOn:"已开启：有新动态会直接通知到你的手机。",pushOff:"开启后，Milk、Love、Muv 有新动态会直接弹到你的手机。",pushDenied:"通知被系统拒绝了，请在手机设置里允许 MilkLove日记 的通知。",pushNeedInstall:"iPhone 要先把日记「添加到主屏幕」，再从主屏幕图标打开，才能开启推送。",pushUnsupported:"这个浏览器不支持推送，请用 Safari/Chrome 打开，或先添加到主屏幕。",pushFail:"开启失败，请稍后再试。",pushNoService:"这台安卓的推送服务连不上：请用 Chrome 打开（不要在微信里打开），并确认手机有谷歌服务、网络能连上谷歌推送；国内无谷歌服务的安卓收不到网页推送，请开启下面的「站内提醒」，并把日记添加到主屏幕。",pushInApp:"微信/QQ 里开不了推送：请复制链接，用 Chrome 打开日记再开启。",pushWorking:"处理中…",localEnable:"🩷 开启站内提醒（安卓备用）",localDisable:"关闭站内提醒",localOn:"站内提醒已开：日记开着或切到后台时，有新动态会弹通知；打开日记也会显示未读条数。安卓收不到推送时用这个。",localOff:"安卓收不到手机推送时，开启站内提醒：日记开着/后台时弹通知，打开显示未读。",newItems:"条新动态",
  heroSub:"和Milklove一起长长久久",
@@ -497,10 +497,10 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  travelPick:"选择行程",travelFrom:"出发城市",travelFromPh:"例如：上海",travelDate:"出发日期",
  travelList:"出行清单",ckTicket:"门票 / 购票确认",ckPassport:"护照 / 证件",ckHotel:"酒店预订",ckTransport:"机票 / 交通",
  travelSave:"保存规划",travelSaved:"规划已保存 ✓",travelSummary:"{from} 出发 → {place}，距离活动还有 {n} 天。",
- merchTitle:"🎁 周边分享",merchDesc:"晒晒你的 MilkLove 周边吧！这里只分享、不买卖，请勿发布交易信息。",
- merchUp:"上传照片",merchFan:"你的名字",merchFanPh:"例如：小奶糖（会显示在周边墙上）",merchBy:"来自",merchName:"周边名称",merchNamePh:"例如：23.5 官方立牌",merchNote:"想说的话（选填）",
- merchAdd:"分享到周边墙",merchLocal:"照片只保存在你自己的设备上。",merchEmpty:"还没有分享，快来晒出第一件周边！",
- merchNeed:"请先选择照片，并填写你的名字和周边名称",merchDel:"删除",merchView:"查看大图",merchClose:"关闭大图",merchFull:"本机存储空间不足，照片太大了，换一张小一点的试试。",
+ merchTitle:"💗 分享瞬间",merchDesc:"分享你和 MilkLove、Muv 的瞬间：周边、见面会、带 Muv 旅行、日常打卡都可以。只发自己拍的照片，不要露出地址、票面二维码或个人信息；只分享、不买卖，请勿发布交易信息。",
+ merchUp:"上传照片",merchFan:"你的名字",merchFanPh:"例如：小奶糖（会显示在瞬间墙上）",merchBy:"来自",merchName:"瞬间标题",merchNamePh:"例如：带 Muv 去见面会",merchNote:"说说这一刻（选填）",
+ merchAdd:"分享到瞬间墙",merchLocal:"照片只保存在你自己的设备上。",merchShared:"🩷 分享后所有粉丝都能看到，只分享、不买卖。",merchEmpty:"还没有分享，快来晒出第一个瞬间！",
+ merchNeed:"请先选择照片，并填写你的名字和瞬间标题",merchDel:"删除",merchView:"查看大图",merchClose:"关闭大图",merchFull:"本机存储空间不足，照片太大了，换一张小一点的试试。",
  magTitle:"📖 杂志墙",allYear:"全部年份",
  meTitle:"♡ 我的",likeDays:"喜欢 MilkLove",likeSince:"从哪天开始喜欢的？",likeSet:"设置日期",
  likeNone:"设置你开始喜欢 MilkLove 的日期，记录专属纪念日。",likeDay:"第 {n} 天",
@@ -513,7 +513,7 @@ zh:{title:"MilkLove日记",sub:"和Milklove一起长长久久",banner:"和Milklo
  birthday:"生日",none:"暂无",source:"来源",viewOrig:"查看原帖",saveImg:"⬇ 保存原图",saveVideo:"⬇ 保存视频",videoLabel:"▶ 视频",watchOrig:"看原视频",saveHint:"点「保存原图」下载，或长按图片保存",saveVideoHint:"视频可直接播放，点「保存视频」下载",origText:"原文",zhTrans:"中文翻译",saving:"正在下载原图…",saveFail:"下载失败，已打开原图，长按保存",
  installBtn:"安装到主屏幕",installGo:"安装",installTitle:"📲 把 MilkLove日记 装到手机",installDesc:"装好后桌面有图标，点开就是全屏 App，不用每次找链接。",installIOS:"iPhone：用 Safari 打开本页 → 点下方「分享」按钮 → 选「添加到主屏幕」→ 点「添加」。",installAndroid:"安卓：用 Chrome 打开本页 → 点右上角「⋮」菜单 → 选「安装应用」或「添加到主屏幕」。",installOk:"知道了",foot1:"和Milklove长长久久",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With MilkLove, forever and always",
- nav:{home:"Feed",sched:"Schedule",merch:"Merch",mag:"Magazines",me:"Me",works:"Works",favs:"Saved"},
+ nav:{home:"Feed",sched:"Schedule",merch:"Moments",mag:"Magazines",me:"Me",works:"Works",favs:"Saved"},
  upd:"Updated ",loading:"Loading…",loadFail:"Failed to load data. Please refresh later.",
  bellTitle:"🔔 Latest alerts",bellNone:"No new updates",bellUpd:"Data updated ",pushEnable:"🔔 Enable phone alerts",pushDisable:"Turn off phone alerts",pushOn:"On: new updates will notify your phone directly.",pushOff:"Turn on to get Milk, Love and Muv updates pushed to your phone.",pushDenied:"Notifications are blocked. Please allow them for MilkLove Diary in your phone settings.",pushNeedInstall:"On iPhone, add the diary to your Home Screen first, then open it from the icon to enable alerts.",pushUnsupported:"This browser does not support push. Try Safari/Chrome, or add to Home Screen first.",pushFail:"Could not enable alerts. Please try again later.",pushNoService:"This Android phone cannot reach the push service: open in Chrome (not inside WeChat) and make sure Google services / FCM are reachable.",pushInApp:"Push cannot be enabled inside WeChat/QQ: copy the link and open the diary in Chrome.",pushWorking:"Working…",localEnable:"🩷 Enable in-app alerts (Android backup)",localDisable:"Turn off in-app alerts",localOn:"In-app alerts on: while the diary is open or in the background, new updates will pop a notification; opening shows unread count.",localOff:"If Android push cannot reach you, enable in-app alerts instead.",newItems:" new updates",
  heroSub:"Together with MilkLove, forever",
@@ -530,10 +530,10 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  travelPick:"Choose event",travelFrom:"Departure city",travelFromPh:"e.g. Shanghai",travelDate:"Departure date",
  travelList:"Trip checklist",ckTicket:"Ticket confirmation",ckPassport:"Passport / ID",ckHotel:"Hotel booked",ckTransport:"Flight / transport",
  travelSave:"Save plan",travelSaved:"Plan saved ✓",travelSummary:"From {from} → {place}, {n} days to go.",
- merchTitle:"🎁 Merch Sharing",merchDesc:"Show off your MilkLove merch! Sharing only — no buying or selling here.",
- merchUp:"Upload photo",merchFan:"Your name",merchFanPh:"e.g. Little Milk Candy (shown on the wall)",merchBy:"by",merchName:"Merch name",merchNamePh:"e.g. 23.5 official standee",merchNote:"Caption (optional)",
- merchAdd:"Share to merch wall",merchLocal:"Photos stay on your own device.",merchEmpty:"Nothing shared yet — be the first!",
- merchNeed:"Please choose a photo and enter your name and the merch name",merchDel:"Delete",merchView:"View larger image",merchClose:"Close larger image",merchFull:"Device storage is full — try a smaller photo.",
+ merchTitle:"💗 Share Moments",merchDesc:"Share your moments with MilkLove and Muv: merch, fan meetings, trips with Muv, and everyday check-ins are all welcome. Post only photos you took yourself, and do not show addresses, ticket QR codes, or personal information. Sharing only — no buying or selling.",
+ merchUp:"Upload photo",merchFan:"Your name",merchFanPh:"e.g. Little Milk Candy (shown on the moments wall)",merchBy:"by",merchName:"Moment title",merchNamePh:"e.g. Taking Muv to a fan meeting",merchNote:"Tell us about this moment (optional)",
+ merchAdd:"Share to moments wall",merchLocal:"Photos stay on your own device.",merchShared:"🩷 Once shared, all fans can see it. Sharing only — no buying or selling.",merchEmpty:"No moments shared yet — be the first!",
+ merchNeed:"Please choose a photo and enter your name and a moment title",merchDel:"Delete",merchView:"View larger image",merchClose:"Close larger image",merchFull:"Device storage is full — try a smaller photo.",
  magTitle:"📖 Magazine Wall",allYear:"All years",
  meTitle:"♡ Me",likeDays:"Loving MilkLove",likeSince:"Since when?",likeSet:"Set date",
  likeNone:"Set the date you started loving MilkLove.",likeDay:"Day {n}",
@@ -546,7 +546,7 @@ en:{title:"MilkLove Diary",sub:"Together with MilkLove, forever",banner:"With Mi
  birthday:"Birthday",none:"None",source:"Source",viewOrig:"View original",saveImg:"⬇ Save image",saveVideo:"⬇ Save video",videoLabel:"▶ Video",watchOrig:"Watch original",saveHint:"Tap Save image to download, or long-press the image",saveVideoHint:"Play the video here, or tap Save video to download",origText:"Original",zhTrans:"Chinese translation",saving:"Downloading…",saveFail:"Download failed; image opened, long-press to save",
  installBtn:"Add to Home Screen",installGo:"Install",installTitle:"📲 Install MilkLove Diary",installDesc:"Get an icon on your home screen and open it full-screen like an app.",installIOS:"iPhone: open this page in Safari → tap Share → Add to Home Screen → Add.",installAndroid:"Android: open this page in Chrome → tap the ⋮ menu → Install app / Add to Home screen.",installOk:"Got it",foot1:"With MilkLove, forever and always",foot2:"由@huuuyiiii03和@peekaboo_977共创"},
 th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไป",banner:"อยู่กับ MilkLove ตลอดไป",
- nav:{home:"อัปเดต",sched:"ตารางงาน",merch:"ของสะสม",mag:"นิตยสาร",me:"ของฉัน",works:"ผลงาน",favs:"บันทึก"},
+ nav:{home:"อัปเดต",sched:"ตารางงาน",merch:"โมเมนต์",mag:"นิตยสาร",me:"ของฉัน",works:"ผลงาน",favs:"บันทึก"},
  upd:"อัปเดตเมื่อ ",loading:"กำลังโหลด…",loadFail:"โหลดข้อมูลไม่สำเร็จ โปรดรีเฟรชอีกครั้ง",
  bellTitle:"🔔 การแจ้งเตือนล่าสุด",bellNone:"ไม่มีอัปเดตใหม่",bellUpd:"ข้อมูลอัปเดตเมื่อ ",pushEnable:"🔔 เปิดการแจ้งเตือนมือถือ",pushDisable:"ปิดการแจ้งเตือนมือถือ",pushOn:"เปิดแล้ว: อัปเดตใหม่จะแจ้งเตือนถึงมือถือของคุณโดยตรง",pushOff:"เปิดเพื่อรับอัปเดตของ Milk, Love และ Muv ตรงถึงมือถือของคุณ",pushDenied:"การแจ้งเตือนถูกบล็อก โปรดอนุญาตในตั้งค่ามือถือ",pushNeedInstall:"iPhone ต้องเพิ่มไดอารี่ไปยังหน้าจอหลักก่อน แล้วเปิดจากไอคอนจึงจะเปิดการแจ้งเตือนได้",pushUnsupported:"เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน ลองใช้ Safari/Chrome หรือเพิ่มไปยังหน้าจอหลักก่อน",pushFail:"เปิดไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",pushNoService:"มือถือ Android เครื่องนี้เชื่อมต่อบริการแจ้งเตือนไม่ได้: เปิดใน Chrome (ไม่ใช่ใน WeChat) และตรวจว่าใช้บริการ Google/FCM ได้",pushInApp:"เปิดการแจ้งเตือนใน WeChat/QQ ไม่ได้: คัดลอกลิงก์แล้วเปิดไดอารี่ใน Chrome",pushWorking:"กำลังดำเนินการ…",localEnable:"🩷 เปิดการแจ้งเตือนในแอป (สำรอง Android)",localDisable:"ปิดการแจ้งเตือนในแอป",localOn:"เปิดแล้ว: ขณะไดอารี่เปิดอยู่หรืออยู่เบื้องหลัง จะมีการแจ้งเตือนเมื่อมีอัปเดตใหม่",localOff:"หาก Android รับการแจ้งเตือนไม่ได้ ให้เปิดการแจ้งเตือนในแอปแทน",newItems:" อัปเดตใหม่",
  heroSub:"อยู่กับ MilkLove ตลอดไป",
@@ -563,10 +563,10 @@ th:{title:"MilkLove Diary",sub:"อยู่กับ MilkLove ตลอดไ�
  travelPick:"เลือกงาน",travelFrom:"เมืองต้นทาง",travelFromPh:"เช่น เซี่ยงไฮ้",travelDate:"วันเดินทาง",
  travelList:"เช็กลิสต์การเดินทาง",ckTicket:"ยืนยันบัตร",ckPassport:"หนังสือเดินทาง / บัตร",ckHotel:"จองโรงแรม",ckTransport:"เที่ยวบิน / การเดินทาง",
  travelSave:"บันทึกแผน",travelSaved:"บันทึกแผนแล้ว ✓",travelSummary:"จาก {from} → {place} เหลืออีก {n} วัน",
- merchTitle:"🎁 แชร์ของสะสม",merchDesc:"อวดของสะสม MilkLove ของคุณ! แชร์เท่านั้น ไม่มีการซื้อขายที่นี่",
- merchUp:"อัปโหลดรูป",merchFan:"ชื่อของคุณ",merchFanPh:"เช่น น้องนมหวาน (จะแสดงบนผนัง)",merchBy:"จาก",merchName:"ชื่อของสะสม",merchNamePh:"เช่น สแตนดี้ทางการ 23.5",merchNote:"คำบรรยาย (ไม่บังคับ)",
- merchAdd:"แชร์ขึ้นผนังของสะสม",merchLocal:"รูปภาพเก็บไว้ในอุปกรณ์ของคุณเท่านั้น",merchEmpty:"ยังไม่มีใครแชร์ เป็นคนแรกเลย!",
- merchNeed:"โปรดเลือกรูปและใส่ชื่อของคุณและชื่อของสะสม",merchDel:"ลบ",merchView:"ดูรูปใหญ่",merchClose:"ปิดรูปใหญ่",merchFull:"พื้นที่จัดเก็บเต็ม ลองรูปที่เล็กกว่านี้",
+ merchTitle:"💗 แชร์โมเมนต์",merchDesc:"แชร์โมเมนต์ของคุณกับ MilkLove และ Muv ได้ทั้งของสะสม งานแฟนมีต ทริปพา Muv ไปเที่ยว และการเช็กอินในชีวิตประจำวัน โพสต์เฉพาะรูปที่คุณถ่ายเอง และอย่าเปิดเผยที่อยู่ QR โค้ดบนบัตร หรือข้อมูลส่วนตัว แชร์เท่านั้น ไม่มีการซื้อขาย",
+ merchUp:"อัปโหลดรูป",merchFan:"ชื่อของคุณ",merchFanPh:"เช่น น้องนมหวาน (จะแสดงบนผนังโมเมนต์)",merchBy:"จาก",merchName:"ชื่อโมเมนต์",merchNamePh:"เช่น พา Muv ไปงานแฟนมีต",merchNote:"เล่าโมเมนต์นี้ (ไม่บังคับ)",
+ merchAdd:"แชร์ขึ้นผนังโมเมนต์",merchLocal:"รูปภาพเก็บไว้ในอุปกรณ์ของคุณเท่านั้น",merchShared:"🩷 เมื่อแชร์แล้วแฟน ๆ ทุกคนจะเห็นได้ แชร์เท่านั้น ไม่มีการซื้อขาย",merchEmpty:"ยังไม่มีโมเมนต์ที่แชร์ เป็นคนแรกเลย!",
+ merchNeed:"โปรดเลือกรูป ใส่ชื่อของคุณ และตั้งชื่อโมเมนต์",merchDel:"ลบ",merchView:"ดูรูปใหญ่",merchClose:"ปิดรูปใหญ่",merchFull:"พื้นที่จัดเก็บเต็ม ลองรูปที่เล็กกว่านี้",
  magTitle:"📖 ผนังนิตยสาร",allYear:"ทุกปี",
  meTitle:"♡ ของฉัน",likeDays:"รัก MilkLove",likeSince:"เริ่มรักตั้งแต่เมื่อไหร่?",likeSet:"ตั้งวันที่",
  likeNone:"ตั้งวันที่คุณเริ่มรัก MilkLove",likeDay:"วันที่ {n}",
@@ -590,7 +590,7 @@ let lang=store.get("lang","zh"); if(!T[lang])lang="zh";
 let D=null, page="home";
 let feedWho="all", feedSrc="all", feedLimit=20; const FEED_PAGE=20; let schedSeg="future", schedQ="", schedCat="all", magWho="all", magYear="all", workWho="all";
 let merchDraft=null;
-const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publishable_ET7iOvcbMGLVYdC0XoGu8Q_S0ARFLFP",bucket:"merch"}; /* 周边共享墙已开启：粉丝上传所有人可见 */
+const SUPABASE={url:"https://sumdpncdeudpripkuwcu.supabase.co",anonKey:"sb_publishable_ET7iOvcbMGLVYdC0XoGu8Q_S0ARFLFP",bucket:"merch"}; /* 瞬间共享墙已开启：粉丝上传所有人可见 */
 let sharedMerch=null,sharedLoading=false;
 const SELL_RE=/(出售|售价|价格|多少钱|私聊|加微信|支付宝|转账|代购|拼单|sell|selling|for sale|price|buy now|dm me|ขาย|ราคา|สั่งซื้อ)/i;
 function sbOn(){return !!(SUPABASE.url&&SUPABASE.anonKey)}
@@ -1114,7 +1114,7 @@ function merchHTML(){
       <label class="f">${esc(L.merchNote)}</label>
       <textarea id="merchNote" rows="2" maxlength="140"></textarea>
       <div style="margin-top:14px"><button class="btn" id="merchAdd">${esc(L.merchAdd)}</button></div>
-      <p style="color:var(--muted);font-size:12.5px">${sbOn()?"🩷 分享后所有粉丝都能看到，只分享、不买卖。":esc(L.merchLocal)}</p>
+      <p style="color:var(--muted);font-size:12.5px">${sbOn()?esc(L.merchShared):esc(L.merchLocal)}</p>
     </div>
     ${items.length?`<div class="grid2">${items.map((m,i)=>`
       <div class="merch"><button class="merch-photo" type="button" data-merch-view="${i}" aria-label="${esc(L.merchView)}：${esc(m.name)}"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"></button>
@@ -1484,7 +1484,7 @@ function bindBroadcast(){
 }
 /* ================= render & events ================= */
 const PAGES={home:homeHTML,sched:schedHTML,merch:merchHTML,mag:magHTML,me:meHTML,works:worksHTML,favs:favsHTML,broadcast:broadcastHTML};
-const NAV=[["home","✦"],["sched","🗓"],["merch","🎁"],["mag","📖"],["me","♡"],["works","🎬"],["favs","★"]];
+const NAV=[["home","✦"],["sched","🗓"],["merch","💗"],["mag","📖"],["me","♡"],["works","🎬"],["favs","★"]];
 function render(){
   const L=t();
   document.documentElement.lang=lang==="zh"?"zh":lang;
@@ -1733,7 +1733,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData(f
     window.addEventListener("load",async()=>{
       try{
         /* updateViaCache:"none" = always check the server for a new sw.js, never the HTTP cache */
-        const reg=await navigator.serviceWorker.register("sw.js?v=41",{updateViaCache:"none"});
+        const reg=await navigator.serviceWorker.register("sw.js?v=42",{updateViaCache:"none"});
         const check=()=>reg.update().catch(()=>{});
         check();
         document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
@@ -1784,7 +1784,7 @@ async function pushReg(){
      yet (or failed), .ready never resolves and the button looks dead on Android.
      Register explicitly, with a timeout so we can surface a real error. */
   let reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=41",{updateViaCache:"none"});
+  if(!reg)reg=await navigator.serviceWorker.register("sw.js?v=42",{updateViaCache:"none"});
   if(!reg.active){
     await Promise.race([
       navigator.serviceWorker.ready,
