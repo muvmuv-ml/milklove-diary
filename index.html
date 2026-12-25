@@ -1017,8 +1017,8 @@ function homeHTML(){
 
   ${bcEntryHTML()}
   <section class="sec"><div class="card pink" style="text-align:center">
-      <b class="t">📍 ${lang==="en"?"Thailand MilkLove Check-in Map":lang==="th"?"แผนที่เช็กอิน MilkLove ในไทย":"泰国 MilkLove 同款打卡地图"} · 20</b>
-      <p>${lang==="en"?"Original routes to shops, cafes and venues Milk, Love and Muv have verifiably visited in Thailand, with sources and navigation.":lang==="th"?"เส้นทางต้นฉบับไปยังร้าน คาเฟ่ และสถานที่ในไทยที่ Milk, Love และ Muv เคยไปจริง พร้อมแหล่งอ้างอิงและแผนที่":"我们自己核实整理的泰国路线：她们真实去过的店铺、咖啡馆和场馆，带出处和导航，不照抄别人的清单。"}</p>
+      <b class="t">📍 ${lang==="en"?"Thailand MilkLove Check-in Map":lang==="th"?"แผนที่เช็กอิน MilkLove ในไทย":"泰国 MilkLove 同款打卡地图"}</b>
+      <p>${lang==="en"?"Original routes to restaurants, cafes and everyday places Milk, Love and Muv have verifiably visited in Thailand, with sources and navigation.":lang==="th"?"เส้นทางต้นฉบับไปยังร้านอาหาร คาเฟ่ และสถานที่ประจำวันในไทยที่ Milk, Love และ Muv เคยไปจริง พร้อมแหล่งอ้างอิงและแผนที่":"我们自己核实整理的泰国路线：她们真实去吃、去逛的餐厅、咖啡馆和日常店铺，带出处和导航，不照抄别人的清单。"}</p>
       <button class="btn goPlaces" type="button">${lang==="en"?"Open check-in map":lang==="th"?"เปิดแผนที่เช็กอิน":"打开打卡地图"} →</button>
     </div></section>
   <section class="sec"><h2><span class="bar"></span>${esc(L.latest)}</h2>
@@ -1361,7 +1361,7 @@ function placesHTML(){
   const q=placesQ.trim().toLowerCase();
   const items=all.filter(x=>(placesWho==="all"||String(x.who||"").includes(placesWho))&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
   const routes=[...new Set(all.map(x=>x.area).filter(Boolean))];
-  h+=`<div class="card pink"><b class="t">${lang==="en"?"Verified, original routes":lang==="th"?"เส้นทางต้นฉบับที่ตรวจสอบแล้ว":"原创核实路线"}</b><p>${lang==="en"?"20 Thailand places with evidence links. Temporary events are labelled ended; venue interiors usually need a ticket. Checked 2026-12-25.":lang==="th"?"สถานที่ในไทย 20 แห่งพร้อมลิงก์หลักฐาน กิจกรรมชั่วคราวระบุว่าจบแล้ว ภายในสถานที่จัดงานมักต้องมีบัตร ตรวจสอบ 2026-12-25":"共 20 个泰国地点，每条都有出处链接；临时活动已标注结束，场馆内部通常要票。核查于 2026-12-25。"}</p><p><b>${lang==="en"?"Visited":lang==="th"?"เช็กอินแล้ว":"已打卡"} ${visited.length} / ${all.length}</b></p><div class="place-route">${routes.map(r=>`<span>${esc(r)}</span>`).join("")}</div></div>`;
+  h+=`<div class="card pink"><b class="t">${lang==="en"?"Verified, original routes":lang==="th"?"เส้นทางต้นฉบับที่ตรวจสอบแล้ว":"原创核实路线"}</b><p>${lang==="en"?"Thailand food, cafe and everyday places they verifiably visited, with evidence links. Brand promotion and event venues are excluded. Checked 2026-12-25.":lang==="th"?"ร้านอาหาร คาเฟ่ และสถานที่ประจำวันที่เคยไปจริงในไทย พร้อมลิงก์หลักฐาน ไม่รวมงานโปรโมตแบรนด์และสถานที่จัดงาน ตรวจสอบ 2026-12-25":"只收她们真实去吃、去逛的泰国餐厅、咖啡馆和日常店铺，每条都有出处链接；品牌推广站台和活动场馆不收。核查于 2026-12-25。"}</p><p><b>${lang==="en"?"Visited":lang==="th"?"เช็กอินแล้ว":"已打卡"} ${visited.length} / ${all.length}</b></p><div class="place-route">${routes.map(r=>`<span>${esc(r)}</span>`).join("")}</div></div>`;
   h+=filterBar("placesWhoFilter",[["all",t().all],["Milk","Milk"],["Love","Love"],["Muv","Muv"]],placesWho);
   h+=`<input id="placesSearch" class="search" type="search" value="${esc(placesQ)}" placeholder="🔍 ${lang==="en"?"Search place / area":lang==="th"?"ค้นหาสถานที่ / ย่าน":"搜索地点 / 区域"}">`;
   if(!items.length)h+=`<div class="empty">${esc(t().noResult)}</div>`;
