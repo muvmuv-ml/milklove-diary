@@ -1,6 +1,29 @@
 {
-  "updatedAt": "2026-12-25 22:56 北京时间",
+  "updatedAt": "2026-12-25 22:57 北京时间",
   "feed": [
+    {
+      "date": "2026-12-25",
+      "title": "Milk 快拍：网球拍上的圣诞花环",
+      "titleEn": "Milk story: a Christmas garland over tennis balls on a racket",
+      "titleTh": "สตอรี่ Milk: พวงคริสต์มาสวาดบนลูกเทนนิสบนไม้แร็กเกต",
+      "summary": "Milk 于 2026-12-25 22:50（北京时间）发图片快拍：蓝色网球场地上放着一把绿色网球拍，拍面上堆满黄色网球，她手绘了绿色圣诞花环绕过网球，点缀红果、星星和一顶小圣诞帽。无文字贴纸、话题、地点或配乐。原图已同步站内。",
+      "summaryEn": "Milk posted a photo story at 22:50 on Dec 25, 2026 (Beijing time): a green tennis racket on a blue court piled with yellow tennis balls, with a hand-drawn green Christmas garland winding over the balls, red berries, stars and a small Santa hat. No text sticker, hashtags, location or music. Image in-site.",
+      "summaryTh": "25 ธ.ค. 2026 เวลา 22:50 (เวลาปักกิ่ง) Milk โพสต์สตอรี่ภาพ: ไม้เทนนิสสีเขียวบนคอร์ตสีน้ำเงิน มีลูกเทนนิสสีเหลืองกองเต็มหน้าไม้ วาดพวงคริสต์มาสสีเขียวพันรอบลูกเทนนิส ตกแต่งด้วยผลไม้สีแดง ดาว และหมวกซานต้าเล็ก ๆ ไม่มีข้อความ แฮชแท็ก สถานที่ หรือเพลง",
+      "url": "https://www.instagram.com/stories/panly.v/4060004033694887652",
+      "source": "IG 快拍 @panly.v",
+      "who": "Milk",
+      "original": "",
+      "ts": 1798210217,
+      "mediaExpected": 1,
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261225-2250/1-thumb.jpg",
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261225-2250/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261225-2250/1.jpg"
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "title": "Love 快拍：转发 thanitaelle 的圣诞晚餐",
@@ -6982,7 +7005,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-25 23:01:05 北京时间",
+    "lastCheck": "2026-12-25 22:56:04 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
