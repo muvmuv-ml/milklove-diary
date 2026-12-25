@@ -339,7 +339,7 @@ def actual_media_count(it):
         return imgs + vids
     return 1 if it.get("img") else 0
 
-_MISSING_NOTE = re.compile(r"\s*⚠️原帖共\d+个媒体，已同步\d+个，还缺\d+个，正在补抓。?")
+_MISSING_NOTE = re.compile(r"\s*⚠️[^。]*。?")  # strip legacy warning notes; never shown to readers
 
 def mark_media_completeness(it, expected=None):
     """Flag an item whose fetched media is fewer than the source post's,
@@ -360,8 +360,9 @@ def mark_media_completeness(it, expected=None):
             changed = True
         it["mediaMissing"] = missing
         it["mediaIncomplete"] = True
-        note = f"⚠️原帖共{expected}个媒体，已同步{actual}个，还缺{missing}个，正在补抓。"
-        new_summary = (summary.rstrip() + " " + note).strip()
+        # No warning text in summary (user request 2026-12-25):
+        # completeness is tracked only via mediaIncomplete/mediaMissing.
+        new_summary = summary.strip()
         if new_summary != it.get("summary"):
             it["summary"] = new_summary; changed = True
         print(f"MEDIA INCOMPLETE {it.get('url')}: {actual}/{expected}, "
