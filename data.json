@@ -1,6 +1,44 @@
 {
-  "updatedAt": "2026-12-25 20:11 北京时间",
+  "updatedAt": "2026-12-25 20:29 北京时间",
   "feed": [
+    {
+      "date": "2026-12-25",
+      "ts": 1798201529,
+      "who": "Love",
+      "source": "IG @loverrukk",
+      "url": "https://www.instagram.com/reel/DhXxUcLgYQ9/",
+      "title": "Love Reel：新办公室装 Panasonic 吊顶空调",
+      "titleEn": "Love Reel: Panasonic ceiling air conditioners for the new office",
+      "titleTh": "รีล Love: แอร์ฝังฝ้า Panasonic สำหรับออฟฟิศใหม่",
+      "summary": "Love 于 2026-12-25 20:25（北京时间）发 Reel：新办公室这次装了 3 台 Panasonic 吊顶空调，外面再热也不怕，冷风均匀分布全屋，还有新一代 nanoe X 技术，工作一整天皮肤仍保湿、头发不干，省电五级五星。原视频已同步站内，可播放和保存。",
+      "summaryEn": "Love posted a Reel at 20:25 on Dec 25, 2026 (Beijing time): three Panasonic ceiling air conditioners for the new office, with nanoe X technology and five-star energy saving. Video in-site.",
+      "summaryTh": "25 ธ.ค. 2026 เวลา 20:25 (เวลาปักกิ่ง) Love โพสต์รีล: ออฟฟิศใหม่จัดแอร์ฝังฝ้า Panasonic 3 ตัว มีเทคโนโลยี nanoe X ประหยัดไฟเบอร์ 5 ระดับ 5 ดาว วิดีโออยู่ในเว็บแล้ว",
+      "original": "อัปเดตออฟฟิศใหม่รอบนี้ เลิฟจัดแอร์ฝังฝ้า Panasonic ไปเลย 3 ตัวจุกๆ ❄️✨ แดดข้างนอกจะแรงทะลุ 50 องศาแค่ไหนก็ไม่หวั่น เพราะลมเย็นฉ่ำกระจายทั่วห้อง แถมมีเทคโนโลยี nanoe X รุ่นใหม่ล่าสุด นั่งทำงานทั้งวันผิวก็ยังชุ่มชื้น ผมไม่แห้งเสีย ตอบโจทย์สุดๆ แฮปปี้มากเพราะประหยัดไฟเบอร์ 5 ระดับ 5 ดาวไปอี๊กกก คุ้มแบบตะโกน ไปหามาจัดกันน้า 💖 #PanasonicThailand #nanoeX #HealthierHomeHappierTogether #BetterLivingTogether #WellnessAtHome",
+      "mediaExpected": 1,
+      "isVideo": true,
+      "mediaType": "video",
+      "media": [
+        {
+          "type": "video",
+          "src": "feed-media/DhXxUcLgYQ9/1.mp4.b64",
+          "poster": "feed-media/DhXxUcLgYQ9/1-poster.svg"
+        }
+      ],
+      "videos": [
+        {
+          "src": "feed-media/DhXxUcLgYQ9/1.mp4.b64",
+          "poster": "feed-media/DhXxUcLgYQ9/1-poster.svg"
+        }
+      ],
+      "poster": "feed-media/DhXxUcLgYQ9/1-poster.svg",
+      "img": "feed-media/DhXxUcLgYQ9/1-poster.svg",
+      "imgs": [
+        {
+          "s": "feed-media/DhXxUcLgYQ9/1-poster.svg",
+          "f": "feed-media/DhXxUcLgYQ9/1-poster.svg"
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "ts": 1798199815,
