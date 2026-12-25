@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25 20:02 北京时间",
+ "updatedAt": "2026-12-25 20:01 北京时间",
  "feed": [
   {
    "date": "2026-12-25",
@@ -7,16 +7,22 @@
    "who": "Milk",
    "source": "IG 快拍 @panly.v",
    "url": "https://www.instagram.com/stories/panly.v/4059916773809188533",
-   "title": "Milk 快拍（2026-12-25 19:56）",
-   "titleEn": "Milk story (Dec 25, 2026 19:56)",
-   "titleTh": "สตอรี่ Milk (25 ธ.ค. 2026 19:56)",
-   "summary": "Milk 于 2026-12-25 19:56（北京时间）发图片快拍。原图补抓中，补齐后更新画面内容与翻译。",
-   "summaryEn": "Milk posted a photo story at 19:56 on Dec 25, 2026 (Beijing time). Original image being retrieved.",
-   "summaryTh": "25 ธ.ค. 2026 เวลา 19:56 (เวลาปักกิ่ง) Milk ลงสตอรี่ภาพ กำลังดึงภาพต้นฉบับ",
+   "title": "Milk 快拍：虎斑猫与手绘圣诞树涂鸦",
+   "titleEn": "Milk story: tabby cat with hand-drawn Christmas tree doodle",
+   "titleTh": "สตอรี่ Milk: แมวลายสลิดกับภาพวาดต้นคริสต์มาส",
+   "summary": "Milk 于 2026-12-25 19:56（北京时间）发图片快拍：一只棕灰色虎斑猫趴在白色毛绒毯上，画面叠加手绘圣诞涂鸦——绿色螺旋圣诞树线条、红黄蓝彩灯圆点、黄色星星和白色雪花。快拍无文字贴纸、无艾特账号。原图已同步站内。",
+   "summaryEn": "Milk posted a photo story at 19:56 on Dec 25, 2026 (Beijing time): a brown-grey tabby cat on a white fluffy blanket, with a hand-drawn Christmas doodle over it — a green spiral Christmas tree, red/yellow/blue bauble dots, a yellow star and white snowflakes. No text sticker or tags. Image in-site.",
+   "summaryTh": "25 ธ.ค. 2026 เวลา 19:56 (เวลาปักกิ่ง) Milk ลงสตอรี่ภาพแมวลายสลิดสีน้ำตาลเทาบนผ้าห่มขนสีขาว วาดทับด้วยต้นคริสต์มาสเกลียวสีเขียว จุดไฟสีแดงเหลืองน้ำเงิน ดาวสีเหลืองและเกล็ดหิมะสีขาว ไม่มีข้อความหรือแท็ก",
    "original": "",
+   "media": [
+    {
+     "type": "image",
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261225-1956/1-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261225-1956/1.jpg"
+    }
+   ],
    "mediaExpected": 1,
-   "mediaMissing": 1,
-   "mediaIncomplete": true
+   "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261225-1956/1-thumb.jpg"
   },
   {
    "date": "2026-12-25",
