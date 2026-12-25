@@ -1,6 +1,35 @@
 {
- "updatedAt": "2026-12-25 21:23 北京时间",
+ "updatedAt": "2026-12-25 21:25 北京时间",
  "feed": [
+  {
+   "date": "2026-12-25",
+   "ts": 1798203694,
+   "who": "Milk、Love",
+   "source": "IG @_jangthxx",
+   "url": "https://www.instagram.com/p/DhX1mPckk-B/",
+   "title": "化妆师 @_jangthxx 发 Milk、Love 镜面自拍视频",
+   "titleEn": "Makeup artist @_jangthxx posts Milk & Love mirror selfie video",
+   "titleTh": "ช่างแต่งหน้า @_jangthxx โพสต์วิดีโอเซลฟี่หน้ากระจกของ Milk และ Love",
+   "summary": "化妆师 @_jangthxx 于 2026-12-25 21:01（北京时间）发马德里圣诞帖（文案只有🎄🧣❄️），其中一段视频是 Milk、Love 两人对着橱窗镜面自拍。日记只收录这段 MilkLove 视频，原视频已同步站内，可播放和保存。",
+   "summaryEn": "Makeup artist @_jangthxx posted from Madrid at 21:01 on Dec 25, 2026 (Beijing time), caption only 🎄🧣❄️. One video shows Milk and Love taking a mirror selfie in a shop window; only that MilkLove video is included here, in-site.",
+   "summaryTh": "25 ธ.ค. 2026 เวลา 21:01 (เวลาปักกิ่ง) ช่างแต่งหน้า @_jangthxx โพสต์จากมาดริด แคปชัน 🎄🧣❄️ มีวิดีโอ Milk และ Love เซลฟี่หน้ากระจกร้าน ไดอารี่เก็บเฉพาะวิดีโอนี้ อยู่ในเว็บแล้ว",
+   "original": "🎄🧣❄️",
+   "mediaLocked": true,
+   "mediaExpected": 1,
+   "media": [
+    {
+     "type": "video",
+     "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/jiangthxx-20261225/6.jpg",
+     "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/jiangthxx-20261225/6-poster.jpg"
+    }
+   ],
+   "imgs": [
+    {
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/jiangthxx-20261225/6-poster.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/jiangthxx-20261225/6-poster.jpg"
+    }
+   ]
+  },
   {
    "date": "2026-12-25",
    "ts": 1798201529,
