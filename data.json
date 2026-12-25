@@ -1,6 +1,29 @@
 {
-  "updatedAt": "2026-12-25 13:58 北京时间",
+  "updatedAt": "2026-12-25 14:04 北京时间",
   "feed": [
+    {
+      "date": "2026-12-25",
+      "who": "Love",
+      "source": "IG 快拍 @loverrukk",
+      "url": "https://www.instagram.com/stories/loverrukk/4059738727067395263",
+      "ts": 1798178590,
+      "title": "Love 快拍：转发 thanitaelle 节日聚会合影",
+      "titleEn": "Love story: thanitaelle holiday meeting photo",
+      "titleTh": "สตอรี่ Love: ภาพพบกันช่วงเทศกาลจาก thanitaelle",
+      "summary": "Love 于 2026-12-25 14:03（北京时间）转发 thanitaelle 快拍：四人对镜合影，画面文字「A holiday meeting 🎄」（节日聚会），并艾特 @pprimaaa 与 @loverrukk。",
+      "summaryEn": "Love reposted thanitaelle’s story at 14:03 on Dec 25, 2026 (Beijing time): a four-person mirror selfie captioned “A holiday meeting 🎄”, tagging @pprimaaa and @loverrukk.",
+      "summaryTh": "25 ธ.ค. 2026 เวลา 14:03 (เวลาปักกิ่ง) Love แชร์สตอรี่ของ thanitaelle: ภาพเซลฟี่หน้ากระจก 4 คน ข้อความ “A holiday meeting 🎄” แท็ก @pprimaaa และ @loverrukk",
+      "original": "A holiday meeting 🎄 · thanitaelle · @pprimaaa @loverrukk",
+      "mediaExpected": 1,
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1403/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1403/1.jpg"
+        }
+      ],
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261225-1403/1-thumb.jpg"
+    },
     {
       "date": "2026-12-25",
       "who": "Love",
