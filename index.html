@@ -1344,7 +1344,7 @@ function favsHTML(){
 let placesData=null,placesLoading=false,placesError=false,placesWho="all",placesQ="";
 async function loadPlaces(){
   if(placesLoading||placesData)return; placesLoading=true;placesError=false;
-  try{const r=await fetch("places.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);placesData=await r.json()}
+  try{const r=await fetch("places-v2.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);placesData=await r.json()}
   catch(e){placesError=true}
   placesLoading=false;if(page==="places"||page==="home")render();
 }

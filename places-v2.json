@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-25",
+  "places": [
+    {
+      "name": "Standard Bun，Siam Square Block I",
+      "category": "面包店／咖啡甜点店",
+      "who": "Love",
+      "evidenceDate": "2025-07-30，Love 本人 Instagram 动态记录她在该店选购/手持面包。",
+      "evidence": [
+        "https://www.instagram.com/p/DMuvYRLzWft/"
+      ],
+      "address": "424 Siam Square Soi 7, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Standard+Bun+Siam+Square+Block+I+Bangkok",
+      "status": "2026-12-25 核查时显示营业中；地点资料列每日 11:00–22:00。",
+      "tip": "这是正式清单里少数能直接复刻“同款消费”的地点；可拍门头和面包柜，点单后在不影响其他顾客的位置拍照。",
+      "id": "th-01",
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-01.jpg",
+      "imageSource": "https://www.instagram.com/p/DMuvYRLzWft/",
+      "imageCredit": "Love 本人 Instagram @loverrukk"
+    },
+    {
+      "name": "Dog In Town Ari 狗狗咖啡馆",
+      "category": "宠物咖啡馆",
+      "who": "Milk",
+      "evidenceDate": "THE STANDARD LIFE 的 Milk 生活记录展示她在 Dog In Town Ari（原帖日期以链接为准）",
+      "evidence": [
+        "https://www.instagram.com/p/DfHCJRoiFlH/",
+        "https://www.facebook.com/DogInTownCafeAri"
+      ],
+      "address": "11/4 Phahon Yothin Soi 7（Ari Soi 3）, Samsen Nai, Phaya Thai, Bangkok 10400",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Dog+In+Town+Ari+Bangkok",
+      "status": "2026-12-25 核查时显示营业中；公开资料多列每日 11:00–20:00，入场规则和费用可能调整。",
+      "tip": "工作日上午相对安静；遵守店内与狗狗互动规则，不要带自己的狗进入咖啡馆区域。",
+      "id": "th-02",
+      "area": "Ari",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-02.jpg",
+      "imageSource": "https://www.instagram.com/p/DGzGakQBLZC/",
+      "imageCredit": "Dog In Town 店铺官方 Instagram @dog_in_town"
+    }
+  ]
+}
