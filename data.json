@@ -6,7 +6,7 @@
       "title": "Love 快拍：视频快拍",
       "titleEn": "Love story: video story",
       "titleTh": "สตอรี่ Love: สตอรี่วิดีโอ",
-      "summary": "Love 于 2026-12-25 11:16（北京时间）发视频快拍，无文字。⚠️原帖共1个媒体，已同步0个，还缺1个原视频，正在补抓，先点原链接看。",
+      "summary": "Love 于 2026-12-25 11:16（北京时间）发视频快拍，无文字。⚠️原帖共1个媒体，已同步0个，还缺1个原视频，正在补抓，先点原链接看。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
       "summaryEn": "Love posted a video story at 11:16 on Dec 25, 2026 (Beijing time), no text. ⚠️1 media in original, 0 synced, 1 original video missing, being fetched; tap the original link for now.",
       "summaryTh": "25 ธ.ค. 2026 เวลา 11:16 (เวลาปักกิ่ง) Love ลงสตอรี่วิดีโอ ไม่มีข้อความ ⚠️ต้นฉบับมี 1 สื่อ ซิงก์แล้ว 0 ยังขาดวิดีโอต้นฉบับ 1 กำลังตามเก็บ กดลิงก์ต้นฉบับดูก่อน",
       "url": "https://www.instagram.com/stories/loverrukk/4059654767205732008",
@@ -6293,7 +6293,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-25 11:16:22 北京时间",
+    "lastCheck": "2026-12-25 11:21:04 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -6417,6 +6417,11 @@
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/loverrukk/4059654767205732008",
+        "expected": 1,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/p/DhVmXRtI99D/",
         "expected": 6,
