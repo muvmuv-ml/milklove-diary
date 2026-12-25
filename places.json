@@ -1,0 +1,331 @@
+{
+  "updatedAt": "2026-12-25",
+  "places": [
+    {
+      "name": "Standard Bun，Siam Square Block I",
+      "category": "面包店／咖啡甜点店",
+      "who": "Love",
+      "evidenceDate": "2025-07-30，Love 本人 Instagram 动态记录她在该店选购/手持面包。",
+      "evidence": [
+        "https://www.instagram.com/p/DMuvYRLzWft/"
+      ],
+      "address": "424 Siam Square Soi 7, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Standard+Bun+Siam+Square+Block+I+Bangkok",
+      "status": "2026-12-25 核查时显示营业中；地点资料列每日 11:00–22:00。",
+      "tip": "这是正式清单里少数能直接复刻“同款消费”的地点；可拍门头和面包柜，点单后在不影响其他顾客的位置拍照。",
+      "id": "th-01",
+      "area": "Siam"
+    },
+    {
+      "name": "Dog In Town Ari 狗狗咖啡馆",
+      "category": "宠物咖啡馆",
+      "who": "Milk",
+      "evidenceDate": "THE STANDARD LIFE 的 Milk 生活记录展示她在 Dog In Town Ari（原帖日期以链接为准）",
+      "evidence": [
+        "https://www.instagram.com/p/DfHCJRoiFlH/",
+        "https://www.facebook.com/DogInTownCafeAri"
+      ],
+      "address": "11/4 Phahon Yothin Soi 7（Ari Soi 3）, Samsen Nai, Phaya Thai, Bangkok 10400",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Dog+In+Town+Ari+Bangkok",
+      "status": "2026-12-25 核查时显示营业中；公开资料多列每日 11:00–20:00，入场规则和费用可能调整。",
+      "tip": "工作日上午相对安静；遵守店内与狗狗互动规则，不要带自己的狗进入咖啡馆区域。",
+      "id": "th-02",
+      "area": "Ari"
+    },
+    {
+      "name": "Matin Kim，Central Chidlom 2 楼",
+      "category": "时尚品牌门店",
+      "who": "Milk、Love",
+      "evidenceDate": "2025-11-12 14:00，GMMTV 行程列明 Milk、Love 出席 Matin Kim 首家正式门店开幕；Central Chidlom 官方账号于 2025-11-13 发布现场记录。",
+      "evidence": [
+        "https://www.instagram.com/p/DQwR09oj52p/",
+        "https://www.instagram.com/p/DQ_Ylb1GGRi/"
+      ],
+      "address": "Central Chidlom 2F, 1027 Ploenchit Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Matin+Kim+Central+Chidlom+Bangkok",
+      "status": "永久门店；2026 年 11 月零售报道仍列出 Central Chidlom 分店。注意不要与后来开设的 Central Embassy 旗舰店混淆，Milk、Love 出席的是 Central Chidlom 2 楼。",
+      "tip": "优先拍 2 楼门店招牌和橱窗；这是少数有明确证据证明两人同到一家长期门店的地点。",
+      "id": "th-03",
+      "area": "Chidlom"
+    },
+    {
+      "name": "Lyn around，centralwOrld 2 楼 Eden 区",
+      "category": "泰国时尚品牌门店",
+      "who": "Milk、Love",
+      "evidenceDate": "2025-09-18 14:00，GMMTV 公布 Milk、Love 出席 Lyn around Winter 2025 Event；centralwOrld 官方账号同日发布 MilkLove × Lyn around 相关记录。",
+      "evidence": [
+        "https://www.instagram.com/p/DOsJQgCj8sK/",
+        "https://www.instagram.com/reel/DOvbg7wEn-6/"
+      ],
+      "address": "centralwOrld 2F Eden Zone, 999/9 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Lyn+around+centralwOrld+Bangkok",
+      "status": "商场内长期品牌店；2026-02-09 centralwOrld 官方内容仍将 Lyn around 列在 2 楼 Eden 区。Winter 2025 活动陈列已经结束。",
+      "tip": "拍门店和当季包袋/服饰即可，不要向粉丝承诺还能看到 2025 年冬季活动布景。",
+      "id": "th-04",
+      "area": "centralwOrld"
+    },
+    {
+      "name": "maison KEEPS 旗舰店，Siam Center 1 楼",
+      "category": "泰国时尚品牌旗舰店",
+      "who": "Milk",
+      "evidenceDate": "2026-09-11 17:00，GMMTV 行程列明 Milk 出席旗舰店开幕；品牌于 2026-09-15 发布开幕回顾并列明 Milk 到场。",
+      "evidence": [
+        "https://www.instagram.com/p/DdG1GqWH4-q/",
+        "https://www.instagram.com/p/DdTMvl8EuRr/",
+        "https://www.siamcenter.co.th/en/blog/maison-keeps-flagship-store-0926"
+      ],
+      "address": "Siam Center 1F, 979 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=maison+KEEPS+Siam+Center+Bangkok",
+      "status": "永久旗舰店；品牌门店页列每日 10:00–22:00。",
+      "tip": "店面本身较适合拍照；进入试衣或近距离拍摄前先询问店员。",
+      "id": "th-05",
+      "area": "Siam"
+    },
+    {
+      "name": "Coach Play Siam Square",
+      "category": "品牌概念店",
+      "who": "Love",
+      "evidenceDate": "2026-08-19 14:00，Pacifica Group 公布 Love 出席 Coach Play Siam Square 活动；2026-08-22 的开幕回顾照片显示 Love 在店内外参加活动。",
+      "evidence": [
+        "https://www.instagram.com/p/Db9vJvCGEAT/",
+        "https://www.instagram.com/p/DcVwm4CGEmt/",
+        "https://thailand.coach.com/en/coach-play"
+      ],
+      "address": "430/29, Lock 48, Siam Square Soi 7, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Coach+Play+Siam+Square+Bangkok",
+      "status": "Coach Thailand 官方页面仍列出该店；公开资料列每日 11:00–20:00。",
+      "tip": "独立街店比商场专柜更容易拍全门头；可与 Standard Bun 安排在同一条 Siam Square 路线，但两家店的证据和到访者不同，应分别标注。",
+      "id": "th-06",
+      "area": "Siam"
+    },
+    {
+      "name": "G-SHOCK CASIO 旗舰店，centralwOrld 3 楼",
+      "category": "手表品牌旗舰店",
+      "who": "Love",
+      "evidenceDate": "2026-03-26，Love 出席新旗舰店开幕；Central Retail 官方报道列明 Love 到场，并写明门店位于 centralwOrld 3 楼 Beacon Zone。",
+      "evidence": [
+        "https://www.instagram.com/p/DWQVNuKABfA/",
+        "https://www.centralretail.com/en/newsroom/news-and-activities/1272/central-marketing-group-cmg-in-collaboration-with-casio-thailand-reinforces-its-position-as-a-global-watch-leader-with-the-opening-of-new-g-shock-casio-flagship-store-at-centralworld-elevating-the-complete-g-shock-experience-for-consumers-in-thailand"
+      ],
+      "address": "centralwOrld 3F Beacon Zone, 999/9 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=G-SHOCK+CASIO+Flagship+Store+centralwOrld+Bangkok",
+      "status": "永久旗舰店；2026-12-25 核查时显示营业中，地点资料列每日 10:00–22:00。个别目录对区域名称写法不同，现场以 3 楼品牌招牌为准。",
+      "tip": "适合拍旗舰店门头和手表墙；不要只写 centralwOrld，必须标明 3 楼具体门店。",
+      "id": "th-07",
+      "area": "centralwOrld"
+    },
+    {
+      "name": "Chow Tai Fook 周大福，Siam Paragon 1 楼",
+      "category": "珠宝品牌精品店",
+      "who": "Love",
+      "evidenceDate": "2026-04-30，Siam Paragon 官方账号发布精品店开幕及 Love 特别出席；2026-05-01、2026-05-07 官方动态继续记录 Love 在店内。",
+      "evidence": [
+        "https://www.instagram.com/p/DXwoOfUE2JR/",
+        "https://www.instagram.com/p/DXy6iw0k97i/",
+        "https://www.instagram.com/p/DYBhBlxk6vz/"
+      ],
+      "address": "Unit 142, 1F, Siam Paragon, 991 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Chow+Tai+Fook+Siam+Paragon+Bangkok",
+      "status": "永久精品店；Siam Paragon 目录列 1 楼、每日 10:00–20:00。",
+      "tip": "珠宝店安保较严格，建议只在商场公共走道拍门头，不隔着柜台近拍顾客或商品。",
+      "id": "th-08",
+      "area": "Siam"
+    },
+    {
+      "name": "Saint Laurent，EmQuartier",
+      "category": "奢侈品牌精品店",
+      "who": "Milk",
+      "evidenceDate": "2025-05-14，Milk 出席 Saint Laurent EmQuartier 新店开幕；BURO Malaysia 于 2025-05-16 发布 Milk 在开幕现场的记录，Men’s Folio Thailand 亦有现场报道。",
+      "evidence": [
+        "https://www.instagram.com/p/DJtT36izE9c/",
+        "https://www.instagram.com/reel/DJomxThRUjw/",
+        "https://www.ysl.com/en-mt/stores/bangkok-emquartier-36303"
+      ],
+      "address": "Unit MA09, 1A08-09, The EmQuartier, 693–695 Sukhumvit Road, Watthana, Bangkok 10110",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Saint+Laurent+EmQuartier+Bangkok",
+      "status": "品牌官方门店定位仍列出该店；2026-12-25 核查时显示营业中。不要与 Siam Paragon 的 Saint Laurent 分店混淆。",
+      "tip": "从商场走道拍黑色门头即可；正式文案只写 Milk 到访，不把粉丝站对 Love 的记录升级为品牌官方确认。",
+      "id": "th-09",
+      "area": "Sukhumvit"
+    },
+    {
+      "name": "Balenciaga，Siam Paragon M 楼 M08",
+      "category": "奢侈品牌精品店",
+      "who": "Milk、Love",
+      "evidenceDate": "2025-01-14，Balenciaga Siam Paragon 新形象门店开幕；ELLE Thailand 将 Milk、Love 列入到场嘉宾。",
+      "evidence": [
+        "https://ellementhailand.com/belenciaga-siam-paragon-grand-opening/",
+        "https://www.balenciaga.com/en-th/storelocator/bangkok-siamparagon"
+      ],
+      "address": "Unit M08, M Floor, Siam Paragon, 991/1 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Balenciaga+Siam+Paragon+Bangkok",
+      "status": "品牌官方门店定位和 Siam Paragon 目录均仍列出该店；营业时间以品牌页当日显示为准。",
+      "tip": "M 楼靠近 BTS 出口，适合与 Siam Pavalai、周大福组成同一商场路线；三处证据不同，不要合并成“她们逛了整个商场”。",
+      "id": "th-10",
+      "area": "Siam"
+    },
+    {
+      "name": "Siam Square Walking Street",
+      "category": "公共步行街／品牌活动点",
+      "who": "Milk、Love、Muv",
+      "evidenceDate": "2026-01-31，三人参加 Eucerin DermoPure Clinical “Treat With Confidence” 活动。",
+      "evidence": [
+        "https://www.instagram.com/p/DT9khdJD6W_/",
+        "https://www.instagram.com/p/DUYUjbtEtCe/"
+      ],
+      "address": "Siam Square Walking Street, Pathum Wan, Bangkok 10330，BTS Siam 一带",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Siam+Square+Walking+Street+Bangkok",
+      "status": "步行街仍为公共区域；2026-01-31 的 Eucerin 临时活动装置已经结束。",
+      "tip": "文案应写“活动曾在这里举行”，不要写成 Eucerin 永久门店；周末人流大，拍街景时注意避开摊位和行人。",
+      "id": "th-11",
+      "area": "Siam"
+    },
+    {
+      "name": "Banthat Thong Walking Street，Chula Soi 5",
+      "category": "公共美食街／环保市集活动点",
+      "who": "Muv",
+      "evidenceDate": "2026-11-29 17:30，Muv 与 King Man、Babii、Any 参加 GREEN HUG / GREEN HYG 环保市集第二年活动。",
+      "evidence": [
+        "https://www.instagram.com/p/DgNF9UJAo16/",
+        "https://www.instagram.com/p/DgT6a0ovrUX/",
+        "https://www.instagram.com/p/DgUgDREsAO3/"
+      ],
+      "address": "Chula Soi 5, Banthat Thong Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Banthat+Thong+Walking+Street+Chula+Soi+5+Bangkok",
+      "status": "步行街和美食街区域仍可到访；GREEN HUG 临时市集已经结束。",
+      "tip": "傍晚拍街道和 Chula Soi 5 标识；不要把整条街写成 Muv 固定打卡装置，也不要与同街具体餐厅混为一谈。",
+      "id": "th-12",
+      "area": "Banthat Thong"
+    },
+    {
+      "name": "Benchasiri Park",
+      "category": "城市公园／户外活动点",
+      "who": "Muv",
+      "evidenceDate": "2026-12-21 18:00，Muv 与 Lunar、Any 参加 MAMA OK ROSE’ Longevity 户外运动活动。",
+      "evidence": [
+        "https://ppwshop.com/pages/gmmtv-artist-schedule",
+        "https://www.facebook.com/MilkLove.tothemoon/posts/pfbid025KDY742GqFnLCsBMVNX94k43CCSJX4MVi9h26VZMimRdcRWAHq9VSPpTifCpBUBYl",
+        "https://greener.bangkok.go.th/en/park/utthayan-benjasiri/"
+      ],
+      "address": "Sukhumvit Road，Soi Sukhumvit 22–24 之间，Khlong Tan, Khlong Toei, Bangkok 10110；BTS Phrom Phong 一带",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Benchasiri+Park+Bangkok",
+      "status": "公园仍开放；曼谷市公园页面列每日 04:30–22:00、免费入园。2026-12-21 的运动活动已经结束。",
+      "tip": "拍公园入口、湖边和 BTS Phrom Phong 方向街景；注意不要与 Benjakitti Park（สวนเบญจกิติ）混淆。",
+      "id": "th-13",
+      "area": "Sukhumvit"
+    },
+    {
+      "name": "Union Hall，Union Mall 6 楼",
+      "category": "粉丝见面会／演唱会场馆",
+      "who": "Milk、Love",
+      "evidenceDate": "2026-11-15，MILK LOVE WHIMSICAL HOUSE FANCON；同一场馆亦举办过两人 2024-12-01 的 GMMTV Fanday 和 2025-06-28 至 2025-06-29 的 Blush Blossom Fan Fest。",
+      "evidence": [
+        "https://m.thaiticketmajor.com/concert/milk-love-whimsical-house-fancon.html?lang=en"
+      ],
+      "address": "Union Hall 6F, Union Mall, 54 Soi Lat Phrao 1, Chom Phon, Chatuchak, Bangkok 10900",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Union+Hall+Union+Mall+Bangkok",
+      "status": "商场和场馆仍在使用；Union Hall 内部通常只在活动期间凭票进入。",
+      "tip": "非活动日拍 6 楼场馆入口和 Union Mall 外立面；不要承诺可以进入空场馆。",
+      "id": "th-14",
+      "area": "Lat Phrao"
+    },
+    {
+      "name": "Siam Pavalai Royal Grand Theatre，Siam Paragon 6 楼",
+      "category": "影院／终映粉丝见面会场馆",
+      "who": "Milk、Love",
+      "evidenceDate": "2024-05-24，《23.5》终映粉丝见面会；2025-08-27，《Whale Store xoxo》终映粉丝见面会。",
+      "evidence": [
+        "https://www.instagram.com/reel/DN3A3w53vIT/",
+        "https://www.thaiticketmajor.com/performance/whale-store-xoxo-final-ep-fan-meeting.html"
+      ],
+      "address": "Paragon Cineplex 6F, Siam Paragon, 991 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Siam+Pavalai+Royal+Grand+Theatre+Bangkok",
+      "status": "Siam Paragon 和 Paragon Cineplex 仍营业；影厅内部需要电影票或活动票。",
+      "tip": "在 6 楼公共区域拍 Siam Pavalai 名称和影院大堂；与 Balenciaga、周大福同商场但楼层不同。",
+      "id": "th-15",
+      "area": "Siam"
+    },
+    {
+      "name": "SF World Cinema，centralwOrld Cinema 15",
+      "category": "影院／首映观影活动点",
+      "who": "Milk、Love；Muv 亦曾参加同一影院的另一场观影活动",
+      "evidenceDate": "2025-06-25，Milk、Love 与 June、Mewnich 在 Cinema 15 参加《Whale Store xoxo》首集观影；2025-08-09，GMMTV 行程列明 Milk、Love、June、Mewnich、Muv 在 SF World Cinema 参加《Freakier Friday》SF Friends Screening。",
+      "evidence": [
+        "https://www.instagram.com/p/DK3eiwmP9AQ/",
+        "https://thaistarx.com/en/milklove-whale-store-xoxo-premiere-2025-2/",
+        "https://www.instagram.com/p/DM68612vu_f/"
+      ],
+      "address": "SF World Cinema, centralwOrld, 999/9 Rama I Road, Pathum Wan, Bangkok 10330；首集观影资料列 Cinema 15、9 楼，影城综合体入口楼层以商场指示为准。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=SF+World+Cinema+centralwOrld+Bangkok",
+      "status": "影城仍营业；Cinema 15 内部需要电影票或活动票。",
+      "tip": "拍影城大堂、售票区和 Cinema 15 标识；文案需区分 2025-06-25 的 Milk、Love 首集观影与 2025-08-09 含 Muv 的另一场活动。",
+      "id": "th-16",
+      "area": "centralwOrld"
+    },
+    {
+      "name": "MCC Hall，The Mall Lifestore Bangkapi 3 楼",
+      "category": "商场活动厅",
+      "who": "Milk、Love",
+      "evidenceDate": "2026-03-09，Milk、Love 与《Girl Rules》演员参加 Girl Rules: The 1st Rule 活动。",
+      "evidence": [
+        "https://www.instagram.com/p/DVhqtK1F4cg/",
+        "https://www.instagram.com/p/DVGKZhnjwhF/"
+      ],
+      "address": "MCC Hall 3F, The Mall Lifestore Bangkapi, 3522 Lat Phrao Road, Khlong Chan, Bang Kapi, Bangkok 10240",
+      "maps": "https://www.google.com/maps/search/?api=1&query=MCC+Hall+The+Mall+Lifestore+Bangkapi",
+      "status": "商场和活动厅仍在使用；活动厅内部通常只在活动期间开放。",
+      "tip": "拍 3 楼 MCC Hall 入口；该地点离市中心较远，适合与 Union Mall 分开安排，不要写成步行可达。",
+      "id": "th-17",
+      "area": "Bangkapi"
+    },
+    {
+      "name": "ICONSIAM Hall，ICONSIAM 7 楼",
+      "category": "商场活动厅",
+      "who": "Milk、Love",
+      "evidenceDate": "2026-06-01，Milk、Love 与 Namtan、Film、View、Mim 参加《Girl Rules》终映粉丝见面会。",
+      "evidence": [
+        "https://thaistarx.com/en/girl-rules-final-ep-bangkok-2026-2/",
+        "https://www.iconsiamhall.com/en/about-us"
+      ],
+      "address": "ICONSIAM Hall 7F, 299 Charoen Nakhon Road, Khlong San, Bangkok 10600",
+      "maps": "https://www.google.com/maps/search/?api=1&query=ICONSIAM+Hall+Bangkok",
+      "status": "ICONSIAM 和活动厅仍在使用；活动厅内部通常需要活动票。",
+      "tip": "拍 7 楼活动厅前厅和湄南河一侧商场外景；不要把河滨公共区域误写成活动厅内部。",
+      "id": "th-18",
+      "area": "ICONSIAM"
+    },
+    {
+      "name": "Queen Sirikit National Convention Center，Exhibition Hall 3–4",
+      "category": "会议展览中心／签售与吉祥物巡游活动点",
+      "who": "Milk、Love、Muv",
+      "evidenceDate": "2025-10-09 至 2025-10-12，DNA Travel & Fair 期间 Milk、Love 参加粉丝签售，Muv 参加 Mascot Parade；活动位于 G 楼 Exhibition Hall 3–4。",
+      "evidence": [
+        "https://www.instagram.com/p/DPi--YsiJVI/",
+        "https://www.instagram.com/p/DOyLDcuEqpT/",
+        "https://www.qsncc.com/en/contact-us/"
+      ],
+      "address": "60 Ratchadaphisek Road, Khlong Toei, Bangkok 10110",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Queen+Sirikit+National+Convention+Center+Bangkok",
+      "status": "会议中心仍在使用；Exhibition Hall 内部开放情况取决于当期展会。",
+      "tip": "拍主入口、MRT QSNCC 标识和 Exhibition Hall 3–4 指示；不要与 Queen Sirikit Park 混淆，两者不是同一地点。",
+      "id": "th-19",
+      "area": "QSNCC"
+    },
+    {
+      "name": "IMPACT Arena，Muang Thong Thani",
+      "category": "大型体育娱乐场馆",
+      "who": "Milk、Love",
+      "evidenceDate": "2024-12-21，GMMTV STARLYMPICS 2024，两人均列入 Team Shadow Eagle；2026-11-28 的同系列活动亦列明两人参加。",
+      "evidence": [
+        "https://www.thaiticketmajor.com/concert/gmmtv-starlympics-2024.html?lang=en",
+        "https://www.thaiticketmajor.com/concert/gmmtv-starlympics-2026.html?lang=en"
+      ],
+      "address": "Popular 3 Road, Ban Mai, Pak Kret, Nonthaburi 11120",
+      "maps": "https://www.google.com/maps/search/?api=1&query=IMPACT+Arena+Muang+Thong+Thani",
+      "status": "IMPACT 综合体和竞技场仍在使用；场馆内部通常需要活动票。",
+      "tip": "只建议活动日或顺路去 Muang Thong Thani 时安排；从曼谷市中心前往需预留充足交通时间。",
+      "id": "th-20",
+      "area": "Muang Thong Thani"
+    }
+  ]
+}

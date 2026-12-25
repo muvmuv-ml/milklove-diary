@@ -119,6 +119,7 @@ img,svg,video{max-width:100%}
 .feed-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .feed-thumb .feed-save{left:6px;bottom:6px;padding:4px 9px;font-size:12px}
 .feed-hint{font-size:12px;color:var(--muted);margin:2px 0 0}
+.place-route{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}.place-route span{flex:0 0 auto;padding:7px 11px;border-radius:999px;background:rgba(255,179,209,.22);border:1px solid rgba(214,90,140,.35);font-size:12px;font-weight:800}.place-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.place-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.place-actions .btn{text-decoration:none}.place-visited{outline:2px solid rgba(0,200,83,.45)}
 .feed-missing{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(255,179,209,.18);border:1px dashed rgba(214,90,140,.45);color:var(--text);font-size:13px;font-weight:700;text-decoration:none}.feed-missing span:last-child{white-space:nowrap;color:var(--muted)}
 .orig{font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
 .trans-tag{display:inline-block;background:var(--pink-soft,#ffe3ef);color:#c2185b;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;margin-right:6px}
@@ -1015,6 +1016,11 @@ function homeHTML(){
     </div></section>
 
   ${bcEntryHTML()}
+  <section class="sec"><div class="card pink" style="text-align:center">
+      <b class="t">📍 ${lang==="en"?"Thailand MilkLove Check-in Map":lang==="th"?"แผนที่เช็กอิน MilkLove ในไทย":"泰国 MilkLove 同款打卡地图"} · 20</b>
+      <p>${lang==="en"?"Original routes to shops, cafes and venues Milk, Love and Muv have verifiably visited in Thailand, with sources and navigation.":lang==="th"?"เส้นทางต้นฉบับไปยังร้าน คาเฟ่ และสถานที่ในไทยที่ Milk, Love และ Muv เคยไปจริง พร้อมแหล่งอ้างอิงและแผนที่":"我们自己核实整理的泰国路线：她们真实去过的店铺、咖啡馆和场馆，带出处和导航，不照抄别人的清单。"}</p>
+      <button class="btn goPlaces" type="button">${lang==="en"?"Open check-in map":lang==="th"?"เปิดแผนที่เช็กอิน":"打开打卡地图"} →</button>
+    </div></section>
   <section class="sec"><h2><span class="bar"></span>${esc(L.latest)}</h2>
     ${filterBar("feedFilter",WHO_OPTS(),feedWho)}
     ${filterBar("feedSrcFilter",SRC_OPTS(),feedSrc)}
@@ -1333,6 +1339,52 @@ function favsHTML(){
   </section>`;
 }
 /* ================= broadcast archive (lazy-loaded broadcast.json) ================= */
+
+/* ================= Thailand check-in places ================= */
+let placesData=null,placesLoading=false,placesError=false,placesWho="all",placesQ="";
+async function loadPlaces(){
+  if(placesLoading||placesData)return; placesLoading=true;placesError=false;
+  try{const r=await fetch("places.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);placesData=await r.json()}
+  catch(e){placesError=true}
+  placesLoading=false;if(page==="places"||page==="home")render();
+}
+function placesHTML(){
+  const title=lang==="en"?"Thailand MilkLove Check-in Map":lang==="th"?"แผนที่เช็กอิน MilkLove ในไทย":"泰国 MilkLove 同款打卡地图";
+  const back=lang==="en"?"Back":lang==="th"?"กลับ":"返回";
+  let h=`<section class="sec" style="margin-top:2px"><button class="btn ghost small" id="placesBack" type="button">← ${back}</button><h2><span class="bar"></span>📍 ${title}</h2>`;
+  if(!placesData){
+    if(!placesLoading&&!placesError)loadPlaces();
+    return h+`<div class="empty">${placesError?(lang==="en"?"Could not load places.":lang==="th"?"โหลดสถานที่ไม่ได้":"打卡地点加载失败"):(lang==="en"?"Loading places…":lang==="th"?"กำลังโหลดสถานที่…":"正在加载打卡地点…")}${placesError?`<br><br><button class="btn" id="placesRetry" type="button">↻</button>`:""}</div></section>`;
+  }
+  const visited=store.get("thaiPlacesVisited",[]);
+  const all=placesData.places||[];
+  const q=placesQ.trim().toLowerCase();
+  const items=all.filter(x=>(placesWho==="all"||String(x.who||"").includes(placesWho))&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+  const routes=[...new Set(all.map(x=>x.area).filter(Boolean))];
+  h+=`<div class="card pink"><b class="t">${lang==="en"?"Verified, original routes":lang==="th"?"เส้นทางต้นฉบับที่ตรวจสอบแล้ว":"原创核实路线"}</b><p>${lang==="en"?"20 Thailand places with evidence links. Temporary events are labelled ended; venue interiors usually need a ticket. Checked 2026-12-25.":lang==="th"?"สถานที่ในไทย 20 แห่งพร้อมลิงก์หลักฐาน กิจกรรมชั่วคราวระบุว่าจบแล้ว ภายในสถานที่จัดงานมักต้องมีบัตร ตรวจสอบ 2026-12-25":"共 20 个泰国地点，每条都有出处链接；临时活动已标注结束，场馆内部通常要票。核查于 2026-12-25。"}</p><p><b>${lang==="en"?"Visited":lang==="th"?"เช็กอินแล้ว":"已打卡"} ${visited.length} / ${all.length}</b></p><div class="place-route">${routes.map(r=>`<span>${esc(r)}</span>`).join("")}</div></div>`;
+  h+=filterBar("placesWhoFilter",[["all",t().all],["Milk","Milk"],["Love","Love"],["Muv","Muv"]],placesWho);
+  h+=`<input id="placesSearch" class="search" type="search" value="${esc(placesQ)}" placeholder="🔍 ${lang==="en"?"Search place / area":lang==="th"?"ค้นหาสถานที่ / ย่าน":"搜索地点 / 区域"}">`;
+  if(!items.length)h+=`<div class="empty">${esc(t().noResult)}</div>`;
+  h+=items.map(x=>{
+    const done=visited.includes(x.id);
+    const ev=(x.evidence||[]).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${lang==="en"?"Source":lang==="th"?"หลักฐาน":"出处"} ${i+1} ↗</a>`).join(" · ");
+    return `<article class="card ${done?"place-visited":""}"><b class="t">${esc(x.name)}</b>
+    <div class="place-meta"><span class="badge">${esc(x.who)}</span><span class="badge gray">${esc(x.area)}</span><span class="badge orange">${esc(x.category)}</span></div>
+    <p>${esc(x.evidenceDate)}</p><p class="meta">📍 ${esc(x.address)}</p>
+    <p>${esc(x.status)}</p><p>💡 ${esc(x.tip)}</p>
+    <div class="place-actions"><a class="btn" href="${esc(x.maps)}" target="_blank" rel="noopener">🧭 ${lang==="en"?"Navigate":lang==="th"?"นำทาง":"导航打卡"} ↗</a><button class="btn ghost" type="button" data-place-visited="${esc(x.id)}">${done?"✓ "+(lang==="en"?"Visited":lang==="th"?"เช็กอินแล้ว":"已打卡"):(lang==="en"?"Mark visited":lang==="th"?"ทำเครื่องหมายว่าไปแล้ว":"标记已打卡")}</button></div>
+    ${ev?`<p class="meta">${ev}</p>`:""}</article>`}).join("");
+  return h+`</section>`;
+}
+function bindPlaces(){
+  document.querySelectorAll(".goPlaces").forEach(b=>b.addEventListener("click",()=>{if(!placesData)loadPlaces();page="places";render();window.scrollTo(0,0)}));
+  const back=$("#placesBack");if(back)back.addEventListener("click",()=>{page="home";render();window.scrollTo(0,0)});
+  const retry=$("#placesRetry");if(retry)retry.addEventListener("click",()=>{placesError=false;loadPlaces();render()});
+  bindFilter("placesWhoFilter",v=>{placesWho=v;render()});
+  const search=$("#placesSearch");if(search)search.addEventListener("input",()=>{placesQ=search.value;const pos=search.selectionStart;render();const s2=$("#placesSearch");if(s2){s2.focus();try{s2.setSelectionRange(pos,pos)}catch(e){}}});
+  document.querySelectorAll("[data-place-visited]").forEach(b=>b.addEventListener("click",()=>{let v=store.get("thaiPlacesVisited",[]);const id=b.dataset.placeVisited;v=v.includes(id)?v.filter(x=>x!==id):[...v,id];store.set("thaiPlacesVisited",v);render()}));
+}
+
 const BC_T={
 zh:{title:"广播往期",desc:"Milk 👽🌍、Love Talk talk 和一家三口 FLUFFY FAMILY 的全部往期广播都在这里，按月份慢慢翻，还能搜索。动态页只显示最新，往期请来归档页看。",go:"查看广播往期",totals:"共 {p} 个时段 · {m} 条消息",back:"返回动态",allMonths:"全部月份",searchPh:"搜索中文翻译 / 原文 / 日期…",loading:"正在加载广播往期…",fail:"广播往期加载失败，请检查网络后重试。",retry:"重新加载",loadMore:"加载更多",showing:"显示 {n} / {total} 个时段",msgs:"{n} 条消息",mediaMissing:"这条的图 / 视频暂时没抓到，可点下面的原频道链接查看。",mediaIncomplete:"这条有部分图 / 视频没抓到，可点下面的原频道链接查看。",viewChannel:"查看原频道",noResult:"没有找到相关广播。",feedNote:"这里只显示最新广播，全部往期在「广播往期」归档页。",updated:"更新于 "},
 en:{title:"Broadcast Archive",desc:"All past broadcasts from Milk 👽🌍, Love Talk talk and FLUFFY FAMILY live here — browse by month or search. The feed only shows the latest; come here for the archive.",go:"View broadcast archive",totals:"{p} sessions · {m} messages",back:"Back to feed",allMonths:"All months",searchPh:"Search translation / original / date…",loading:"Loading broadcast archive…",fail:"Failed to load the broadcast archive. Check your connection and try again.",retry:"Retry",loadMore:"Load more",showing:"Showing {n} / {total} sessions",msgs:"{n} messages",mediaMissing:"Photos / video for this one could not be captured yet — open the original channel below.",mediaIncomplete:"Some photos / video for this one could not be captured — open the original channel below.",viewChannel:"View original channel",noResult:"No matching broadcasts.",feedNote:"Only the latest broadcasts show here; the full archive is on the Broadcast Archive page.",updated:"Updated "},
@@ -1486,7 +1538,7 @@ function bindBroadcast(){
   if(more)more.addEventListener("click",()=>{bcLimit+=BC_PAGE;render()});
 }
 /* ================= render & events ================= */
-const PAGES={home:homeHTML,sched:schedHTML,merch:merchHTML,mag:magHTML,me:meHTML,works:worksHTML,favs:favsHTML,broadcast:broadcastHTML};
+const PAGES={home:homeHTML,sched:schedHTML,merch:merchHTML,mag:magHTML,me:meHTML,works:worksHTML,favs:favsHTML,broadcast:broadcastHTML,places:placesHTML};
 const NAV=[["home","✦"],["sched","🗓"],["merch","💗"],["mag","📖"],["me","♡"],["works","🎬"],["favs","★"]];
 function render(){
   const L=t();
@@ -1511,6 +1563,7 @@ function bindFilter(id,fn){
 }
 function bindPage(){
   bindBroadcast();
+  bindPlaces();
   bindFilter("feedFilter",v=>{feedWho=v;feedLimit=FEED_PAGE;render()});
   bindFilter("feedSrcFilter",v=>{feedSrc=v;feedLimit=FEED_PAGE;render()});
   const fm=$("#feedMore");if(fm)fm.addEventListener("click",()=>{feedLimit+=FEED_PAGE;render()});
