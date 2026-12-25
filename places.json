@@ -1,679 +1,679 @@
 {
- "updatedAt": "2026-12-25",
- "places": [
-  {
-   "name": "Standard Bun，Siam Square Block I",
-   "category": "面包店／咖啡甜点店",
-   "who": "Love",
-   "evidenceDate": "2025-07-30，Love 本人 Instagram 动态记录她在该店选购/手持面包。",
-   "evidence": [
-    "https://www.instagram.com/p/DMuvYRLzWft/"
-   ],
-   "address": "424 Siam Square Soi 7, Pathum Wan, Bangkok 10330",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Standard+Bun+Siam+Square+Block+I+Bangkok",
-   "status": "2026-12-25 核查时显示营业中；地点资料列每日 11:00–22:00。",
-   "tip": "这是正式清单里少数能直接复刻“同款消费”的地点；可拍门头和面包柜，点单后在不影响其他顾客的位置拍照。",
-   "id": "th-01",
-   "area": "Siam",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-01.jpg",
-   "imageSource": "https://www.instagram.com/p/DMuvYRLzWft/",
-   "imageCredit": "Love 本人 Instagram @loverrukk"
-  },
-  {
-   "name": "Dog In Town Ari 狗狗咖啡馆",
-   "category": "宠物咖啡馆",
-   "who": "Milk",
-   "evidenceDate": "THE STANDARD LIFE 的 Milk 生活记录展示她在 Dog In Town Ari（原帖日期以链接为准）",
-   "evidence": [
-    "https://www.instagram.com/p/DfHCJRoiFlH/",
-    "https://www.facebook.com/DogInTownCafeAri"
-   ],
-   "address": "11/4 Phahon Yothin Soi 7（Ari Soi 3）, Samsen Nai, Phaya Thai, Bangkok 10400",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Dog+In+Town+Ari+Bangkok",
-   "status": "2026-12-25 核查时显示营业中；公开资料多列每日 11:00–20:00，入场规则和费用可能调整。",
-   "tip": "工作日上午相对安静；遵守店内与狗狗互动规则，不要带自己的狗进入咖啡馆区域。",
-   "id": "th-02",
-   "area": "Ari",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-02.jpg",
-   "imageSource": "https://www.instagram.com/p/DGzGakQBLZC/",
-   "imageCredit": "Dog In Town 店铺官方 Instagram @dog_in_town"
-  },
-  {
-   "name": "Khun Daeng's Vietnamese Noodle（คุณแดงก๋วยจั๊บญวน，Phra Athit 路店）",
-   "category": "越南式卷粉汤餐厅",
-   "who": "Milk、Love",
-   "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中两人在店内吃ก๋วยจั๊บญวน（拍摄于此前）",
-   "evidence": [
-    "https://www.youtube.com/watch?v=ud8gFwo_75Q",
-    "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1"
-   ],
-   "address": "68-70 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Khun+Daeng%27s+Vietnamese+Noodle+Phra+Athit+Bangkok",
-   "status": "2026-12-25 核查营业中；近期资料多列每日 09:30–20:30，出发前再确认。",
-   "tip": "粉红牛奶 Sun 篇同款，Love 从小吃到大，推荐加蛋、加炸蒜、配春卷。认准 Phra Athit 路店，不要走去 Wang Lang 分店；可与 Karim Roti Mataba 串成一条步行线。",
-   "area": "Phra Athit",
-   "imageSource": "https://www.youtube.com/watch?v=ud8gFwo_75Q",
-   "imageCredit": "GMMTV 官方 YouTube",
-   "id": "th-21",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-21.jpg"
-  },
-  {
-   "name": "Cheonman Banthat Thong（ชอนมัน 천만 บรรทัดทอง）",
-   "category": "韩式餐厅",
-   "who": "Milk、Love",
-   "evidenceDate": "2022-05-08 粉丝美食记录；餐厅由粉丝按菜品与店内背景比对识别，非官方确认",
-   "evidence": [
-    "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
-    "https://www.facebook.com/cheonmanthailand/"
-   ],
-   "address": "13 Banthat Thong Road, Wang Mai, Pathum Wan, Bangkok 10330",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Cheonman+Banthat+Thong+Bangkok",
-   "status": "2026-12-25 核查仍在营业；营业时间出发前查官方页。",
-   "tip": "认准 Banthat Thong 老店，不要去 Cheonman Hanok Village；店内陈设可能已变。",
-   "area": "Banthat Thong",
-   "imageSource": "",
-   "imageCredit": "",
-   "id": "th-22",
-   "image": ""
-  },
-  {
-   "name": "Emilia ristorante Italiano，Gaysorn Tower 1 楼",
-   "category": "意大利餐厅",
-   "who": "Milk、Love",
-   "evidenceDate": "2022-06-01 Milk vlog 发布日（粉丝美食记录，实际到访可能更早）",
-   "evidence": [
-    "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
-    "https://www.gaysornvillage.com/en/mingle/emilia-ristorante-italiano/"
-   ],
-   "address": "Gaysorn Tower 1F, 127 Ratchadamri Road, Lumphini, Pathum Wan, Bangkok 10330",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Emilia+ristorante+Italiano+Gaysorn+Tower+Bangkok",
-   "status": "2026-12-25 核查 Gaysorn Village 官方页仍列出该店，约 11:30–22:00。",
-   "tip": "按正餐安排、建议订位；不声称她们点了某道具体菜。",
-   "area": "Ratchaprasong",
-   "imageSource": "https://www.gaysornvillage.com/en/mingle/emilia-ristorante-italiano/",
-   "imageCredit": "Gaysorn Village 官方网站",
-   "id": "th-23",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-23.jpg"
-  },
-  {
-   "name": "Chin Bo Dang，EmQuartier 首店（ชิ้น โบ แดง）",
-   "category": "韩式烤肉餐厅",
-   "who": "Milk、Love",
-   "evidenceDate": "2023-06-20 前后粉丝美食记录；当时首店刚在 EmQuartier 开业、无其他分店",
-   "evidence": [
-    "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
-    "https://www.khaosod.co.th/sentangsedtee/featured/article_246888",
-    "https://www.instagram.com/chinbodang/"
-   ],
-   "address": "The EmQuartier 6F Helix Zone, 693 Sukhumvit Road, Khlong Tan Nuea, Watthana, Bangkok",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Chin+Bo+Dang+EmQuartier+Bangkok",
-   "status": "2026-12-25 核查营业中，约每日 10:00–22:00。",
-   "tip": "认准 EmQuartier 首店，centralwOrld 店是后开分店；晚餐高峰建议错峰。",
-   "area": "Sukhumvit",
-   "imageSource": "",
-   "imageCredit": "",
-   "id": "th-24",
-   "image": ""
-  },
-  {
-   "name": "Pang Cha Thai Royal Cafe，centralwOrld 3 楼",
-   "category": "泰式甜品/泰奶刨冰",
-   "who": "Milk、Love",
-   "evidenceDate": "2023-08-06 粉丝美食记录，明确为 Central World 店",
-   "evidence": [
-    "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
-    "https://www.centralworld.co.th/en/news/CTW-Where-to-Eat-at-centralwOrld",
-    "https://www.facebook.com/PangchaThaiteaCafe"
-   ],
-   "address": "centralwOrld 3F Eden Zone, 999/9 Rama I Road, Pathum Wan, Bangkok 10330",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Pang+Cha+centralwOrld+Bangkok",
-   "status": "2026-12-25 核查营业中，商场官方指南仍列出该店，约每日 10:00–22:00。",
-   "tip": "招牌泰奶刨冰份量大、适合分享；不声称她们点了某款具体单品。",
-   "area": "centralwOrld",
-   "imageSource": "https://www.centralworld.co.th/en/news/CTW-Where-to-Eat-at-centralwOrld",
-   "imageCredit": "centralwOrld / Central Pattana 官方网站",
-   "id": "th-25",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-25.jpg"
-  },
-  {
-   "name": "Karim Roti Mataba（การิม โรตี มะตะบะ）",
-   "category": "印度煎饼/穆斯林餐厅",
-   "who": "Milk、Love",
-   "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中 Milk、Love 本人到店吃 mataba 和 roti 配绿咖喱鸡（拍摄于此前）",
-   "evidence": [
-    "https://www.youtube.com/watch?v=ud8gFwo_75Q",
-    "https://roti-mataba.net/",
-    "https://www.facebook.com/karimrotimataba/"
-   ],
-   "address": "136 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Karim+Roti+Mataba+Phra+Athit+Bangkok",
-   "status": "老店仍有公开营业信息，但周一休息与关门时间说法不一；出发前查官方当日状态，不要写死每日营业。",
-   "tip": "粉红牛奶 Sun 篇同款：Love 从小吃到大，推荐牛肉/鸡肉 mataba、原味饼配绿咖喱鸡；可与 Khun Daeng、美术馆、Santichaiprakan 公园串成 Phra Athit 步行线。店面小，拍照别堵煎台与排队动线。",
-   "area": "Phra Athit",
-   "imageSource": "",
-   "imageCredit": "",
-   "id": "th-26",
-   "image": ""
-  },
-  {
-   "name": "Sushi Ichizu（曼谷）",
-   "category": "日式 omakase",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2021-06-23，带地点标签 “Sushi Ichizu”。",
-   "evidence": [
-    "https://www.instagram.com/p/CQdgsMaDTuA/",
-    "https://www.sushiichizu.com/"
-   ],
-   "address": "1982 New Petchaburi Road, Bang Kapi, Huai Khwang, Bangkok 10310。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Sushi+Ichizu+1982+New+Petchaburi+Road+Bangkok",
-   "status": "2026-12-25 公开资料显示仍营业；营业日/时段说法不一（多源称周二至周日分时段 omakase、周一休息，也有目录写每日 12:00–22:00），出发前查官方订位页。",
-   "tip": "高端 omakase，必须提前订位；不声称 Love 点了具体套餐。",
-   "area": "Huai Khwang",
-   "id": "th-27",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-27.jpg",
-   "imageSource": "https://www.instagram.com/p/CQdgsMaDTuA/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Kohaku Omakase（曼谷，现址 Thonglor）",
-   "category": "日式 omakase",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2022-03-30，带地点标签 “Kohaku”，组图含虾寿司、炙烤鱼寿司。",
-   "evidence": [
-    "https://www.instagram.com/p/CbuwQilJ2Nz/"
-   ],
-   "address": "3F, Ginza Thonglor, Hotel Nikko Bangkok, 27 Thong Lo Road, Khlong Tan Nuea, Watthana, Bangkok 10110。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Kohaku+Omakase+Ginza+Thonglor+Hotel+Nikko+Bangkok",
-   "status": "2026-12-25 公开资料显示现址仍营业，多源列每日约 12:00–22:00 或分时段供餐，需订位。",
-   "tip": "提前订位；菜单随季节变化。 公开记录显示 Kohaku 2022 年 10 月仍在 Rama IX 一带、2023 年 1 月已迁至 Thonglor；Love 2022 年去的很可能是旧址。现址只能写“搬迁后的同店现址”，不能写成她去过 Ginza Thonglor 现址。",
-   "area": "Thonglor",
-   "id": "th-28",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-28.jpg",
-   "imageSource": "https://www.instagram.com/p/CbuwQilJ2Nz/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Summer Rain Cafe & Casual Dining（曼谷 Lak Si）",
-   "category": "咖啡馆/西式简餐",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2023-04-29，带地点标签 “Summer Rain Cafe”。",
-   "evidence": [
-    "https://www.instagram.com/p/CrnkAQmvXRZ/",
-    "https://linktr.ee/summerrain_cafe"
-   ],
-   "address": "27/35 Ngam Wong Wan 47 Alley, Thung Song Hong, Lak Si, Bangkok 10210（部分资料巷号写作 Ngamwongwan 43 一带，导航以店名 query 为准，出发前用官方链接复核门牌）。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Summer+Rain+Cafe+Ngam+Wong+Wan+Lak+Si+Bangkok",
-   "status": "2026-12-25 公开资料显示仍营业；地点资料列周二至周日 10:00–21:30，周一未列，疑似周一休息，需复核。",
-   "tip": "花园露台、条纹遮阳伞和浅绿色椅子是画面识别点。Love 次日 “Pizza time” 帖无地点证据，不拼接到本店。",
-   "area": "Lak Si",
-   "id": "th-29",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-29.jpg",
-   "imageSource": "https://www.instagram.com/p/CrnkAQmvXRZ/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "STOCKROOM（曼谷 Ratchathewi）",
-   "category": "咖啡馆",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2022-03-13，带地点标签 “Stockroom”。",
-   "evidence": [
-    "https://www.instagram.com/p/CbCu90KJqRg/",
-    "https://stockrooom.carrd.co/"
-   ],
-   "address": "119/80 Soi Phetchaburi 18, Thanon Phetchaburi, Ratchathewi, Bangkok 10400。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=STOCKROOM+Soi+Phetchaburi+18+Ratchathewi+Bangkok",
-   "status": "2026-12-25 公开资料显示仍营业；较新资料列周一至周五 08:30–17:00、周六至周日 09:00–17:30，较旧资料称周一休息，出发前查官方账号。",
-   "tip": "近 BTS Ratchathewi，巷内小店；砖墙、球形纸灯、圆木桌为画面特征。 原帖地点坐标 13.75044446, 100.53259433 与 Ratchathewi 的 STOCKROOM 咖啡店坐标一致；Kimpton Maa-Lai Bangkok 内的 Stock.Room 是另一家餐厅，不要混淆。",
-   "area": "Ratchathewi",
-   "id": "th-30",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-30.jpg",
-   "imageSource": "https://www.instagram.com/p/CbCu90KJqRg/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Lilou & Laliart（曼谷 Ari）",
-   "category": "咖啡烘焙店",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2026-03-20。",
-   "evidence": [
-    "https://www.instagram.com/p/DWIqCgSACJi/"
-   ],
-   "address": "18 Soi Ari Samphan 10, Phaya Thai, Bangkok 10400。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Lilou+&+Laliart+Soi+Ari+Samphan+10+Bangkok",
-   "status": "2026-12-25 多源显示仍营业，每日 09:30–17:00；酸面包、烘焙和咖啡店。不要与旧 Laliart Coffee、20 Soi Ari 2 地址混淆。",
-   "tip": "店门口长椅与窗上标语是同款机位。 本人帖画面招牌识别（画面可见 “LILOU & LALIART” 及窗上英文标语），不是地点标签。",
-   "area": "Ari",
-   "id": "th-31",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-31.jpg",
-   "imageSource": "https://www.instagram.com/p/DWIqCgSACJi/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Tian Tian Phuket Dessert Cafe / เถียน เถียน（普吉老城）",
-   "category": "甜品咖啡馆",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2023-01-04，文案 “First time โอ้เอ๋ว”。",
-   "evidence": [
-    "https://www.instagram.com/p/Cm_dbnlv4lg/",
-    "https://www.instagram.com/tiantianphuket/"
-   ],
-   "address": "29/2 Phang Nga Road, Tambon Talat Yai, Mueang Phuket, Phuket 83000。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Tian+Tian+Phuket+Dessert+Cafe+Phang+Nga+Road+Phuket+Old+Town",
-   "status": "2026-12-25 多源显示仍营业，每日 12:00–22:00；个别旧资料写 12:30/13:00 开门，以官方账号当日信息为准。",
-   "tip": "适合普吉老城路线；可点โอ้เอ๋ว复刻，不声称菜单配料多年未变。 本人帖画面与店内陈设/菜单比对识别（黄绿双色墙、中式装饰、大理石桌、招牌โอ้เอ๋ว及配料组合相符），不是地点标签，也不是官方确认。",
-   "area": "Phuket Old Town",
-   "id": "th-32",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-32.jpg",
-   "imageSource": "https://www.instagram.com/p/Cm_dbnlv4lg/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Isola by Signor Sassi（曼谷 Gaysorn Village）",
-   "category": "意大利餐厅",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2023-09-15，文案 “Yummyinmytummy” 带龙虾表情。",
-   "evidence": [
-    "https://www.instagram.com/p/CxNdOQxPMw7/",
-    "https://www.gaysornvillage.com/en/mingle/isola-by-signor-sassi/",
-    "https://sancarlo.co.uk/restaurants/international/isola-by-signor-sassi-bangkok/"
-   ],
-   "address": "G Floor, Gaysorn Village / Gaysorn Centre, 999 Phloen Chit Road, Lumphini, Pathum Wan, Bangkok 10330。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Isola+by+Signor+Sassi+Gaysorn+Village+Bangkok",
-   "status": "2026-12-25 公开资料显示仍营业；关门时间说法不一（22:45/23:00/24:00），订位时确认。",
-   "tip": "高端意大利餐厅，建议订位；只描述画面可见食物，不做具体点单断言。 本人帖画面品牌餐盘与店内特征识别（Isola 品牌餐盘、海鲜意面、桌边奶酪轮拌制刨黑松露、红色龙虾玻璃画），不是地点标签。",
-   "area": "Ratchaprasong",
-   "id": "th-33",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-33.jpg",
-   "imageSource": "https://www.instagram.com/p/CxNdOQxPMw7/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Kensho Omakase（曼谷 Sukhumvit 26）",
-   "category": "日式 omakase",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2026-08-06，文案 “Foodie girl energy”。",
-   "evidence": [
-    "https://www.instagram.com/p/DbshNg-nSQM/",
-    "https://linktr.ee/kenshobangkok"
-   ],
-   "address": "1F, 93/95 Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110（K Village 一带）。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Kensho+Omakase+Sukhumvit+26+K+Village+Bangkok",
-   "status": "2026-12-25 多源显示仍营业，每日 12:00–22:00；omakase 分时段供餐，必须提前订位并以官方确认为准。",
-   "tip": "不要写成可随时 walk-in；具体菜品随季节菜单变化。 本人帖画面品牌标识和店内墙面识别（粉色 KENSHO 品牌架、绘有虾鱼章鱼的墙面、海胆鱼子酱与金枪鱼寿司刨松露），不是地点标签。",
-   "area": "Sukhumvit 26",
-   "id": "th-34",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-34.jpg",
-   "imageSource": "https://www.instagram.com/p/DbshNg-nSQM/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Roamer Burger Woodside（清迈 Baan Kang Wat）",
-   "category": "汉堡店",
-   "who": "Milk",
-   "evidenceDate": "Milk；朋友原帖日期 2024-12-29，粉丝转载帖文案记为 2024-12-29。",
-   "evidence": [
-    "https://www.instagram.com/p/DEJZ-M4TTVg/"
-   ],
-   "address": "191–197 Soi Kang Wat / Baan Kang Wat, Suthep, Mueang Chiang Mai, Chiang Mai 50200。官方页 https://www.graphcoffeeco.com/roamerburger-woodside",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Roamer+Burger+Woodside+Baan+Kang+Wat+Chiang+Mai",
-   "status": "2026-12-25 官方/公开资料显示仍营业，09:30–18:00，周一休息（2026-12-22–23 曾临时闭店公告）。",
-   "tip": "Baan Kang Wat 手作社区内，适合与社区小店串联；周一不要去。 地点标签直接指向 Woodside 分店，排除 Classic 与已关闭的 Lostboy。",
-   "area": "Chiang Mai",
-   "id": "th-35",
-   "image": "",
-   "imageSource": "",
-   "imageCredit": ""
-  },
-  {
-   "name": "Huus of Bread / 现 Huus Plate（曼谷 Phra Khanong）",
-   "category": "烘焙咖啡店",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2022-01-20，文案为面包表情。",
-   "evidence": [
-    "https://www.instagram.com/p/CY8vuVwpIIZ/"
-   ],
-   "address": "当年原店为 4107 Rama IV Road, Phra Khanong, Khlong Toei, Bangkok；现打卡地址为 Huus Plate，5 Sukhumvit 60 Alley, Phra Khanong Tai, Phra Khanong, Bangkok 10260。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Huus+Plate+5+Sukhumvit+60+Bangkok",
-   "status": "2026-12-25 多源显示 Huus Plate 仍营业，周二至周日 10:00–18:00，周一休息。公开报道称 Huus of Bread 原店关闭后以 Huus Plate 在 Sukhumvit 60 延续/搬迁；只能写“同品牌现址”，不能写 Love 去过 Sukhumvit 60 现址。",
-   "tip": "近 BTS Bang Chak；烘焙、甜面包和咖啡为主，主题陈设会变。 本人帖画面品牌杯识别（Love 喝 “HUUS OF BREAD” 杯、桌上有品牌杯与面包盘），不是地点标签。",
-   "area": "Phra Khanong",
-   "id": "th-36",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-36.jpg",
-   "imageSource": "https://www.instagram.com/p/CY8vuVwpIIZ/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Rollishi Siam Square（曼谷）",
-   "category": "寿司手卷店",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2026-01-28，文案 “Ngum ngum” 带寿司表情。",
-   "evidence": [
-    "https://www.instagram.com/p/DUDXr1BEslq/",
-    "https://www.instagram.com/p/DUAdeqniTL2/"
-   ],
-   "address": "Siam Square Block I, Bangkok；2026 年初官方资料为 2F，2026-11/12 官方资料为 1F。现打卡按 1F, Siam Square Block I 导航，不声称 Love 当天具体楼层。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Rollishi+Siam+Square+Block+I+Bangkok",
-   "status": "2026-12-25 官方资料显示仍营业，每日 11:00–22:00。",
-   "tip": "手卷/寿司杯为主，晚间可能排队；以官方 IG 当日楼层提示为准。 本人帖画面品牌木架识别（手持写有 “Rollishi” 的木架托大卷寿司，顶有橙色鱼籽），不是地点标签。公开资料显示 Rollishi 只有 Siam Square Block I 一家。",
-   "area": "Siam",
-   "id": "th-37",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-37.jpg",
-   "imageSource": "https://www.instagram.com/p/DUDXr1BEslq/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Kafak Hua Hin / กาฝาก สังขยาหัวหิน（华欣）",
-   "category": "咖椰吐司/茶店",
-   "who": "Love",
-   "evidenceDate": "Love；本人帖发布日 2026-04-24。",
-   "evidence": [
-    "https://www.instagram.com/p/DXg5dcFj0Wb/",
-    "https://www.facebook.com/kafakhuahin"
-   ],
-   "address": "40/11 Phet Kasem Road, Hua Hin, Prachuap Khiri Khan 77110。",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Kafak+Hua+Hin+กาฝาก+สังขยาหัวหิน+Phet+Kasem+Road",
-   "status": "2026-12-25 公开资料显示仍营业，14:00–21:30，周二休息。",
-   "tip": "下午才开门；招牌为สังขยา（咖椰）吐司/蒸面包配茶，停车以路边为主。 本人帖画面招牌与店内陈设识别。Love 帖中可见 “SANGKAYA CO., LTD.” 招牌、白面包配橙色咖椰酱、茶、木架包装商品、红色横幅与圣诞老人摆件；Kafak Hua Hin 公开探店图同样有该招牌、木架陈列与圣诞老人摆件，识别为同一家。不是地点标签，也不是官方确认。",
-   "area": "Hua Hin",
-   "id": "th-38",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-38.jpg",
-   "imageSource": "https://www.instagram.com/p/DXg5dcFj0Wb/",
-   "imageCredit": "Love 本人 Instagram 公开帖首图"
-  },
-  {
-   "name": "Sandy's Specialty Fried Chicken，Sathorn Corner",
-   "category": "炸鸡餐厅",
-   "who": "Love",
-   "evidenceDate": "2025-12-06 Love 本人公开 IG 原帖；菜单+菜品+酒瓶陈列+开业时间交叉识别 Sathorn 首店，证据强度中高",
-   "evidence": [
-    "https://www.instagram.com/p/DR69f0akowE/",
-    "https://www.instagram.com/p/DdZZUbSS-09/"
-   ],
-   "address": "Sathorn Corner, UG Floor, 46 Soi Phiphat, Si Lom, Bang Rak, Bangkok 10500",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Sandy%27s+Specialty+Fried+Chicken+Sathorn+Corner+Bangkok",
-   "status": "2026-12-25 公开资料显示营业中；每日具体时间出发前确认。",
-   "tip": "点炸鸡配 burrata/南瓜 glaze 同款组合。",
-   "area": "Sathorn",
-   "id": "th-39",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-39.jpg",
-   "imageSource": "https://www.instagram.com/p/DR69f0akowE/",
-   "imageCredit": "Love 本人 Instagram @loverrukk"
-  },
-  {
-   "name": "PAULETTE BKK，Fueang Nakhon",
-   "category": "咖啡烘焙店",
-   "who": "Love",
-   "evidenceDate": "2025-01-21 Love 本人公开 IG 原帖，画面可见 PAULETTE 冰柜与路牌，证据强度高",
-   "evidence": [
-    "https://www.instagram.com/p/DFFe3VvzHig/",
-    "https://linktr.ee/paulette.bkk"
-   ],
-   "address": "65 Fueang Nakhon Rd, Wat Ratchabophit, Phra Nakhon, Bangkok 10200",
-   "maps": "https://www.google.com/maps/search/?api=1&query=PAULETTE+BKK+Fueang+Nakhon+Bangkok",
-   "status": "2026-12-25 公开资料显示营业中，每日 07:30–18:30。",
-   "tip": "老城路线可与卧佛寺/大皇宫串联；阳台位热门。",
-   "area": "Old Town",
-   "id": "th-40",
-   "image": "",
-   "imageSource": "",
-   "imageCredit": ""
-  },
-  {
-   "name": "Saffron Bakery / Saffron Just Bake，Phra Athit Road",
-   "category": "烘焙咖啡店",
-   "who": "Love",
-   "evidenceDate": "2025-02-27 Love 本人公开 IG 原帖；靠 Young Coconut Plum Cake+摆盘识别，证据强度中",
-   "evidence": [
-    "https://www.instagram.com/p/DGk2Xrxzmqj/"
-   ],
-   "address": "86 Phra Athit Rd, Phra Nakhon, Bangkok",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Saffron+Bakery+Phra+Athit+Road+Bangkok",
-   "status": "2026-12-25 公开资料显示营业中；营业时间来源不一致，出发前确认。",
-   "tip": "认 Young Coconut Plum Cake；可与 Phra Athit 路已核实点串联。",
-   "area": "Phra Athit",
-   "id": "th-41",
-   "image": "",
-   "imageSource": "",
-   "imageCredit": ""
-  },
-  {
-   "name": "Small Table BKK，Hua Lamphong",
-   "category": "早午餐/法式吐司咖啡店",
-   "who": "Love",
-   "evidenceDate": "2026-02-10 Love 本人公开 IG 原帖；法式吐司+花砖地/破墙面识别，证据强度中高",
-   "evidence": [
-    "https://www.instagram.com/p/DUk6RXiEhUu/",
-    "https://www.instagram.com/smalltable_bkk"
-   ],
-   "address": "Rong Mueang Rd, Pathum Wan, Bangkok，华蓝蓬火车站对面（门牌号未核实）",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Small+Table+BKK+Hua+Lamphong+Bangkok",
-   "status": "2026-12-25 公开资料显示营业中，09:30–16:00，周一休息；法式吐司供应日出发前确认。",
-   "tip": "早午餐时段去，认花砖地+破墙面机位。",
-   "area": "Hua Lamphong",
-   "id": "th-42",
-   "image": "",
-   "imageSource": "",
-   "imageCredit": ""
-  },
-  {
-   "name": "Ha Tien Cafe，Tha Tien",
-   "category": "咖啡馆",
-   "who": "Love",
-   "evidenceDate": "2025-08-24 Love 本人公开 IG 原帖；阳台卧佛寺视角识别，证据强度中高",
-   "evidence": [
-    "https://www.instagram.com/p/DNvGlNUZNUn/"
-   ],
-   "address": "4 Maharat Rd, Phra Borom Maha Wang, Phra Nakhon, Bangkok 10200",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Ha+Tien+Cafe+Tha+Tien+Bangkok",
-   "status": "2026-12-25 公开资料显示营业中，每日 10:00–18:00，周末人多。",
-   "tip": "上顶层阳台拍卧佛寺同款视角；与 PAULETTE 老城路线串联。",
-   "area": "Tha Tien",
-   "id": "th-43",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-43.jpg",
-   "imageSource": "https://www.instagram.com/p/DNvGlNUZNUn/",
-   "imageCredit": "Love 本人 Instagram @loverrukk"
-  },
-  {
-   "name": "Wilma's Bakehouse，Seenspace Thong Lo",
-   "category": "烘焙咖啡店",
-   "who": "Love",
-   "evidenceDate": "2025-12-17 Love 本人公开 IG 原帖；文案提 Louis Vuitton 的歧义已注明，证据强度中高",
-   "evidence": [
-    "https://www.instagram.com/p/DSXNQNjEsoB/",
-    "https://www.instagram.com/wilmas_bakehouse"
-   ],
-   "address": "Ground Floor, Seenspace, 251/1 Soi Thong Lo 13, Khlong Tan Nuea, Watthana, Bangkok 10110",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Wilma%27s+Bakehouse+Seenspace+Thong+Lo+Bangkok",
-   "status": "2026-12-25 公开资料显示营业中，周二至周日 09:00–18:00，周一休息。",
-   "tip": "可颂同款；注意周一休息。",
-   "area": "Thonglor",
-   "id": "th-44",
-   "image": "",
-   "imageSource": "",
-   "imageCredit": ""
-  },
-  {
-   "id": "th-45",
-   "name": "Tiny Tree Garden & Cafe（现址 Sukhumvit 54）",
-   "category": "手工 workshop／咖啡馆",
-   "who": "Milk、Love",
-   "area": "Phra Khanong",
-   "evidenceDate": "2024-04-05 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Earth 篇发布，片中两人在 Tiny Tree 做瓶中花园（โลกในขวด）、喝咖啡；画面招牌确认品牌。",
-   "evidence": [
-    "https://www.youtube.com/watch?v=VsVGG6wHEfA",
-    "https://www.tinytreegarden.com/contact-us/"
-   ],
-   "address": "83/1 Soi Sukhumvit 54, Bang Chak, Phra Khanong, Bangkok 10260（现址，近 BTS On Nut）",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Tiny+Tree+Garden+%26+Cafe+Sukhumvit+54+Bangkok",
-   "status": "官方站列 09:30–17:30，周二、周三休息；workshop 建议提前预约（LINE @tinytreegarden）。",
-   "tip": "粉红牛奶 Vlog 的手工店就是这家。注意：Vlog 当年去的分店未逐帧坐实（早期店在 Sukhumvit 31），这里给的是现址，不要写成她们去过 Sukhumvit 54 现址。",
-   "imageSource": "https://www.youtube.com/watch?v=VsVGG6wHEfA",
-   "imageCredit": "GMMTV 官方 YouTube（粉红牛奶 Vlog Earth 篇画面）",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-45.jpg"
-  },
-  {
-   "id": "th-46",
-   "name": "หอศิลป์ ณ บ้านเจ้าพระยา（Arts Gallery at Ban Chao Phraya）",
-   "category": "美术馆",
-   "who": "Milk、Love",
-   "area": "Phra Athit",
-   "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中两人进馆看展，画面字幕条打出馆名。",
-   "evidence": [
-    "https://www.youtube.com/watch?v=ud8gFwo_75Q"
-   ],
-   "address": "49/1 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Arts+Gallery+at+Ban+Chao+Phraya+Phra+Athit+Bangkok",
-   "status": "周二至周日约 10:00–18:00，周一闭馆（说法不一，出发前确认）；免费参观。",
-   "tip": "粉红牛奶 Sun 篇 Phra Athit 路线第一站，可与 Khun Daeng、Karim、Santichaiprakan 公园串成步行线。",
-   "imageSource": "https://www.youtube.com/watch?v=ud8gFwo_75Q",
-   "imageCredit": "GMMTV 官方 YouTube（粉红牛奶 Vlog Sun 篇画面）",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-46.jpg"
-  },
-  {
-   "id": "th-47",
-   "name": "สวนสันติชัยปราการ（Santichaiprakan Park）",
-   "category": "河边公园",
-   "who": "Milk、Love",
-   "area": "Phra Athit",
-   "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中两人从 roti 店过马路到公园吃 roti、看河边日落。",
-   "evidence": [
-    "https://www.youtube.com/watch?v=ud8gFwo_75Q"
-   ],
-   "address": "Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Santichaiprakan+Park+Bangkok",
-   "status": "每日约 05:00–21:00，免费。",
-   "tip": "粉红牛奶 Sun 篇收尾站，Vlog 里说 17:00 左右光线最好；可拍 Phra Sumen Fort 白色炮台和河景。",
-   "imageSource": "https://www.youtube.com/watch?v=ud8gFwo_75Q",
-   "imageCredit": "GMMTV 官方 YouTube（粉红牛奶 Vlog Sun 篇画面）",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-47.jpg"
-  },
-  {
-   "id": "th-48",
-   "name": "Kynd Kulture（EKM6, Ekkamai）",
-   "category": "咖啡馆／果汁店",
-   "who": "Milk",
-   "area": "Ekkamai",
-   "evidenceDate": "2024-12-09 Milk 本人 Instagram 帖，画面招牌「Kynd Kulture」在她身后，组图有店内用餐。",
-   "evidence": [
-    "https://www.instagram.com/p/DDY-tEdzE4E/"
-   ],
-   "address": "G/F EKM6, 26 Ekkamai 6 Alley, Phra Khanong Nuea, Watthana, Bangkok 10110",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Kynd+Kulture+EKM6+Ekkamai+Bangkok",
-   "status": "2026-12-25 核查时仍有公开营业信息，出发前再确认当日时间。",
-   "tip": "橙色外墙和红色桌椅是同款机位，点杯果汁在门口拍。",
-   "imageSource": "https://www.instagram.com/p/DDY-tEdzE4E/",
-   "imageCredit": "Milk 本人 Instagram @panly.v",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-48.jpg"
-  },
-  {
-   "id": "th-49",
-   "name": "Sunkid Workshop（Lat Phrao 26）",
-   "category": "蛋糕装饰 workshop",
-   "who": "Milk",
-   "area": "Lat Phrao",
-   "evidenceDate": "THE STANDARD LIFE 媒体专题实地跟拍（2026-10-30 发布），Milk 亲自装饰猫形蛋糕；这是媒体体验专题，不是私人行程，标注在此。",
-   "evidence": [
-    "https://thestandard.co/life/4-hours-life-milk-pansa/",
-    "https://www.instagram.com/p/DfHCJRoiFlH/"
-   ],
-   "address": "117/23-24 Soi Lat Phrao 26, Chom Phon, Chatuchak, Bangkok 10900",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Sunkid+Workshop+Lat+Phrao+26+Bangkok",
-   "status": "workshop 建议提前预约，出发前确认场次。",
-   "tip": "媒体专题同款：可以预约同款猫形蛋糕装饰体验。",
-   "imageSource": "https://thestandard.co/life/4-hours-life-milk-pansa/",
-   "imageCredit": "THE STANDARD LIFE 官方专题图",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-49.jpg"
-  },
-  {
-   "id": "th-50",
-   "name": "Americano Cafe（Bang Waek）",
-   "category": "美式复古咖啡馆",
-   "who": "Milk",
-   "area": "Phasi Charoen",
-   "evidenceDate": "2022-07-27 Milk 本人 Panly 视频，画面招牌「AMERICANO CAFE」，她在店里吃汉堡/意面/奶昔。",
-   "evidence": [
-    "https://www.youtube.com/watch?v=5Rxh7YKGlo4"
-   ],
-   "address": "143 Bang Waek Rd, Bang Waek, Phasi Charoen, Bangkok 10160",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Americano+Cafe+Bang+Waek+Bangkok",
-   "status": "现营业状态未坐实，出发前务必先确认是否还在营业，不要白跑。",
-   "tip": "银色车厢式门头和红色门是同款机位；先确认营业再去。",
-   "imageSource": "https://www.youtube.com/watch?v=5Rxh7YKGlo4",
-   "imageCredit": "Milk 本人 YouTube（Panly 视频画面）",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-50.jpg"
-  },
-  {
-   "id": "th-51",
-   "name": "KEAR STORE AND FRIENDS（Sukhumvit 17）",
-   "category": "集合店／皮革手工 workshop",
-   "who": "Milk、Love",
-   "area": "Sukhumvit",
-   "evidenceDate": "2026-05-18 GMMTV Girl Rules Vlog Part 1 发布，画面招牌「KEAR STORE … FRIENDS」，MilkLove 在此做皮革钥匙扣，Milk 说以前来过。",
-   "evidence": [
-    "https://www.youtube.com/watch?v=4OTUJE_KkB8"
-   ],
-   "address": "19/20 Sukhumvit Soi 17, Khlong Toei Nuea, Watthana, Bangkok 10110",
-   "maps": "https://www.google.com/maps/search/?api=1&query=KEAR+STORE+AND+FRIENDS+Sukhumvit+17+Bangkok",
-   "status": "2026-12-25 核查时仍有公开营业信息，workshop 建议提前问。",
-   "tip": "Girl Rules Vlog 的皮革钥匙扣手工店是这家（陶艺段是 ViewMim 的 House of Ceramics，不要混）。",
-   "imageSource": "https://www.youtube.com/watch?v=4OTUJE_KkB8",
-   "imageCredit": "GMMTV 官方 YouTube（Girl Rules Vlog 画面）",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-51.jpg"
-  },
-  {
-   "id": "th-52",
-   "name": "Sanit Handmade（Sammakorn Village 分店）",
-   "category": "花园咖啡馆／陶艺 workshop",
-   "who": "Milk、Love",
-   "area": "Saphan Sung",
-   "evidenceDate": "2022-08-08 GMMTV Ohm Nanon Upvel EP.11 发布，官方字幕两次点名 Sanit Handmade，Milk、Love 在此上陶艺课。",
-   "evidence": [
-    "https://www.youtube.com/watch?v=T16nkodiugA"
-   ],
-   "address": "245/7, opposite Soi 25, Mu Ban Sammakorn, Ramkhamhaeng 112 Road, Saphan Sung, Bangkok 10240",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Sanit+Handmade+Sammakorn+Bangkok",
-   "status": "2026-12-25 核查时仍有公开营业信息，陶艺课建议提前预约。",
-   "tip": "摩洛哥风花园和陶艺教室是同款场景，认准 Sammakorn Village 分店。",
-   "imageSource": "https://www.youtube.com/watch?v=T16nkodiugA",
-   "imageCredit": "GMMTV 官方 YouTube（Ohm Nanon Upvel 画面）",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-52.jpg"
-  },
-  {
-   "id": "th-53",
-   "name": "Little Zoo Cafe（On Nut 历史店，现同址 Little Fox Home）",
-   "category": "动物咖啡馆（历史店）",
-   "who": "Milk",
-   "area": "On Nut",
-   "evidenceDate": "2023-11-22 Milk 本人 Instagram 帖，她在店里抱耳廓狐等动物；动物组合与内景指向 On Nut 店（不是 Asiatique 分店）。",
-   "evidence": [
-    "https://www.instagram.com/p/Cz-vRQdr50i/"
-   ],
-   "address": "486 On Nut Road, Suan Luang, Bangkok 10250",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Little+Fox+Home+On+Nut+Bangkok",
-   "status": "历史店：原 Little Zoo Cafe On Nut 现同址已改名 Little Fox Home，去之前确认现在的动物和营业时间。",
-   "tip": "同款是抱耳廓狐拍照；店名已换，别按旧招牌找。",
-   "imageSource": "https://www.instagram.com/p/Cz-vRQdr50i/",
-   "imageCredit": "Milk 本人 Instagram @panly.v",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-53.jpg"
-  },
-  {
-   "id": "th-54",
-   "name": "BAY Aree",
-   "category": "咖啡馆／甜品店",
-   "who": "Milk",
-   "area": "Ari",
-   "evidenceDate": "2025-12-03 Milk 本人 Instagram 帖首图蛋糕柜，与店铺官方帖菜单精确吻合（Cheesecake Pistachio、Red Velvet 等）。",
-   "evidence": [
-    "https://www.instagram.com/p/DRzDByok_PO/",
-    "https://www.instagram.com/p/DRBjANjiTzX/"
-   ],
-   "address": "111 Phahonyothin Soi 7, Phaya Thai, Bangkok 10400",
-   "maps": "https://www.google.com/maps/search/?api=1&query=BAY+Aree+Ari+Bangkok",
-   "status": "2026-12-25 核查时仍有公开营业信息，出发前再确认当日时间。",
-   "tip": "同款机位是蛋糕柜，点 Cheesecake Pistachio 或 Red Velvet。",
-   "imageSource": "https://www.instagram.com/p/DRzDByok_PO/",
-   "imageCredit": "Milk 本人 Instagram @panly.v",
-   "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-54.jpg"
-  }
- ]
+  "updatedAt": "2026-12-25",
+  "places": [
+    {
+      "name": "Standard Bun，Siam Square Block I",
+      "category": "面包店／咖啡甜点店",
+      "who": "Love",
+      "evidenceDate": "2025-07-30，Love 本人 Instagram 动态记录她在该店选购/手持面包。",
+      "evidence": [
+        "https://www.instagram.com/p/DMuvYRLzWft/"
+      ],
+      "address": "424 Siam Square Soi 7, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Standard+Bun+Siam+Square+Block+I+Bangkok",
+      "status": "核查日期 2026-12-25：核查时显示营业中；地点资料列每日 11:00–22:00。",
+      "tip": "这是正式清单里少数能直接复刻“同款消费”的地点；可拍门头和面包柜，点单后在不影响其他顾客的位置拍照。",
+      "id": "th-01",
+      "area": "Siam",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-01.jpg",
+      "imageSource": "https://www.instagram.com/p/DMuvYRLzWft/",
+      "imageCredit": "Love 本人 Instagram @loverrukk"
+    },
+    {
+      "name": "Dog In Town Ari 狗狗咖啡馆",
+      "category": "宠物咖啡馆",
+      "who": "Milk",
+      "evidenceDate": "THE STANDARD LIFE 的 Milk 生活记录展示她在 Dog In Town Ari（原帖日期以链接为准）",
+      "evidence": [
+        "https://www.instagram.com/p/DfHCJRoiFlH/",
+        "https://www.facebook.com/DogInTownCafeAri"
+      ],
+      "address": "11/4 Phahon Yothin Soi 7（Ari Soi 3）, Samsen Nai, Phaya Thai, Bangkok 10400",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Dog+In+Town+Ari+Bangkok",
+      "status": "核查日期 2026-12-25：核查时显示营业中；公开资料多列每日 11:00–20:00，入场规则和费用可能调整。",
+      "tip": "工作日上午相对安静；遵守店内与狗狗互动规则，不要带自己的狗进入咖啡馆区域。",
+      "id": "th-02",
+      "area": "Ari",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-02.jpg",
+      "imageSource": "https://www.instagram.com/p/DGzGakQBLZC/",
+      "imageCredit": "Dog In Town 店铺官方 Instagram @dog_in_town"
+    },
+    {
+      "name": "Khun Daeng's Vietnamese Noodle（คุณแดงก๋วยจั๊บญวน，Phra Athit 路店）",
+      "category": "越南式卷粉汤餐厅",
+      "who": "Milk、Love",
+      "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中两人在店内吃ก๋วยจั๊บญวน（拍摄于此前）",
+      "evidence": [
+        "https://www.youtube.com/watch?v=ud8gFwo_75Q",
+        "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1"
+      ],
+      "address": "68-70 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Khun+Daeng%27s+Vietnamese+Noodle+Phra+Athit+Bangkok",
+      "status": "核查日期 2026-12-25：核查营业中；近期资料多列每日 09:30–20:30，出发前再确认。",
+      "tip": "粉红牛奶 Sun 篇同款，Love 从小吃到大，推荐加蛋、加炸蒜、配春卷。认准 Phra Athit 路店，不要走去 Wang Lang 分店；可与 Karim Roti Mataba 串成一条步行线。",
+      "area": "Phra Athit",
+      "imageSource": "https://www.youtube.com/watch?v=ud8gFwo_75Q",
+      "imageCredit": "GMMTV 官方 YouTube",
+      "id": "th-21",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-21.jpg"
+    },
+    {
+      "name": "Cheonman Banthat Thong（ชอนมัน 천만 บรรทัดทอง）",
+      "category": "韩式餐厅",
+      "who": "Milk、Love",
+      "evidenceDate": "【粉丝识别·待核实】2022-05-08 粉丝美食记录；餐厅由粉丝按菜品与店内背景比对识别，非官方确认",
+      "evidence": [
+        "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
+        "https://www.facebook.com/cheonmanthailand/"
+      ],
+      "address": "13 Banthat Thong Road, Wang Mai, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Cheonman+Banthat+Thong+Bangkok",
+      "status": "待核实·粉丝识别；2026-12-25 核查仍在营业；营业时间出发前查官方页。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。认准 Banthat Thong 老店，不要去 Cheonman Hanok Village；店内陈设可能已变。",
+      "area": "Banthat Thong",
+      "imageSource": "",
+      "imageCredit": "",
+      "id": "th-22",
+      "image": ""
+    },
+    {
+      "name": "Emilia ristorante Italiano，Gaysorn Tower 1 楼",
+      "category": "意大利餐厅",
+      "who": "Milk、Love",
+      "evidenceDate": "【粉丝识别·待核实】2022-06-01 Milk vlog 发布日（粉丝美食记录，实际到访可能更早）",
+      "evidence": [
+        "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
+        "https://www.gaysornvillage.com/en/mingle/emilia-ristorante-italiano/"
+      ],
+      "address": "Gaysorn Tower 1F, 127 Ratchadamri Road, Lumphini, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Emilia+ristorante+Italiano+Gaysorn+Tower+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：核查 Gaysorn Village 官方页仍列出该店，约 11:30–22:00。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。按正餐安排、建议订位；不声称她们点了某道具体菜。",
+      "area": "Ratchaprasong",
+      "imageSource": "https://www.gaysornvillage.com/en/mingle/emilia-ristorante-italiano/",
+      "imageCredit": "Gaysorn Village 官方网站",
+      "id": "th-23",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-23.jpg"
+    },
+    {
+      "name": "Chin Bo Dang，EmQuartier 首店（ชิ้น โบ แดง）",
+      "category": "韩式烤肉餐厅",
+      "who": "Milk、Love",
+      "evidenceDate": "【粉丝识别·待核实】2023-06-20 前后粉丝美食记录；当时首店刚在 EmQuartier 开业、无其他分店",
+      "evidence": [
+        "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
+        "https://www.khaosod.co.th/sentangsedtee/featured/article_246888",
+        "https://www.instagram.com/chinbodang/"
+      ],
+      "address": "The EmQuartier 6F Helix Zone, 693 Sukhumvit Road, Khlong Tan Nuea, Watthana, Bangkok",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Chin+Bo+Dang+EmQuartier+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：核查营业中，约每日 10:00–22:00。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。认准 EmQuartier 首店，centralwOrld 店是后开分店；晚餐高峰建议错峰。",
+      "area": "Sukhumvit",
+      "imageSource": "",
+      "imageCredit": "",
+      "id": "th-24",
+      "image": ""
+    },
+    {
+      "name": "Pang Cha Thai Royal Cafe，centralwOrld 3 楼",
+      "category": "泰式甜品/泰奶刨冰",
+      "who": "Milk、Love",
+      "evidenceDate": "【粉丝识别·待核实】2023-08-06 粉丝美食记录，明确为 Central World 店",
+      "evidence": [
+        "https://www.douban.com/group/topic/305727500/?_spm_id=NjU1NzM5NTY&dt_dapp=1",
+        "https://www.centralworld.co.th/en/news/CTW-Where-to-Eat-at-centralwOrld",
+        "https://www.facebook.com/PangchaThaiteaCafe"
+      ],
+      "address": "centralwOrld 3F Eden Zone, 999/9 Rama I Road, Pathum Wan, Bangkok 10330",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Pang+Cha+centralwOrld+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：核查营业中，商场官方指南仍列出该店，约每日 10:00–22:00。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。招牌泰奶刨冰份量大、适合分享；不声称她们点了某款具体单品。",
+      "area": "centralwOrld",
+      "imageSource": "https://www.centralworld.co.th/en/news/CTW-Where-to-Eat-at-centralwOrld",
+      "imageCredit": "centralwOrld / Central Pattana 官方网站",
+      "id": "th-25",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-25.jpg"
+    },
+    {
+      "name": "Karim Roti Mataba（การิม โรตี มะตะบะ）",
+      "category": "印度煎饼/穆斯林餐厅",
+      "who": "Milk、Love",
+      "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中 Milk、Love 本人到店吃 mataba 和 roti 配绿咖喱鸡（拍摄于此前）",
+      "evidence": [
+        "https://www.youtube.com/watch?v=ud8gFwo_75Q",
+        "https://roti-mataba.net/",
+        "https://www.facebook.com/karimrotimataba/"
+      ],
+      "address": "136 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Karim+Roti+Mataba+Phra+Athit+Bangkok",
+      "status": "核查日期 2026-12-25：老店仍有公开营业信息，但休息日与关门时间说法不一，出发前确认，不要写死每日营业。",
+      "tip": "粉红牛奶 Sun 篇同款：Love 从小吃到大，推荐牛肉/鸡肉 mataba、原味饼配绿咖喱鸡；可与 Khun Daeng、美术馆、Santichaiprakan 公园串成 Phra Athit 步行线。店面小，拍照别堵煎台与排队动线。",
+      "area": "Phra Athit",
+      "imageSource": "",
+      "imageCredit": "",
+      "id": "th-26",
+      "image": ""
+    },
+    {
+      "name": "Sushi Ichizu（曼谷）",
+      "category": "日式 omakase",
+      "who": "Love",
+      "evidenceDate": "Love；本人帖发布日 2021-06-23，带地点标签 “Sushi Ichizu”。",
+      "evidence": [
+        "https://www.instagram.com/p/CQdgsMaDTuA/",
+        "https://www.sushiichizu.com/"
+      ],
+      "address": "1982 New Petchaburi Road, Bang Kapi, Huai Khwang, Bangkok 10310。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sushi+Ichizu+1982+New+Petchaburi+Road+Bangkok",
+      "status": "核查日期 2026-12-25：公开资料显示仍营业；营业日与时段说法不一，出发前查官方订位页确认。",
+      "tip": "高端 omakase，必须提前订位；不声称 Love 点了具体套餐。",
+      "area": "Huai Khwang",
+      "id": "th-27",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-27.jpg",
+      "imageSource": "https://www.instagram.com/p/CQdgsMaDTuA/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Kohaku Omakase（曼谷，现址 Thonglor）",
+      "category": "日式 omakase",
+      "who": "Love",
+      "evidenceDate": "Love；本人帖发布日 2022-03-30，带地点标签 “Kohaku”，组图含虾寿司、炙烤鱼寿司。",
+      "evidence": [
+        "https://www.instagram.com/p/CbuwQilJ2Nz/"
+      ],
+      "address": "3F, Ginza Thonglor, Hotel Nikko Bangkok, 27 Thong Lo Road, Khlong Tan Nuea, Watthana, Bangkok 10110。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Kohaku+Omakase+Ginza+Thonglor+Hotel+Nikko+Bangkok",
+      "status": "核查日期 2026-12-25：公开资料显示现址仍营业；营业时段说法不一，出发前确认并订位。",
+      "tip": "提前订位；菜单随季节变化。 公开记录显示 Kohaku 2022 年 10 月仍在 Rama IX 一带、2023 年 1 月已迁至 Thonglor；Love 2022 年去的很可能是旧址。现址只能写“搬迁后的同店现址”，不能写成她去过 Ginza Thonglor 现址。",
+      "area": "Thonglor",
+      "id": "th-28",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-28.jpg",
+      "imageSource": "https://www.instagram.com/p/CbuwQilJ2Nz/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Summer Rain Cafe & Casual Dining（曼谷 Lak Si）",
+      "category": "咖啡馆/西式简餐",
+      "who": "Love",
+      "evidenceDate": "Love；本人帖发布日 2023-04-29，带地点标签 “Summer Rain Cafe”。",
+      "evidence": [
+        "https://www.instagram.com/p/CrnkAQmvXRZ/",
+        "https://linktr.ee/summerrain_cafe"
+      ],
+      "address": "27/35 Ngam Wong Wan 47 Alley, Thung Song Hong, Lak Si, Bangkok 10210（部分资料巷号写作 Ngamwongwan 43 一带，导航以店名 query 为准，出发前用官方链接复核门牌）。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Summer+Rain+Cafe+Ngam+Wong+Wan+Lak+Si+Bangkok",
+      "status": "核查日期 2026-12-25：公开资料显示仍营业；营业日说法不一，出发前确认。",
+      "tip": "花园露台、条纹遮阳伞和浅绿色椅子是画面识别点。Love 次日 “Pizza time” 帖无地点证据，不拼接到本店。",
+      "area": "Lak Si",
+      "id": "th-29",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-29.jpg",
+      "imageSource": "https://www.instagram.com/p/CrnkAQmvXRZ/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "STOCKROOM（曼谷 Ratchathewi）",
+      "category": "咖啡馆",
+      "who": "Love",
+      "evidenceDate": "Love；本人帖发布日 2022-03-13，带地点标签 “Stockroom”。",
+      "evidence": [
+        "https://www.instagram.com/p/CbCu90KJqRg/",
+        "https://stockrooom.carrd.co/"
+      ],
+      "address": "119/80 Soi Phetchaburi 18, Thanon Phetchaburi, Ratchathewi, Bangkok 10400。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=STOCKROOM+Soi+Phetchaburi+18+Ratchathewi+Bangkok",
+      "status": "核查日期 2026-12-25：公开资料显示仍营业；营业时间说法不一，出发前查官方账号确认。",
+      "tip": "近 BTS Ratchathewi，巷内小店；砖墙、球形纸灯、圆木桌为画面特征。 原帖地点坐标 13.75044446, 100.53259433 与 Ratchathewi 的 STOCKROOM 咖啡店坐标一致；Kimpton Maa-Lai Bangkok 内的 Stock.Room 是另一家餐厅，不要混淆。",
+      "area": "Ratchathewi",
+      "id": "th-30",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-30.jpg",
+      "imageSource": "https://www.instagram.com/p/CbCu90KJqRg/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Lilou & Laliart（曼谷 Ari）",
+      "category": "咖啡烘焙店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2026-03-20。",
+      "evidence": [
+        "https://www.instagram.com/p/DWIqCgSACJi/"
+      ],
+      "address": "18 Soi Ari Samphan 10, Phaya Thai, Bangkok 10400。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Lilou+&+Laliart+Soi+Ari+Samphan+10+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：多源显示仍营业，每日 09:30–17:00；酸面包、烘焙和咖啡店。不要与旧 Laliart Coffee、20 Soi Ari 2 地址混淆。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。店门口长椅与窗上标语是同款机位。 本人帖画面招牌识别（画面可见 “LILOU & LALIART” 及窗上英文标语），不是地点标签。",
+      "area": "Ari",
+      "id": "th-31",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-31.jpg",
+      "imageSource": "https://www.instagram.com/p/DWIqCgSACJi/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Tian Tian Phuket Dessert Cafe / เถียน เถียน（普吉老城）",
+      "category": "甜品咖啡馆",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2023-01-04，文案 “First time โอ้เอ๋ว”。",
+      "evidence": [
+        "https://www.instagram.com/p/Cm_dbnlv4lg/",
+        "https://www.instagram.com/tiantianphuket/"
+      ],
+      "address": "29/2 Phang Nga Road, Tambon Talat Yai, Mueang Phuket, Phuket 83000。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Tian+Tian+Phuket+Dessert+Cafe+Phang+Nga+Road+Phuket+Old+Town",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：多源显示仍营业；开门时间说法不一，出发前以官方账号当日信息为准。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。适合普吉老城路线；可点โอ้เอ๋ว复刻，不声称菜单配料多年未变。 本人帖画面与店内陈设/菜单比对识别（黄绿双色墙、中式装饰、大理石桌、招牌โอ้เอ๋ว及配料组合相符），不是地点标签，也不是官方确认。",
+      "area": "Phuket Old Town",
+      "id": "th-32",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-32.jpg",
+      "imageSource": "https://www.instagram.com/p/Cm_dbnlv4lg/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Isola by Signor Sassi（曼谷 Gaysorn Village）",
+      "category": "意大利餐厅",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2023-09-15，文案 “Yummyinmytummy” 带龙虾表情。",
+      "evidence": [
+        "https://www.instagram.com/p/CxNdOQxPMw7/",
+        "https://www.gaysornvillage.com/en/mingle/isola-by-signor-sassi/",
+        "https://sancarlo.co.uk/restaurants/international/isola-by-signor-sassi-bangkok/"
+      ],
+      "address": "G Floor, Gaysorn Village / Gaysorn Centre, 999 Phloen Chit Road, Lumphini, Pathum Wan, Bangkok 10330。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Isola+by+Signor+Sassi+Gaysorn+Village+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示仍营业；关门时间说法不一，订位时确认。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。高端意大利餐厅，建议订位；只描述画面可见食物，不做具体点单断言。 本人帖画面品牌餐盘与店内特征识别（Isola 品牌餐盘、海鲜意面、桌边奶酪轮拌制刨黑松露、红色龙虾玻璃画），不是地点标签。",
+      "area": "Ratchaprasong",
+      "id": "th-33",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-33.jpg",
+      "imageSource": "https://www.instagram.com/p/CxNdOQxPMw7/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Kensho Omakase（曼谷 Sukhumvit 26）",
+      "category": "日式 omakase",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2026-08-06，文案 “Foodie girl energy”。",
+      "evidence": [
+        "https://www.instagram.com/p/DbshNg-nSQM/",
+        "https://linktr.ee/kenshobangkok"
+      ],
+      "address": "1F, 93/95 Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110（K Village 一带）。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Kensho+Omakase+Sukhumvit+26+K+Village+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：多源显示仍营业，每日 12:00–22:00；omakase 分时段供餐，必须提前订位并以官方确认为准。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。不要写成可随时 walk-in；具体菜品随季节菜单变化。 本人帖画面品牌标识和店内墙面识别（粉色 KENSHO 品牌架、绘有虾鱼章鱼的墙面、海胆鱼子酱与金枪鱼寿司刨松露），不是地点标签。",
+      "area": "Sukhumvit 26",
+      "id": "th-34",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-34.jpg",
+      "imageSource": "https://www.instagram.com/p/DbshNg-nSQM/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Roamer Burger Woodside（清迈 Baan Kang Wat）",
+      "category": "汉堡店",
+      "who": "Milk",
+      "evidenceDate": "Milk；朋友原帖日期 2024-12-29，粉丝转载帖文案记为 2024-12-29。",
+      "evidence": [
+        "https://www.instagram.com/p/DEJZ-M4TTVg/"
+      ],
+      "address": "191–197 Soi Kang Wat / Baan Kang Wat, Suthep, Mueang Chiang Mai, Chiang Mai 50200。官方页 https://www.graphcoffeeco.com/roamerburger-woodside",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Roamer+Burger+Woodside+Baan+Kang+Wat+Chiang+Mai",
+      "status": "核查日期 2026-12-25：官方/公开资料显示仍营业，09:30–18:00，周一休息（2026-12-22–23 曾临时闭店公告）。",
+      "tip": "Baan Kang Wat 手作社区内，适合与社区小店串联；周一不要去。 地点标签直接指向 Woodside 分店，排除 Classic 与已关闭的 Lostboy。",
+      "area": "Chiang Mai",
+      "id": "th-35",
+      "image": "",
+      "imageSource": "",
+      "imageCredit": ""
+    },
+    {
+      "name": "Huus of Bread / 现 Huus Plate（曼谷 Phra Khanong）",
+      "category": "烘焙咖啡店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2022-01-20，文案为面包表情。",
+      "evidence": [
+        "https://www.instagram.com/p/CY8vuVwpIIZ/"
+      ],
+      "address": "当年原店为 4107 Rama IV Road, Phra Khanong, Khlong Toei, Bangkok；现打卡地址为 Huus Plate，5 Sukhumvit 60 Alley, Phra Khanong Tai, Phra Khanong, Bangkok 10260。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Huus+Plate+5+Sukhumvit+60+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：多源显示 Huus Plate 仍营业，周二至周日 10:00–18:00，周一休息。公开报道称 Huus of Bread 原店关闭后以 Huus Plate 在 Sukhumvit 60 延续/搬迁；只能写“同品牌现址”，不能写 Love 去过 Sukhumvit 60 现址。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。近 BTS Bang Chak；烘焙、甜面包和咖啡为主，主题陈设会变。 本人帖画面品牌杯识别（Love 喝 “HUUS OF BREAD” 杯、桌上有品牌杯与面包盘），不是地点标签。",
+      "area": "Phra Khanong",
+      "id": "th-36",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-36.jpg",
+      "imageSource": "https://www.instagram.com/p/CY8vuVwpIIZ/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Rollishi Siam Square（曼谷）",
+      "category": "寿司手卷店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2026-01-28，文案 “Ngum ngum” 带寿司表情。",
+      "evidence": [
+        "https://www.instagram.com/p/DUDXr1BEslq/",
+        "https://www.instagram.com/p/DUAdeqniTL2/"
+      ],
+      "address": "Siam Square Block I, Bangkok；2026 年初官方资料为 2F，2026-11/12 官方资料为 1F。现打卡按 1F, Siam Square Block I 导航，不声称 Love 当天具体楼层。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Rollishi+Siam+Square+Block+I+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：官方资料显示仍营业，每日 11:00–22:00。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。手卷/寿司杯为主，晚间可能排队；以官方 IG 当日楼层提示为准。 本人帖画面品牌木架识别（手持写有 “Rollishi” 的木架托大卷寿司，顶有橙色鱼籽），不是地点标签。公开资料显示 Rollishi 只有 Siam Square Block I 一家。",
+      "area": "Siam",
+      "id": "th-37",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-37.jpg",
+      "imageSource": "https://www.instagram.com/p/DUDXr1BEslq/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Kafak Hua Hin / กาฝาก สังขยาหัวหิน（华欣）",
+      "category": "咖椰吐司/茶店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】Love；本人帖发布日 2026-04-24。",
+      "evidence": [
+        "https://www.instagram.com/p/DXg5dcFj0Wb/",
+        "https://www.facebook.com/kafakhuahin"
+      ],
+      "address": "40/11 Phet Kasem Road, Hua Hin, Prachuap Khiri Khan 77110。",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Kafak+Hua+Hin+กาฝาก+สังขยาหัวหิน+Phet+Kasem+Road",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示仍营业，14:00–21:30，周二休息。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。下午才开门；招牌为สังขยา（咖椰）吐司/蒸面包配茶，停车以路边为主。 本人帖画面招牌与店内陈设识别。Love 帖中可见 “SANGKAYA CO., LTD.” 招牌、白面包配橙色咖椰酱、茶、木架包装商品、红色横幅与圣诞老人摆件；Kafak Hua Hin 公开探店图同样有该招牌、木架陈列与圣诞老人摆件，识别为同一家。不是地点标签，也不是官方确认。",
+      "area": "Hua Hin",
+      "id": "th-38",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-38.jpg",
+      "imageSource": "https://www.instagram.com/p/DXg5dcFj0Wb/",
+      "imageCredit": "Love 本人 Instagram 公开帖首图"
+    },
+    {
+      "name": "Sandy's Specialty Fried Chicken，Sathorn Corner",
+      "category": "炸鸡餐厅",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】2025-12-06 Love 本人公开 IG 原帖；菜单+菜品+酒瓶陈列+开业时间交叉识别 Sathorn 首店，证据强度中高",
+      "evidence": [
+        "https://www.instagram.com/p/DR69f0akowE/",
+        "https://www.instagram.com/p/DdZZUbSS-09/"
+      ],
+      "address": "Sathorn Corner, UG Floor, 46 Soi Phiphat, Si Lom, Bang Rak, Bangkok 10500",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sandy%27s+Specialty+Fried+Chicken+Sathorn+Corner+Bangkok",
+      "status": "待核实·粉丝识别；2026-12-25 公开资料显示营业中；每日具体时间出发前确认。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。点炸鸡配 burrata/南瓜 glaze 同款组合。",
+      "area": "Sathorn",
+      "id": "th-39",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-39.jpg",
+      "imageSource": "https://www.instagram.com/p/DR69f0akowE/",
+      "imageCredit": "Love 本人 Instagram @loverrukk"
+    },
+    {
+      "name": "PAULETTE BKK，Fueang Nakhon",
+      "category": "咖啡烘焙店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】2025-01-21 Love 本人公开 IG 原帖，画面可见 PAULETTE 冰柜与路牌，证据强度高",
+      "evidence": [
+        "https://www.instagram.com/p/DFFe3VvzHig/",
+        "https://linktr.ee/paulette.bkk"
+      ],
+      "address": "65 Fueang Nakhon Rd, Wat Ratchabophit, Phra Nakhon, Bangkok 10200",
+      "maps": "https://www.google.com/maps/search/?api=1&query=PAULETTE+BKK+Fueang+Nakhon+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示营业中，每日 07:30–18:30。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。老城路线可与卧佛寺/大皇宫串联；阳台位热门。",
+      "area": "Old Town",
+      "id": "th-40",
+      "image": "",
+      "imageSource": "",
+      "imageCredit": ""
+    },
+    {
+      "name": "Saffron Bakery / Saffron Just Bake，Phra Athit Road",
+      "category": "烘焙咖啡店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】2025-02-27 Love 本人公开 IG 原帖；靠 Young Coconut Plum Cake+摆盘识别，证据强度中",
+      "evidence": [
+        "https://www.instagram.com/p/DGk2Xrxzmqj/"
+      ],
+      "address": "86 Phra Athit Rd, Phra Nakhon, Bangkok",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Saffron+Bakery+Phra+Athit+Road+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示营业中；营业时间来源不一致，出发前确认。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。认 Young Coconut Plum Cake；可与 Phra Athit 路已核实点串联。",
+      "area": "Phra Athit",
+      "id": "th-41",
+      "image": "",
+      "imageSource": "",
+      "imageCredit": ""
+    },
+    {
+      "name": "Small Table BKK，Hua Lamphong",
+      "category": "早午餐/法式吐司咖啡店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】2026-02-10 Love 本人公开 IG 原帖；法式吐司+花砖地/破墙面识别，证据强度中高",
+      "evidence": [
+        "https://www.instagram.com/p/DUk6RXiEhUu/",
+        "https://www.instagram.com/smalltable_bkk"
+      ],
+      "address": "Rong Mueang Rd, Pathum Wan, Bangkok，华蓝蓬火车站对面（门牌号未核实）",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Small+Table+BKK+Hua+Lamphong+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示营业中，09:30–16:00，周一休息；法式吐司供应日出发前确认。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。早午餐时段去，认花砖地+破墙面机位。",
+      "area": "Hua Lamphong",
+      "id": "th-42",
+      "image": "",
+      "imageSource": "",
+      "imageCredit": ""
+    },
+    {
+      "name": "Ha Tien Cafe，Tha Tien",
+      "category": "咖啡馆",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】2025-08-24 Love 本人公开 IG 原帖；阳台卧佛寺视角识别，证据强度中高",
+      "evidence": [
+        "https://www.instagram.com/p/DNvGlNUZNUn/"
+      ],
+      "address": "4 Maharat Rd, Phra Borom Maha Wang, Phra Nakhon, Bangkok 10200",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Ha+Tien+Cafe+Tha+Tien+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示营业中，每日 10:00–18:00，周末人多。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。上顶层阳台拍卧佛寺同款视角；与 PAULETTE 老城路线串联。",
+      "area": "Tha Tien",
+      "id": "th-43",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-43.jpg",
+      "imageSource": "https://www.instagram.com/p/DNvGlNUZNUn/",
+      "imageCredit": "Love 本人 Instagram @loverrukk"
+    },
+    {
+      "name": "Wilma's Bakehouse，Seenspace Thong Lo",
+      "category": "烘焙咖啡店",
+      "who": "Love",
+      "evidenceDate": "【粉丝识别·待核实】2025-12-17 Love 本人公开 IG 原帖；文案提 Louis Vuitton 的歧义已注明，证据强度中高",
+      "evidence": [
+        "https://www.instagram.com/p/DSXNQNjEsoB/",
+        "https://www.instagram.com/wilmas_bakehouse"
+      ],
+      "address": "Ground Floor, Seenspace, 251/1 Soi Thong Lo 13, Khlong Tan Nuea, Watthana, Bangkok 10110",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Wilma%27s+Bakehouse+Seenspace+Thong+Lo+Bangkok",
+      "status": "待核实·粉丝识别；核查日期 2026-12-25：公开资料显示营业中，周二至周日 09:00–18:00，周一休息。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。可颂同款；注意周一休息。",
+      "area": "Thonglor",
+      "id": "th-44",
+      "image": "",
+      "imageSource": "",
+      "imageCredit": ""
+    },
+    {
+      "id": "th-45",
+      "name": "Tiny Tree Garden & Cafe（现址 Sukhumvit 54）",
+      "category": "手工 workshop／咖啡馆",
+      "who": "Milk、Love",
+      "area": "Phra Khanong",
+      "evidenceDate": "2024-04-05 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Earth 篇发布，片中两人在 Tiny Tree 做瓶中花园（โลกในขวด）、喝咖啡；画面招牌确认品牌。",
+      "evidence": [
+        "https://www.youtube.com/watch?v=VsVGG6wHEfA",
+        "https://www.tinytreegarden.com/contact-us/"
+      ],
+      "address": "83/1 Soi Sukhumvit 54, Bang Chak, Phra Khanong, Bangkok 10260（现址，近 BTS On Nut）",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Tiny+Tree+Garden+%26+Cafe+Sukhumvit+54+Bangkok",
+      "status": "营业时间与预约方式无来源更新时间，出发前确认（workshop 建议提前问）。",
+      "tip": "粉红牛奶 Vlog 的手工店就是这家。注意：Vlog 当年去的分店未逐帧坐实（早期店在 Sukhumvit 31），这里给的是现址，不要写成她们去过 Sukhumvit 54 现址。",
+      "imageSource": "https://www.youtube.com/watch?v=VsVGG6wHEfA",
+      "imageCredit": "GMMTV 官方 YouTube（粉红牛奶 Vlog Earth 篇画面）",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-45.jpg"
+    },
+    {
+      "id": "th-46",
+      "name": "หอศิลป์ ณ บ้านเจ้าพระยา（Arts Gallery at Ban Chao Phraya）",
+      "category": "美术馆",
+      "who": "Milk、Love",
+      "area": "Phra Athit",
+      "evidenceDate": "2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中两人进馆看展，画面字幕条打出馆名。",
+      "evidence": [
+        "https://www.youtube.com/watch?v=ud8gFwo_75Q"
+      ],
+      "address": "49/1 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Arts+Gallery+at+Ban+Chao+Phraya+Phra+Athit+Bangkok",
+      "status": "营业时间与是否免费无来源更新时间，出发前确认。",
+      "tip": "粉红牛奶 Sun 篇 Phra Athit 路线第一站，可与 Khun Daeng、Karim、Santichaiprakan 公园串成步行线。",
+      "imageSource": "https://www.youtube.com/watch?v=ud8gFwo_75Q",
+      "imageCredit": "GMMTV 官方 YouTube（粉红牛奶 Vlog Sun 篇画面）",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-46.jpg"
+    },
+    {
+      "id": "th-47",
+      "name": "สวนสันติชัยปราการ（Santichaiprakan Park）",
+      "category": "河边公园",
+      "who": "Milk、Love",
+      "area": "Phra Athit",
+      "evidenceDate": "【证据偏弱·待核实】2024-04-19 GMMTV 官方「粉红牛奶（นมชมพู）Vlog」Sun 篇发布，片中两人从 roti 店过马路到公园吃 roti、看河边日落。",
+      "evidence": [
+        "https://www.youtube.com/watch?v=ud8gFwo_75Q"
+      ],
+      "address": "Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Santichaiprakan+Park+Bangkok",
+      "status": "证据偏弱·待核实；营业时间与是否免费无来源更新时间，出发前确认。",
+      "tip": "证据偏弱·待核实：公园段落仅凭 Vlog 画面与字幕推定，出发前请自行核对。粉红牛奶 Sun 篇收尾站，Vlog 里说 17:00 左右光线最好；可拍 Phra Sumen Fort 白色炮台和河景。",
+      "imageSource": "https://www.youtube.com/watch?v=ud8gFwo_75Q",
+      "imageCredit": "GMMTV 官方 YouTube（粉红牛奶 Vlog Sun 篇画面）",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-47.jpg"
+    },
+    {
+      "id": "th-48",
+      "name": "Kynd Kulture（EKM6, Ekkamai）",
+      "category": "咖啡馆／果汁店",
+      "who": "Milk",
+      "area": "Ekkamai",
+      "evidenceDate": "2024-12-09 Milk 本人 Instagram 帖，画面招牌「Kynd Kulture」在她身后，组图有店内用餐。",
+      "evidence": [
+        "https://www.instagram.com/p/DDY-tEdzE4E/"
+      ],
+      "address": "G/F EKM6, 26 Ekkamai 6 Alley, Phra Khanong Nuea, Watthana, Bangkok 10110",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Kynd+Kulture+EKM6+Ekkamai+Bangkok",
+      "status": "2026-12-25 核查时仍有公开营业信息，出发前再确认当日时间。",
+      "tip": "橙色外墙和红色桌椅是同款机位，点杯果汁在门口拍。",
+      "imageSource": "https://www.instagram.com/p/DDY-tEdzE4E/",
+      "imageCredit": "Milk 本人 Instagram @panly.v",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-48.jpg"
+    },
+    {
+      "id": "th-49",
+      "name": "Sunkid Workshop（Lat Phrao 26）",
+      "category": "蛋糕装饰 workshop",
+      "who": "Milk",
+      "area": "Lat Phrao",
+      "evidenceDate": "THE STANDARD LIFE 媒体专题实地跟拍（2026-10-30 发布），Milk 亲自装饰猫形蛋糕；这是媒体体验专题，不是私人行程，标注在此。",
+      "evidence": [
+        "https://thestandard.co/life/4-hours-life-milk-pansa/",
+        "https://www.instagram.com/p/DfHCJRoiFlH/"
+      ],
+      "address": "117/23-24 Soi Lat Phrao 26, Chom Phon, Chatuchak, Bangkok 10900",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sunkid+Workshop+Lat+Phrao+26+Bangkok",
+      "status": "场次与预约方式无来源更新时间，出发前确认。",
+      "tip": "媒体专题同款：可以预约同款猫形蛋糕装饰体验。",
+      "imageSource": "https://thestandard.co/life/4-hours-life-milk-pansa/",
+      "imageCredit": "THE STANDARD LIFE 官方专题图",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-49.jpg"
+    },
+    {
+      "id": "th-50",
+      "name": "Americano Cafe（Bang Waek）",
+      "category": "美式复古咖啡馆",
+      "who": "Milk",
+      "area": "Phasi Charoen",
+      "evidenceDate": "2022-07-27 Milk 本人 Panly 视频，画面招牌「AMERICANO CAFE」，她在店里吃汉堡/意面/奶昔。",
+      "evidence": [
+        "https://www.youtube.com/watch?v=5Rxh7YKGlo4"
+      ],
+      "address": "143 Bang Waek Rd, Bang Waek, Phasi Charoen, Bangkok 10160",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Americano+Cafe+Bang+Waek+Bangkok",
+      "status": "现营业状态未坐实，出发前务必先确认是否还在营业，不要白跑。",
+      "tip": "银色车厢式门头和红色门是同款机位；先确认营业再去。",
+      "imageSource": "https://www.youtube.com/watch?v=5Rxh7YKGlo4",
+      "imageCredit": "Milk 本人 YouTube（Panly 视频画面）",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-50.jpg"
+    },
+    {
+      "id": "th-51",
+      "name": "KEAR STORE AND FRIENDS（Sukhumvit 17）",
+      "category": "集合店／皮革手工 workshop",
+      "who": "Milk、Love",
+      "area": "Sukhumvit",
+      "evidenceDate": "2026-05-18 GMMTV Girl Rules Vlog Part 1 发布，画面招牌「KEAR STORE … FRIENDS」，MilkLove 在此做皮革钥匙扣，Milk 说以前来过。",
+      "evidence": [
+        "https://www.youtube.com/watch?v=4OTUJE_KkB8"
+      ],
+      "address": "19/20 Sukhumvit Soi 17, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "maps": "https://www.google.com/maps/search/?api=1&query=KEAR+STORE+AND+FRIENDS+Sukhumvit+17+Bangkok",
+      "status": "核查日期 2026-12-25：仍有公开营业信息；workshop 场次与预约方式出发前确认。",
+      "tip": "Girl Rules Vlog 的皮革钥匙扣手工店是这家（陶艺段是 ViewMim 的 House of Ceramics，不要混）。",
+      "imageSource": "https://www.youtube.com/watch?v=4OTUJE_KkB8",
+      "imageCredit": "GMMTV 官方 YouTube（Girl Rules Vlog 画面）",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-51.jpg"
+    },
+    {
+      "id": "th-52",
+      "name": "Sanit Handmade（Sammakorn Village 分店）",
+      "category": "花园咖啡馆／陶艺 workshop",
+      "who": "Milk、Love",
+      "area": "Saphan Sung",
+      "evidenceDate": "2022-08-08 GMMTV Ohm Nanon Upvel EP.11 发布，官方字幕两次点名 Sanit Handmade，Milk、Love 在此上陶艺课。",
+      "evidence": [
+        "https://www.youtube.com/watch?v=T16nkodiugA"
+      ],
+      "address": "245/7, opposite Soi 25, Mu Ban Sammakorn, Ramkhamhaeng 112 Road, Saphan Sung, Bangkok 10240",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sanit+Handmade+Sammakorn+Bangkok",
+      "status": "核查日期 2026-12-25：仍有公开营业信息；陶艺课场次与预约方式出发前确认。",
+      "tip": "摩洛哥风花园和陶艺教室是同款场景，认准 Sammakorn Village 分店。",
+      "imageSource": "https://www.youtube.com/watch?v=T16nkodiugA",
+      "imageCredit": "GMMTV 官方 YouTube（Ohm Nanon Upvel 画面）",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-52.jpg"
+    },
+    {
+      "id": "th-53",
+      "name": "Little Zoo Cafe（On Nut 历史店，现同址 Little Fox Home）",
+      "category": "动物咖啡馆（历史店）",
+      "who": "Milk",
+      "area": "On Nut",
+      "evidenceDate": "【粉丝识别·待核实】2023-11-22 Milk 本人 Instagram 帖，她在店里抱耳廓狐等动物；动物组合与内景指向 On Nut 店（不是 Asiatique 分店）。",
+      "evidence": [
+        "https://www.instagram.com/p/Cz-vRQdr50i/"
+      ],
+      "address": "486 On Nut Road, Suan Luang, Bangkok 10250",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Little+Fox+Home+On+Nut+Bangkok",
+      "status": "待核实·粉丝识别；历史店：原 Little Zoo Cafe On Nut 现同址已改名 Little Fox Home，去之前确认现在的动物和营业时间。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。同款是抱耳廓狐拍照；店名已换，别按旧招牌找。",
+      "imageSource": "https://www.instagram.com/p/Cz-vRQdr50i/",
+      "imageCredit": "Milk 本人 Instagram @panly.v",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-53.jpg"
+    },
+    {
+      "id": "th-54",
+      "name": "BAY Aree",
+      "category": "咖啡馆／甜品店",
+      "who": "Milk",
+      "area": "Ari",
+      "evidenceDate": "【粉丝识别·待核实】2025-12-03 Milk 本人 Instagram 帖首图蛋糕柜，与店铺官方帖菜单精确吻合（Cheesecake Pistachio、Red Velvet 等）。",
+      "evidence": [
+        "https://www.instagram.com/p/DRzDByok_PO/",
+        "https://www.instagram.com/p/DRBjANjiTzX/"
+      ],
+      "address": "111 Phahonyothin Soi 7, Phaya Thai, Bangkok 10400",
+      "maps": "https://www.google.com/maps/search/?api=1&query=BAY+Aree+Ari+Bangkok",
+      "status": "待核实·粉丝识别；2026-12-25 核查时仍有公开营业信息，出发前再确认当日时间。",
+      "tip": "粉丝识别·待核实：地点由粉丝按菜品/餐盘/招牌/画面比对识别，非本人地点标签或官方确认，出发前请自行核对。同款机位是蛋糕柜，点 Cheesecake Pistachio 或 Red Velvet。",
+      "imageSource": "https://www.instagram.com/p/DRzDByok_PO/",
+      "imageCredit": "Milk 本人 Instagram @panly.v",
+      "image": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/places/th-54.jpg"
+    }
+  ]
 }
