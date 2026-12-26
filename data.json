@@ -69,9 +69,7 @@
         }
       ],
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-ig-20261226-1335/1-thumb.jpg",
-      "mediaExpected": 6,
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      "mediaExpected": 6
     },
     {
       "date": "2026-12-26",
@@ -7172,7 +7170,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-26 14:55:52 北京时间",
+    "lastCheck": "2026-12-26 15:01:17 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -7296,11 +7294,6 @@
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
-      {
-        "url": "https://www.instagram.com/p/DhZnWuBI7ub/",
-        "expected": 6,
-        "missing": 1
-      },
       {
         "url": "https://www.instagram.com/stories/loverrukk/4058244996019430867",
         "expected": 1,
