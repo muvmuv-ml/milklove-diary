@@ -53,7 +53,7 @@
       "title": "Muv 快拍：转发 GMMTV Giggle Gang EP.63 新年交换礼物",
       "titleEn": "Muv story: reposting GMMTV Giggle Gang EP.63 New Year gift exchange",
       "titleTh": "สตอรี่ Muv: แชร์ GMMTV Giggle Gang EP.63 แลกของขวัญปีใหม่",
-      "summary": "Muv 于 2026-12-26 18:18（北京时间）发视频快拍，转发 GMMTV 官方 18:02 发布的 Reel《GIGGLE GANG EP.63 | แลกของขวัญปีใหม่ 🎁》（第63集｜新年交换礼物）。封面是 5 个 GMMTV 吉祥物玩偶同框：戴橙色猫耳头套、抱粉色饮料盒的 Muv 在左侧，旁边有 Kingman、Avocean 等伙伴，画面文字为「GIGGLE GANG EP.63」和「EP.63 | แลกของขวัญปีใหม่ 🎁」。原帖文案艾特了 @any.gmmtv、@muvmuv.gmmtv、@kingman.gmmtv、@avocean.gmmtv、@lookkhunnoo.gmmtv。⚠️原帖共1个媒体（视频，约4分58秒），已同步封面图，原视频还缺1个，正在补抓；点开可看原快拍/原 Reel。",
+      "summary": "Muv 于 2026-12-26 18:18（北京时间）发视频快拍，转发 GMMTV 官方 18:02 发布的 Reel《GIGGLE GANG EP.63 | แลกของขวัญปีใหม่ 🎁》（第63集｜新年交换礼物）。封面是 5 个 GMMTV 吉祥物玩偶同框：戴橙色猫耳头套、抱粉色饮料盒的 Muv 在左侧，旁边有 Kingman、Avocean 等伙伴，画面文字为「GIGGLE GANG EP.63」和「EP.63 | แลกของขวัญปีใหม่ 🎁」。原帖文案艾特了 @any.gmmtv、@muvmuv.gmmtv、@kingman.gmmtv、@avocean.gmmtv、@lookkhunnoo.gmmtv。",
       "summaryEn": "Muv posted a video story at 18:18 on Dec 26, 2026 (Beijing time), reposting GMMTV's Reel “GIGGLE GANG EP.63 | แลกของขวัญปีใหม่ 🎁” (EP.63 | New Year gift exchange), posted at 18:02. The cover shows five GMMTV mascot characters together, with Muv in the orange cat-ear hood holding a pink drink box on the left, alongside Kingman, Avocean and friends; on-screen text reads “GIGGLE GANG EP.63”. The original caption tags @any.gmmtv, @muvmuv.gmmtv, @kingman.gmmtv, @avocean.gmmtv and @lookkhunnoo.gmmtv. ⚠️1 video in the original (about 4m58s); cover synced in-site, original video still missing and being re-fetched.",
       "summaryTh": "26 ธ.ค. 2026 เวลา 18:18 (เวลาปักกิ่ง) Muv ลงสตอรี่วิดีโอ แชร์ Reel ของ GMMTV “GIGGLE GANG EP.63 | แลกของขวัญปีใหม่ 🎁” ที่โพสต์เวลา 18:02 ภาพปกเป็นมาสคอต GMMTV 5 ตัวอยู่ด้วยกัน Muv ใส่ฮู้ดหูแมวสีส้มถือกล่องเครื่องดื่มสีชมพูอยู่ด้านซ้าย พร้อม Kingman, Avocean และเพื่อน ๆ ข้อความบนภาพคือ “GIGGLE GANG EP.63” แคปชันต้นฉบับแท็ก @any.gmmtv @muvmuv.gmmtv @kingman.gmmtv @avocean.gmmtv @lookkhunnoo.gmmtv ⚠️ต้นฉบับมีวิดีโอ 1 คลิป (ประมาณ 4 นาที 58 วินาที) ซิงก์ภาพปกแล้ว วิดีโอต้นฉบับยังขาด กำลังดึงเพิ่ม",
       "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4060592241054958595",
@@ -62,8 +62,6 @@
       "original": "EP.63 | แลกของขวัญปีใหม่ 🎁\n#GMMTVGiggleGang #GMMTV \n@any.gmmtv @muvmuv.gmmtv @kingman.gmmtv @avocean.gmmtv @lookkhunnoo.gmmtv\n（GMMTV 原 Reel：https://www.instagram.com/reel/DhaFxmKlJ3g/）",
       "ts": 1798280337,
       "mediaExpected": 1,
-      "mediaMissing": 1,
-      "mediaIncomplete": true,
       "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261226-1818/1-thumb.jpg",
       "media": [
         {
@@ -7397,7 +7395,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-26 18:41:12 北京时间",
+    "lastCheck": "2026-12-26 19:56:11 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -7521,11 +7519,6 @@
       "https://www.tiktok.com/@panly.v/video/7379660371843452161": 1798106461
     },
     "mediaIncomplete": [
-      {
-        "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4060592241054958595",
-        "expected": 1,
-        "missing": 1
-      },
       {
         "url": "https://www.instagram.com/reel/DhZlNYevcP9/",
         "expected": 1,
