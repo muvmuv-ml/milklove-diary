@@ -1,6 +1,35 @@
 {
-  "updatedAt": "2026-12-26 16:06 北京时间",
+  "updatedAt": "2026-12-26 16:08 北京时间",
   "feed": [
+    {
+      "date": "2026-12-26",
+      "title": "Milk 快拍：晒 YSL 墨镜、项链与棕色裤子，配字「Thank you so much @ysl」",
+      "titleEn": "Milk story: YSL sunglasses, necklace and brown trousers, captioned “Thank you so much @ysl”",
+      "titleTh": "สตอรี่ Milk: แว่นกันแดด สร้อยคอ และกางเกงสีน้ำตาลจาก YSL พร้อมข้อความ “Thank you so much @ysl”",
+      "summary": "Milk 于 2026-12-26 16:06（北京时间）发图片快拍，图上配字「Thank you so much @ysl」（非常感谢 @ysl），并艾特 @ysl。画面是平铺的 Saint Laurent 单品：白色 SAINT LAURENT 盒子上放着玳瑁色墨镜，棕色灯芯绒裤子上摆着一条镶满水晶的银色项链。原图已同步站内，可保存。",
+      "summaryEn": "Milk posted a photo story at 16:06 on Dec 26, 2026 (Beijing time), captioned on the image “Thank you so much @ysl” and tagging @ysl. It shows Saint Laurent pieces laid flat: tortoiseshell sunglasses on a white SAINT LAURENT box, and a crystal-studded silver necklace on brown corduroy trousers. Original image in-site.",
+      "summaryTh": "26 ธ.ค. 2026 เวลา 16:06 (เวลาปักกิ่ง) Milk โพสต์สตอรี่ภาพ พร้อมข้อความบนภาพ “Thank you so much @ysl” และแท็ก @ysl ในภาพเป็นไอเท็ม Saint Laurent วางเรียงกัน: แว่นกันแดดลายกระบนกล่องสีขาว SAINT LAURENT และสร้อยคอสีเงินประดับคริสตัลบนกางเกงลูกฟูกสีน้ำตาล ภาพต้นฉบับอยู่ในเว็บแล้ว",
+      "url": "https://www.instagram.com/stories/panly.v/4060525403767881923",
+      "source": "IG 快拍 @panly.v",
+      "who": "Milk",
+      "original": "Thank you so much \n@ysl",
+      "ts": 1798272369,
+      "mediaExpected": 1,
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261226-1606/1-thumb.jpg",
+      "media": [
+        {
+          "type": "image",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261226-1606/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261226-1606/1.jpg"
+        }
+      ],
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261226-1606/1-thumb.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261226-1606/1.jpg"
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "title": "Milk 快拍：晒 YSL 圣诞礼盒，配字「Love @ysl」",
