@@ -1,6 +1,53 @@
 {
- "updatedAt": "2026-12-26 18:44 北京时间",
+ "updatedAt": "2026-12-26 19:56 北京时间",
  "feed": [
+  {
+   "date": "2026-12-26",
+   "title": "Love 帖子：理发店镜面自拍三连，配文「这是谁呀」",
+   "titleEn": "Love post: three salon mirror selfies, captioned “Who is this?”",
+   "titleTh": "โพสต์ Love: เซลฟี่หน้ากระจกที่ร้านทำผม 3 รูป แคปชัน “ใครคับเนี่ย”",
+   "summary": "Love 于 2026-12-26 19:46（北京时间）发 3 图轮播，配文「ใครคับเนี่ย」（这是谁呀），配乐 ADÉLA《Red Bottoms》。三张都是她在理发店坐在椅子上、披着白色理发围布、里面穿红色长袖的镜面自拍：手持深色铆钉手机壳的手机，另一只手在脸边比爪爪手势，造型师的手在整理她带刘海的棕色齐肩发；前两张眨眼，第三张微微吐舌。3 张原图已全部同步站内，可保存。",
+   "summaryEn": "Love posted a 3-photo carousel at 19:46 on Dec 26, 2026 (Beijing time), captioned “ใครคับเนี่ย” (Who is this?), with ADÉLA's “Red Bottoms”. All three are mirror selfies in a salon chair, wearing a white cutting cape over a red long-sleeve top, holding a phone with a dark studded case and making a claw-like pose by her face while a stylist adjusts her brown shoulder-length hair with bangs; winking in the first two and sticking her tongue out slightly in the third. All 3 originals in-site.",
+   "summaryTh": "26 ธ.ค. 2026 เวลา 19:46 (เวลาปักกิ่ง) Love โพสต์ภาพ 3 รูป แคปชัน “ใครคับเนี่ย” พร้อมเพลง Red Bottoms ของ ADÉLA ทั้งสามรูปเป็นเซลฟี่หน้ากระจกขณะนั่งเก้าอี้ร้านทำผม คลุมผ้าคลุมสีขาวทับเสื้อแขนยาวสีแดง ถือโทรศัพท์เคสสีเข้มมีหมุด และทำมือเป็นกรงเล็บข้างหน้า ขณะช่างกำลังจัดผมสีน้ำตาลยาวประบ่ามีหน้าม้า สองรูปแรกขยิบตา รูปที่สามแลบลิ้นเล็กน้อย ภาพต้นฉบับทั้ง 3 รูปอยู่ในเว็บแล้ว",
+   "url": "https://www.instagram.com/p/DhaRxQUnUtK/",
+   "source": "IG 帖子 @loverrukk",
+   "who": "Love",
+   "original": "ใครคับเนี่ย",
+   "ts": 1798285574,
+   "mediaExpected": 3,
+   "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/1-thumb.jpg",
+   "media": [
+    {
+     "type": "image",
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/1-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/1.jpg"
+    },
+    {
+     "type": "image",
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/2-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/2.jpg"
+    },
+    {
+     "type": "image",
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/3-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/3.jpg"
+    }
+   ],
+   "imgs": [
+    {
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/1-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/1.jpg"
+    },
+    {
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/2-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/2.jpg"
+    },
+    {
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/3-thumb.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-post-20261226-1946/3.jpg"
+    }
+   ]
+  },
   {
    "date": "2026-12-26",
    "title": "Muv 快拍：转发 GMMTV Giggle Gang EP.63 新年交换礼物",
