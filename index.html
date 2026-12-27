@@ -980,18 +980,6 @@ function homeHTML(){
     </div>
   </section>
 
-  <section class="sec"><div class="card pink" style="text-align:center">
-      <b class="t">📚 ${esc(L.archive)} · ${lang==="zh"?"共 "+(D.archive||[]).length+" 条":(D.archive||[]).length+(lang==="en"?" events":" งาน")}</b>
-      <p>${lang==="zh"?"含《鲸鱼杂货铺》Whale Store xoxo 终映粉丝见面会（2025-08-27）等全部往期活动，可搜索。":lang==="en"?"Includes the Whale Store xoxo Final EP. Fan Meeting (2025-08-27) and all past events, searchable.":"รวม Whale Store xoxo Final EP. Fan Meeting (2025-08-27) และงานที่ผ่านมาทั้งหมด ค้นหาได้"}</p>
-      <button class="btn" id="goArchive" type="button">${lang==="zh"?"查看往期活动":lang==="en"?"View past events":"ดูงานที่ผ่านมา"} →</button>
-    </div></section>
-
-  ${bcEntryHTML()}
-  <section class="sec"><div class="card pink" style="text-align:center">
-      <b class="t">📍 ${lang==="en"?"Thailand MilkLove Check-in Map":lang==="th"?"แผนที่เช็กอิน MilkLove ในไทย":"泰国 MilkLove 同款打卡地图"}</b>
-      <p>${lang==="en"?"Original routes to restaurants, cafes and everyday places Milk, Love and Muv have verifiably visited in Thailand, with sources and navigation.":lang==="th"?"เส้นทางต้นฉบับไปยังร้านอาหาร คาเฟ่ และสถานที่ประจำวันในไทยที่ Milk, Love และ Muv เคยไปจริง พร้อมแหล่งอ้างอิงและแผนที่":"我们自己核实整理的泰国路线：她们真实去吃、去逛的餐厅、咖啡馆和日常店铺，带出处和导航，不照抄别人的清单。"}</p>
-      <button class="btn goPlaces" type="button">${lang==="en"?"Open check-in map":lang==="th"?"เปิดแผนที่เช็กอิน":"打开打卡地图"} →</button>
-    </div></section>
   <section class="sec"><h2><span class="bar"></span>${esc(L.latest)}</h2>
     ${filterBar("feedFilter",WHO_OPTS(),feedWho)}
     ${filterBar("feedSrcFilter",SRC_OPTS(),feedSrc)}
