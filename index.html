@@ -740,7 +740,7 @@ function cardHTML(kind,it,opts={}){
     ?mainMedia(feedMediaList[0])
       +(feedMediaList.length>1?`<div class="feed-gallery">${feedMediaList.slice(1).map((m,i)=>thumbMedia(m,i+1)).join("")}</div>`:"")
       +feedHint
-    :`<a class="feed-missing" href="${esc(it.url)}" target="_blank" rel="noopener"><span>${esc(L.missingMediaHint)}</span><span>${esc(L.viewOrig)} ↗</span></a>`):"";
+    :(it.mediaIncomplete?`<a class="feed-missing" href="${esc(it.url)}" target="_blank" rel="noopener"><span>${esc(L.missingMediaHint)}</span><span>${esc(L.viewOrig)} ↗</span></a>`:"")):"";
   return `<article class="card ${it.who&&it.who.includes("Love")&&!it.who.includes("Milk")?"pink":""}"${kind==="feed"&&it.url?` data-open="${esc(it.url)}"`:""}>
     ${starBtn(kind,it)}
     <b class="t">${kind==="feed"&&it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(pick(it,"title"))}</a>`:esc(pick(it,"title"))}</b>
