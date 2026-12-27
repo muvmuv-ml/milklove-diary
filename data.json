@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-27 20:46 北京时间",
+  "updatedAt": "2026-12-27 20:55 北京时间",
   "feed": [
+    {
+      "date": "2026-12-27",
+      "title": "Milk 广播频道：有没有人看过《排球少年》呀",
+      "titleEn": "Milk broadcast channel: has anyone watched Haikyu!!?",
+      "titleTh": "ช่อง Milk: มีใครเคยดูไฮคิวบ้าง",
+      "summary": "2026-12-27 20:55（北京时间）Milk 广播频道 👽🌍 新消息，Milk 说：有没有人看过《排球少年》呀。",
+      "summaryEn": "Dec 27, 2026 20:55 (Beijing time), new message in Milk's broadcast channel 👽🌍: Has anyone watched Haikyu!!?",
+      "summaryTh": "27 ธ.ค. 2026 เวลา 20:55 (เวลาปักกิ่ง) ข้อความใหม่ในช่อง 👽🌍 ของ Milk: มีใครเคยดูไฮคิวบ้างงงง",
+      "url": "https://www.instagram.com/direct/t/6447739935287634/",
+      "source": "IG 广播频道 👽🌍 @panly.v",
+      "who": "Milk",
+      "original": "มีใครเคยดูไฮคิวบ้างงงง",
+      "ts": 1798376105
+    },
     {
       "date": "2026-12-27",
       "title": "Milk 快拍：戴眼镜口罩近距离自拍",
@@ -7805,7 +7819,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-27 20:55:55 北京时间",
+    "lastCheck": "2026-12-27 20:50:54 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
