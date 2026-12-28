@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28 22:01 北京时间",
+ "updatedAt": "2026-12-28 22:03 北京时间",
  "feed": [
   {
    "date": "2026-12-28",
@@ -47,11 +47,10 @@
    "media": [
     {
      "type": "video",
-     "src": "",
+     "src": "feed-media/milk-story-20261228-2121/1.mp4.b64",
      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg"
     }
    ],
-   "mediaExpected": 1,
    "mediaLocked": true,
    "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg",
    "imgs": [
@@ -59,9 +58,7 @@
      "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg",
      "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg"
     }
-   ],
-   "mediaIncomplete": true,
-   "mediaMissing": 1
+   ]
   },
   {
    "date": "2026-12-28",
@@ -227,7 +224,7 @@
    "media": [
     {
      "type": "video",
-     "src": "",
+     "src": "feed-media/milk-story-20261228-1028/1.mp4.b64",
      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-1028/1-poster.jpg"
     }
    ],
@@ -237,9 +234,7 @@
      "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-1028/1-poster.jpg"
     }
    ],
-   "mediaExpected": 1,
-   "mediaIncomplete": true,
-   "mediaMissing": 1
+   "mediaLocked": true
   },
   {
    "date": "2026-12-28",
