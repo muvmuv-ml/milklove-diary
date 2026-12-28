@@ -30,9 +30,7 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-1028/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1,
-      "mediaIncomplete": true,
-      "mediaMissing": 1
+      "mediaExpected": 1
     },
     {
       "date": "2026-12-28",
@@ -7621,7 +7619,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-28 11:05:52 北京时间",
+    "lastCheck": "2026-12-28 12:06:06 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
