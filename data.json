@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 20:14 北京时间",
+  "updatedAt": "2026-12-28 20:25 北京时间",
   "feed": [
     {
       "date": "2026-12-28",
@@ -5790,6 +5790,14 @@
       "who": "Milk+Muv"
     },
     {
+      "date": "2027-01-01",
+      "title": "Muv 新年商场活动 THE MALL LIFESTORE THE GREAT HAPPY NEW YEAR（与 SMYLE、NEONA 同场）",
+      "place": "暖武里府 The Mall Lifestore Ngamwongwan · M Lifestyle Hall 1楼（泰国时间18:00 / 北京时间19:00）",
+      "url": "https://www.instagram.com/p/DhfeO1Rn5rk/",
+      "source": "GMMTV 官方 IG 2026-12-28 Artist Programs & Events",
+      "who": "Muv"
+    },
+    {
       "date": "2027-01-09",
       "title": "MilkLove Whimsical House Fancon澳门站",
       "place": "澳门 Lisboeta Macau H853 Entertainment Place",
@@ -7601,7 +7609,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-28 20:25:54 北京时间",
+    "lastCheck": "2026-12-28 20:21:04 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
