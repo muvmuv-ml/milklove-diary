@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 21:41 北京时间",
+  "updatedAt": "2026-12-28 21:50 北京时间",
   "feed": [
     {
       "date": "2026-12-28",
@@ -17,13 +17,19 @@
       "media": [
         {
           "type": "image",
-          "src": "",
-          "s": "",
-          "f": ""
+          "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2123a/1.jpg",
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2123a/1.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2123a/1.jpg"
         }
       ],
-      "mediaExpected": 1,
-      "mediaLocked": true
+      "mediaLocked": true,
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2123a/1.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2123a/1.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2123a/1.jpg"
+        }
+      ]
     },
     {
       "date": "2026-12-28",
@@ -42,11 +48,20 @@
         {
           "type": "video",
           "src": "",
-          "poster": ""
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg"
         }
       ],
       "mediaExpected": 1,
-      "mediaLocked": true
+      "mediaLocked": true,
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg",
+      "imgs": [
+        {
+          "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg",
+          "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-2121/1-poster.jpg"
+        }
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-28",
@@ -69,7 +84,9 @@
         }
       ],
       "mediaExpected": 1,
-      "mediaLocked": true
+      "mediaLocked": true,
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-28",
@@ -220,7 +237,9 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-1028/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1
+      "mediaExpected": 1,
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-28",
@@ -484,7 +503,9 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0145/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1
+      "mediaExpected": 1,
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-27",
@@ -515,7 +536,9 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0144/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1
+      "mediaExpected": 1,
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-27",
@@ -546,7 +569,9 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0003/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0003/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -575,7 +600,9 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2317/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2317/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -604,7 +631,9 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2253/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2253/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -633,7 +662,9 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2236/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2236/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -662,7 +693,9 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2229/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2229/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -685,7 +718,9 @@
           "src": "",
           "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2006/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -755,7 +790,9 @@
           "src": "",
           "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261226-1818/1-poster.jpg"
         }
-      ]
+      ],
+      "mediaIncomplete": true,
+      "mediaMissing": 1
     },
     {
       "date": "2026-12-26",
@@ -7709,7 +7746,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-28 21:50:51 北京时间",
+    "lastCheck": "2026-12-28 21:45:53 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
