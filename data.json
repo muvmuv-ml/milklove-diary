@@ -30,9 +30,7 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261228-1028/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1,
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      "mediaExpected": 1
     },
     {
       "date": "2026-12-28",
@@ -296,9 +294,7 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0145/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1,
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      "mediaExpected": 1
     },
     {
       "date": "2026-12-27",
@@ -329,9 +325,7 @@
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0144/1-poster.jpg"
         }
       ],
-      "mediaExpected": 1,
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      "mediaExpected": 1
     },
     {
       "date": "2026-12-27",
@@ -362,9 +356,7 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0003/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261227-0003/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -393,9 +385,7 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2317/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2317/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -424,9 +414,7 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2253/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2253/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -455,9 +443,7 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2236/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2236/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -486,9 +472,7 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2229/1-thumb.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2229/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -511,9 +495,7 @@
           "src": "",
           "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261226-2006/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -583,9 +565,7 @@
           "src": "",
           "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/muv-story-20261226-1818/1-poster.jpg"
         }
-      ],
-      "mediaMissing": 1,
-      "mediaIncomplete": true
+      ]
     },
     {
       "date": "2026-12-26",
@@ -7639,7 +7619,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-28 12:55:53 北京时间",
+    "lastCheck": "2026-12-28 13:11:05 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -7765,57 +7745,7 @@
     },
     "mediaIncomplete": [
       {
-        "url": "https://www.instagram.com/stories/panly.v/4061805042193078221",
-        "expected": 1,
-        "missing": 1
-      },
-      {
         "url": "https://www.instagram.com/stories/loverrukk/4061110264769696312",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060817026950411797",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060816723844788818",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060765689982930933",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060742628117301535",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060730533989323664",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060722017170093746",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060718197778049012",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/loverrukk/4060646463595042123",
-        "expected": 1,
-        "missing": 1
-      },
-      {
-        "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4060592241054958595",
         "expected": 1,
         "missing": 1
       },
