@@ -332,7 +332,11 @@ def actual_media_count(it):
     across media/imgs/videos representations)."""
     media = it.get("media") or []
     if media:
-        return len(media)
+        # Empty-src slots are placeholders for missing media, not stored
+        # media; counting them cleared mediaIncomplete on every heartbeat.
+        return sum(1 for m in media
+                   if isinstance(m, dict) and (m.get("src") or m.get("s")
+                                               or m.get("f")))
     imgs = len(it.get("imgs") or [])
     vids = len(it.get("videos") or [])
     if imgs or vids:
@@ -354,6 +358,11 @@ def mark_media_completeness(it, expected=None):
     if it.get("mediaExpected") != expected:
         it["mediaExpected"] = expected; changed = True
     summary = _MISSING_NOTE.sub("", it.get("summary") or "")
+    for _k in ("summaryEn", "summaryTh"):
+        if it.get(_k):
+            _clean = re.sub(r"\s*⚠️.*$", "", it[_k], flags=re.S).strip()
+            if _clean != it[_k]:
+                it[_k] = _clean; changed = True
     if actual < expected:
         missing = expected - actual
         if it.get("mediaMissing") != missing or not it.get("mediaIncomplete"):
@@ -1023,7 +1032,7 @@ def _merge_data(remote, local):
                 old.pop("mediaIncomplete", None); old.pop("mediaMissing", None)
     def _key(i):
         return i.get("ts") or parse_ts(i.get("date")) or 0
-    out["feed"] = sorted(feed, key=_key, reverse=True)[:200]
+    out["feed"] = sorted(feed, key=_key, reverse=True)  # never cap-truncate history
     for k, v in local.items():
         if k not in out and k not in ("feed", "autoState", "updatedAt"):
             out[k] = copy.deepcopy(v)
@@ -1153,7 +1162,7 @@ def merge(data, fresh):
         # or push recent items out); cap raised for history backfill.
         def _key(i):
             return i.get("ts") or parse_ts(i.get("date")) or 0
-        data["feed"] = sorted(new + feed, key=_key, reverse=True)[:200]
+        data["feed"] = sorted(new + feed, key=_key, reverse=True)
         data["updatedAt"] = datetime.now(SH).strftime("%Y-%m-%d %H:%M 北京时间")
         prune_media(data)
     return new, backfilled
