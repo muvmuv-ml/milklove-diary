@@ -6,9 +6,9 @@
       "title": "Love IG 快拍：敷面膜 @nateuri @kultselfcare",
       "titleEn": "Love IG story: face mask @nateuri @kultselfcare",
       "titleTh": "สตอรี่ IG ของ Love: มาสก์หน้า @nateuri @kultselfcare",
-      "summary": "Love 于 2026-12-30 23:21（北京时间）发图片快拍，画面为敷面膜，艾特 @nateuri @kultselfcare。⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
-      "summaryEn": "Love posted an image story at 23:21 on Dec 30, 2026 (Beijing time), wearing a face mask, tagging @nateuri @kultselfcare. ⚠️ 1 media in the original post, 0 synced, 1 missing, backfill in progress.",
-      "summaryTh": "30 ธ.ค. 2026 เวลา 23:21 (เวลาปักกิ่ง) Love โพสต์สตอรี่ภาพมาสก์หน้า แท็ก @nateuri @kultselfcare ⚠️ ต้นฉบับมี 1 สื่อ ซิงค์แล้ว 0 ขาด 1 กำลังตามเก็บ",
+      "summary": "Love 于 2026-12-30 23:21（北京时间）发图片快拍，画面为敷面膜，艾特 @nateuri @kultselfcare。",
+      "summaryEn": "Love posted an image story at 23:21 on Dec 30, 2026 (Beijing time), wearing a face mask, tagging @nateuri @kultselfcare.",
+      "summaryTh": "30 ธ.ค. 2026 เวลา 23:21 (เวลาปักกิ่ง) Love โพสต์สตอรี่ภาพมาสก์หน้า แท็ก @nateuri @kultselfcare",
       "url": "https://www.instagram.com/stories/loverrukk/4063643726214244148",
       "source": "IG 快拍 @loverrukk",
       "who": "Love",
@@ -8217,7 +8217,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-30 23:15:56 北京时间",
+    "lastCheck": "2026-12-30 23:41:07 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -8342,6 +8342,16 @@
       "https://x.com/panlyyy/status/2137033649128345949": 1798642267
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/loverrukk/4063643726214244148",
+        "expected": 1,
+        "missing": 1
+      },
+      {
+        "url": "https://www.instagram.com/stories/loverrukk/4063544451282450962",
+        "expected": 1,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/stories/panly.v/4063302585867146538",
         "expected": 1,
