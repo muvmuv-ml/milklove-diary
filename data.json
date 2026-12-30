@@ -35,9 +35,9 @@
       "title": "Milk IG 快拍：星星滤镜自拍吃大烤鸡腿（视频）",
       "titleEn": "Milk IG story: star-filter selfie eating a big roasted chicken leg (video)",
       "titleTh": "สตอรี่ IG ของ Milk: เซลฟี่ฟิลเตอร์ดาวกินน่องไก่ย่างชิ้นใหญ่ (วิดีโอ)",
-      "summary": "Milk 于 2026-12-30 12:03（北京时间）发视频快拍，约14秒。竖屏自拍特写：Milk 露出左半张脸、长直深色头发、穿橄榄绿上衣，背景是室外黄色墙面、窗框和绿色灌木；她把一只很大的金黄色烤鸡腿凑近镜头展示，随后咬着吃。画面上有星星贴纸，后段出现流口水表情 🤤，没有文字贴纸、没有艾特账号。 ⚠️原帖共1个媒体，已同步0个，还缺1个，正在补抓。",
-      "summaryEn": "Milk posted a video story at 12:03 on Dec 30, 2026 (Beijing time), about 14 seconds. A vertical selfie close-up shows the left half of Milk's face, long straight dark hair and an olive-green top, against an outdoor yellow wall, window frame and green bushes; she holds a big golden roasted chicken leg up to the camera and takes a bite. Star stickers appear, with a drooling-face emoji 🤤 later; no text sticker and no tagged accounts. ⚠️Original post has 1 media item(s); 0 synced, 1 still missing and being re-fetched.",
-      "summaryTh": "30 ธ.ค. 2026 เวลา 12:03 (เวลาปักกิ่ง) Milk โพสต์สตอรี่วิดีโอ ประมาณ 14 วินาที เซลฟี่แนวตั้งระยะใกล้ เห็นใบหน้าซีกซ้าย ผมยาวตรงสีเข้ม เสื้อสีเขียวมะกอก พื้นหลังผนังเหลืองกลางแจ้ง กรอบหน้าต่าง และพุ่มไม้สีเขียว เธอยกน่องไก่ย่างสีทองชิ้นใหญ่เข้าใกล้กล้องแล้วกัดกิน มีสติกเกอร์ดาว และอิโมจิน้ำลายไหล 🤤 ในช่วงท้าย ไม่มีสติกเกอร์ข้อความและไม่ได้แท็กใคร ⚠️โพสต์ต้นฉบับมีสื่อ 1 รายการ ซิงก์แล้ว 0 รายการ ยังขาด 1 รายการ กำลังดึงเพิ่ม",
+      "summary": "Milk 于 2026-12-30 12:03（北京时间）发视频快拍，约14秒。竖屏自拍特写：Milk 露出左半张脸、长直深色头发、穿橄榄绿上衣，背景是室外黄色墙面、窗框和绿色灌木；她把一只很大的金黄色烤鸡腿凑近镜头展示，随后咬着吃。画面上有星星贴纸，后段出现流口水表情 🤤，没有文字贴纸、没有艾特账号。",
+      "summaryEn": "Milk posted a video story at 12:03 on Dec 30, 2026 (Beijing time), about 14 seconds. A vertical selfie close-up shows the left half of Milk's face, long straight dark hair and an olive-green top, against an outdoor yellow wall, window frame and green bushes; she holds a big golden roasted chicken leg up to the camera and takes a bite. Star stickers appear, with a drooling-face emoji 🤤 later; no text sticker and no tagged accounts.",
+      "summaryTh": "30 ธ.ค. 2026 เวลา 12:03 (เวลาปักกิ่ง) Milk โพสต์สตอรี่วิดีโอ ประมาณ 14 วินาที เซลฟี่แนวตั้งระยะใกล้ เห็นใบหน้าซีกซ้าย ผมยาวตรงสีเข้ม เสื้อสีเขียวมะกอก พื้นหลังผนังเหลืองกลางแจ้ง กรอบหน้าต่าง และพุ่มไม้สีเขียว เธอยกน่องไก่ย่างสีทองชิ้นใหญ่เข้าใกล้กล้องแล้วกัดกิน มีสติกเกอร์ดาว และอิโมจิน้ำลายไหล 🤤 ในช่วงท้าย ไม่มีสติกเกอร์ข้อความและไม่ได้แท็กใคร",
       "url": "https://www.instagram.com/stories/panly.v/4063302585867146538",
       "source": "IG 快拍 @panly.v",
       "who": "Milk",
@@ -7980,7 +7980,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-30 12:10:55 北京时间",
+    "lastCheck": "2026-12-30 12:25:59 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -8105,6 +8105,11 @@
       "https://x.com/panlyyy/status/2137033649128345949": 1798599058
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/panly.v/4063302585867146538",
+        "expected": 1,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/stories/loverrukk/4061110264769696312",
         "expected": 1,
