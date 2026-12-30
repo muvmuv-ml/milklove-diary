@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-30 12:06 北京时间",
+  "updatedAt": "2026-12-30 12:10 北京时间",
   "feed": [
+    {
+      "date": "2026-12-30",
+      "title": "Milk IG 快拍：星星贴纸自拍视频 ⭐",
+      "titleEn": "Milk IG story: star-sticker selfie video ⭐",
+      "titleTh": "สตอรี่ IG ของ Milk: วิดีโอเซลฟี่สติกเกอร์ดาว ⭐",
+      "summary": "2026-12-30 12:03（北京时间）Milk 发视频快拍：近距离自拍，画面贴了绿色、紫色、金色星星贴纸，无文字。⚠️原视频暂未抓到，正在补抓，可先点原链接看。",
+      "summaryEn": "2026-12-30 12:03 (Beijing time) Milk posted a video story: close-up selfie with green, purple and gold star stickers, no text. ⚠️Original video not captured yet, backfilling; tap the original link to watch.",
+      "summaryTh": "2026-12-30 12:03 (เวลาปักกิ่ง) Milk ลงสตอรี่วิดีโอ: เซลฟี่ใกล้ๆ ติดสติกเกอร์ดาวสีเขียว ม่วง และทอง ไม่มีข้อความ ⚠️ยังจับวิดีโอต้นฉบับไม่ได้ กำลังเติม แตะลิงก์ต้นฉบับเพื่อดู",
+      "url": "https://www.instagram.com/stories/panly.v/4063302585867146538",
+      "source": "IG 快拍 @panly.v",
+      "who": "Milk",
+      "original": "",
+      "ts": 1798603433,
+      "isVideo": true,
+      "mediaType": "video",
+      "media": [
+        {
+          "type": "video",
+          "src": "",
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261230-1203/1-poster.jpg"
+        }
+      ],
+      "videos": [
+        {
+          "src": "",
+          "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261230-1203/1-poster.jpg"
+        }
+      ],
+      "poster": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261230-1203/1-poster.jpg",
+      "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/milk-story-20261230-1203/1-poster.jpg",
+      "mediaExpected": 1,
+      "mediaMissing": 1,
+      "mediaIncomplete": true
+    },
     {
       "date": "2026-12-30",
       "title": "Milk IG 快拍：空气炸锅里的烤鸡腿 👩🏻‍🍳",
