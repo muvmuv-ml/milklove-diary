@@ -1,45 +1,36 @@
 {
- "updatedAt": "2026-12-30 13:40 北京时间",
+ "updatedAt": "2026-12-30 13:42 北京时间",
  "feed": [
   {
    "date": "2026-12-30",
-   "title": "Love IG 快拍：@apc_paris",
-   "titleEn": "Love IG story: @apc_paris",
-   "titleTh": "สตอรี่ IG ของ Love: @apc_paris",
-   "summary": "Love 于 2026-12-30 13:35（北京时间）发图片快拍，画面文字艾特 @apc_paris。⚠️原帖共1个媒体，已同步0个，还缺1个原图，正在补抓。",
-   "summaryEn": "Love posted a photo story at 13:35 on Dec 30, 2026 (Beijing time), tagging @apc_paris. ⚠️ 1 media in the original, 0 synced, 1 original photo still missing, backfill in progress.",
-   "summaryTh": "30 ธ.ค. 2026 เวลา 13:35 (เวลาปักกิ่ง) Love โพสต์สตอรี่รูปภาพ แท็ก @apc_paris ⚠️ ต้นฉบับมี 1 สื่อ ซิงก์แล้ว 0 ยังขาดรูปต้นฉบับ 1 รูป กำลังตามเก็บ",
+   "title": "Love IG 快拍：A.P.C. 米色包与红色衣物",
+   "titleEn": "Love IG story: beige A.P.C. bag and red garment",
+   "titleTh": "สตอรี่ IG ของ Love: กระเป๋า A.P.C. สีเบจกับเสื้อผ้าสีแดง",
+   "summary": "Love 于 2026-12-30 13:35（北京时间）发图片快拍，画面是米色 A.P.C. 包与红色衣物，标注 @apc_paris。图片已同步站内，可直接保存。",
+   "summaryEn": "Love posted a photo story at 13:35 on Dec 30, 2026 (Beijing time), showing a beige A.P.C. bag and a red garment, tagging @apc_paris. The photo is hosted in-site for saving.",
+   "summaryTh": "30 ธ.ค. 2026 เวลา 13:35 (เวลาปักกิ่ง) Love โพสต์สตอรี่รูปภาพกระเป๋า A.P.C. สีเบจกับเสื้อผ้าสีแดง แท็ก @apc_paris รูปอยู่ในเว็บแล้ว บันทึกได้เลย",
    "url": "https://www.instagram.com/stories/loverrukk/4063348610291643544",
    "source": "IG 快拍 @loverrukk",
    "who": "Love",
    "original": "@apc_paris",
    "ts": 1798608922,
-   "media": [],
-   "imgs": [],
-   "mediaExpected": 1,
-   "mediaMissing": 1,
-   "mediaIncomplete": true,
-   "mediaLocked": true
-  },
-  {
-   "date": "2026-12-30",
-   "title": "Love IG 快拍：@ferragamo",
-   "titleEn": "Love IG story: @ferragamo",
-   "titleTh": "สตอรี่ IG ของ Love: @ferragamo",
-   "summary": "Love 于 2026-12-30 13:34（北京时间）发图片快拍，画面文字艾特 @ferragamo @kanomcho。⚠️原帖共1个媒体，已同步0个，还缺1个原图，正在补抓。",
-   "summaryEn": "Love posted a photo story at 13:34 on Dec 30, 2026 (Beijing time), tagging @ferragamo @kanomcho. ⚠️ 1 media in the original, 0 synced, 1 original photo still missing, backfill in progress.",
-   "summaryTh": "30 ธ.ค. 2026 เวลา 13:34 (เวลาปักกิ่ง) Love โพสต์สตอรี่รูปภาพ แท็ก @ferragamo @kanomcho ⚠️ ต้นฉบับมี 1 สื่อ ซิงก์แล้ว 0 ยังขาดรูปต้นฉบับ 1 รูป กำลังตามเก็บ",
-   "url": "https://www.instagram.com/stories/loverrukk/4063348275388394068",
-   "source": "IG 快拍 @loverrukk",
-   "who": "Love",
-   "original": "@ferragamo @kanomcho",
-   "ts": 1798608882,
-   "media": [],
-   "imgs": [],
-   "mediaExpected": 1,
-   "mediaMissing": 1,
-   "mediaIncomplete": true,
-   "mediaLocked": true
+   "media": [
+    {
+     "type": "image",
+     "src": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261230-1335/1.jpg",
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261230-1335/1.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261230-1335/1.jpg"
+    }
+   ],
+   "imgs": [
+    {
+     "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261230-1335/1.jpg",
+     "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261230-1335/1.jpg"
+    }
+   ],
+   "img": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/love-story-20261230-1335/1.jpg",
+   "mediaLocked": true,
+   "mediaExpected": 1
   },
   {
    "date": "2026-12-30",
