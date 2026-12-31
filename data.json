@@ -108,7 +108,8 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/DhnCO7Ko0Vf/7.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/DhnCO7Ko0Vf/7.jpg"
         }
-      ]
+      ],
+      "mediaExpected": 7
     },
     {
       "date": "2026-12-31",
@@ -8773,7 +8774,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-31 21:25:55 北京时间",
+    "lastCheck": "2026-12-31 23:46:07 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
