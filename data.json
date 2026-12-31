@@ -82,7 +82,8 @@
           "s": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/DhnCO7Ko0Vf/7.jpg",
           "f": "https://sumdpncdeudpripkuwcu.supabase.co/storage/v1/object/public/merch/feed/DhnCO7Ko0Vf/7.jpg"
         }
-      ]
+      ],
+      "mediaExpected": 7
     },
     {
       "date": "2026-12-31",
@@ -150,9 +151,9 @@
       "title": "Milk X：鸡块 🤤👩🏻‍🍳",
       "titleEn": "Milk on X: chicken nuggets 🤤👩🏻‍🍳",
       "titleTh": "Milk บน X: นักเก็ตไก่ 🤤👩🏻‍🍳",
-      "summary": "Milk 于 2026-12-31 17:36（北京时间）在 X 发鸡块视频：「นักเก็ตไก่🤤👩🏻🍳」，意思是「鸡块🤤👩🏻‍🍳」。⚠️原视频正在补抓，点原链接可看。",
-      "summaryEn": "Milk posted a chicken nuggets video on X at 17:36 on Dec 31, 2026 (Beijing time): “นักเก็ตไก่🤤👩🏻🍳” — “Chicken nuggets 🤤👩🏻‍🍳”. ⚠️Original video backfill in progress; tap the original link to watch.",
-      "summaryTh": "31 ธ.ค. 2026 เวลา 17:36 (เวลาปักกิ่ง) Milk โพสต์วิดีโอนักเก็ตไก่บน X ว่า “นักเก็ตไก่🤤👩🏻🍳” ⚠️กำลังดึงวิดีโอต้นฉบับ กดลิงก์ต้นฉบับเพื่อดู",
+      "summary": "Milk 于 2026-12-31 17:36（北京时间）在 X 发鸡块视频：「นักเก็ตไก่🤤👩🏻🍳」，意思是「鸡块🤤👩🏻‍🍳」。",
+      "summaryEn": "Milk posted a chicken nuggets video on X at 17:36 on Dec 31, 2026 (Beijing time): “นักเก็ตไก่🤤👩🏻🍳” — “Chicken nuggets 🤤👩🏻‍🍳”.",
+      "summaryTh": "31 ธ.ค. 2026 เวลา 17:36 (เวลาปักกิ่ง) Milk โพสต์วิดีโอนักเก็ตไก่บน X ว่า “นักเก็ตไก่🤤👩🏻🍳”",
       "url": "https://x.com/panlyyy/status/2138570000743231905",
       "source": "X 帖子 @panlyyy",
       "who": "Milk",
@@ -8757,7 +8758,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-31 18:01:00 北京时间",
+    "lastCheck": "2026-12-31 18:51:10 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
