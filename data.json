@@ -8837,7 +8837,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2027-01-01 00:45:57 北京时间",
+    "lastCheck": "2027-01-01 01:36:01 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -8964,6 +8964,11 @@
       "https://x.com/panlyyy/status/2138570000743231905": 1798731953
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/loverrukk/4064424820572940542",
+        "expected": 1,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4064257188480346493",
         "expected": 1,
