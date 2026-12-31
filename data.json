@@ -8689,7 +8689,7 @@
   ],
   "autoState": {
     "ig_posts": 1798090257,
-    "lastCheck": "2026-12-31 19:55:58 北京时间",
+    "lastCheck": "2026-12-31 20:21:04 北京时间",
     "lastSource": "IG stories",
     "ig_stories": 1798090266,
     "ig_mentions": 1798090000,
@@ -8814,6 +8814,11 @@
       "https://x.com/panlyyy/status/2137033649128345949": 1798707667
     },
     "mediaIncomplete": [
+      {
+        "url": "https://www.instagram.com/stories/muvmuv.gmmtv/4064257188480346493",
+        "expected": 1,
+        "missing": 1
+      },
       {
         "url": "https://www.instagram.com/stories/panly.v/4064189633322947652",
         "expected": 1,
